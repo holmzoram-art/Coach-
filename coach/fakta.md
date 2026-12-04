@@ -182,3 +182,11 @@ Extension-maskin (ett combo-apparat — curl og extension kan ikke supersettes),
 **Holmestrand Maraton, lørdag 3. april 2027 — bekreftet.** København Maraton er
 vurdert og forkastet for 2027 (påmeldingen stengt). Knut vurderer loddtrekningen
 til **København 2028**.
+
+## Løpsmål — endret 04.12.2026
+
+**Ingen maraton er spikret.** Knut 04.12: «ikke legg inn noe plan for maraton,
+jeg har ikke fått spikret noe enda.» Vinterplanen fra 14.12 er derfor en
+fortsettelse av base/fart — **ikke** maratonspesifikke blokker, MP-økter eller
+nedtrapping mot en dato. Holmestrand 03.04.2027 står som mulighet, ikke mål.
+Gjeldende plan og soner (HRmax 193): `coach/import/2026-12-04-marathon-eksport/`.
