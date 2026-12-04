@@ -13,7 +13,7 @@ Kulde alene sender ingen inn. Kle deg etter den (regel 5). Det som avgjør, er f
 | Bart | Ute | Ute |
 | Brøytet eller strødd, men ikke bart | Mølle | Ute, brodder ved is |
 | Mye snø eller ubrøytet · slaps eller regn · våt blankis | Mølle | Mølle (brodder hjelper ikke på våt blankis) |
-| Under −15 °C følt (eneste kuldegrense) | Mølle | Mølle, eller ellipse hjemme |
+| Under −15 °C i lufttemperatur, ikke følt (eneste kuldegrense; luftveiene styres av lufta du puster inn, vinden teller for hud og klær) | Mølle | Mølle, eller ellipse hjemme |
 
 ## Ute
 
