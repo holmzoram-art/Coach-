@@ -190,3 +190,9 @@ jeg har ikke fått spikret noe enda.» Vinterplanen fra 14.12 er derfor en
 fortsettelse av base/fart — **ikke** maratonspesifikke blokker, MP-økter eller
 nedtrapping mot en dato. Holmestrand 03.04.2027 står som mulighet, ikke mål.
 Gjeldende plan og soner (HRmax 193): `coach/import/2026-12-04-marathon-eksport/`.
+
+## Treningsdager (Knut 04.12.2026)
+
+**Faste treningsdager: mandag, tirsdag, torsdag, fredag.** Langturen ligger
+fredag og kan ikke flyttes til helgen. Lørdag/søndag: valgfri ekstraøkt bare
+hvis han har lyst — planlegg aldri progresjon som forutsetter den.
