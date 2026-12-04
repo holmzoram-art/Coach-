@@ -196,3 +196,11 @@ Gjeldende plan og soner (HRmax 193): `coach/import/2026-12-04-marathon-eksport/`
 **Faste treningsdager: mandag, tirsdag, torsdag, fredag.** Langturen ligger
 fredag og kan ikke flyttes til helgen. Lørdag/søndag: valgfri ekstraøkt bare
 hvis han har lyst — planlegg aldri progresjon som forutsetter den.
+
+## Oppdatert 04.12.2026 (Knut)
+
+- **Går på Ozempic** (GLP-1, vektreduksjon). Han har litt mindre energi enn han ville hatt uten vektreduksjon. PRIVAT: skal aldri stå i Marathon-appen.
+- **Ingen vondter:** ingenting i rygg, kne eller akilles siden september («helt fin»).
+- **Bulgarsk:** har trent med 12 kg i hver hånd. Hevy logger **totalvekt** for manualer (24 kg = 2 × 12).
+- **Belt squat:** 100 kg er det reelle taket på utstyret (box + belte), og 100 kg kjennes tungt.
+- Sa ja til alle ti forskningsbaserte endringer 04.12. Se `coach/forskning/` og `coach/analyser/2026-12-04-hopp-tahev.md`.
