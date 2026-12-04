@@ -1,0 +1,3210 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style></head><body>
+<title>Marathon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+  :root {
+    --ground: #F5F1EA;
+    --raise: #FBF7EF;
+    --ink: #1C1815;
+    --ink-2: #3D3833;
+    --mute: #6B655C;
+    --line: #E2DBCE;
+    --accent: #C1523A;
+    --accent-soft: #E9D1C9;
+    --easy: #5F8C55;
+    --easy-soft: #DCE7D6;
+    --long: #B08A2A;
+    --long-soft: #F0E4C0;
+    --quality: #C1523A;
+    --quality-soft: #E9D1C9;
+    --deload: #6B84A0;
+    --deload-soft: #D5DEE9;
+    --strength: #7A5EA0;
+    --strength-soft: #E0D8EC;
+    --today-ring: #C1523A;
+    --shadow: 0 1px 2px rgba(28,24,21,0.04), 0 4px 16px rgba(28,24,21,0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #12100E;
+      --raise: #1B1815;
+      --ink: #F0EBE1;
+      --ink-2: #C4BEB2;
+      --mute: #8A8378;
+      --line: #2A2622;
+      --accent: #E07052;
+      --accent-soft: #3A241E;
+      --easy: #8CB47F;
+      --easy-soft: #253022;
+      --long: #D9B764;
+      --long-soft: #322A17;
+      --quality: #E07052;
+      --quality-soft: #3A241E;
+      --deload: #9DB1CB;
+      --deload-soft: #1E2833;
+      --strength: #B39BD6;
+      --strength-soft: #29223A;
+      --today-ring: #E07052;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #12100E;
+    --raise: #1B1815;
+    --ink: #F0EBE1;
+    --ink-2: #C4BEB2;
+    --mute: #8A8378;
+    --line: #2A2622;
+    --accent: #E07052;
+    --accent-soft: #3A241E;
+    --easy: #8CB47F;
+    --easy-soft: #253022;
+    --long: #D9B764;
+    --long-soft: #322A17;
+    --quality: #E07052;
+    --quality-soft: #3A241E;
+    --deload: #9DB1CB;
+    --deload-soft: #1E2833;
+    --strength: #B39BD6;
+    --strength-soft: #29223A;
+    --today-ring: #E07052;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.4);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Manrope", -apple-system, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 20px 40px; }
+
+  /* Sticky header */
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--ground);
+    padding: env(safe-area-inset-top) 0 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .inner {
+    max-width: 640px; margin: 0 auto; padding: 14px 20px 0;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--mute);
+  }
+  .toggle {
+    background: none; border: 1px solid var(--line); color: var(--mute);
+    padding: 4px 10px; border-radius: 999px; font-family: "JetBrains Mono", monospace;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+  }
+  .toggle:hover { color: var(--ink); border-color: var(--ink-2); }
+
+  /* Hero: today */
+  .today-hero {
+    margin-top: 20px;
+    background: var(--raise);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative; overflow: hidden;
+  }
+  .today-hero::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px; background: var(--intensity-color, var(--accent));
+  }
+  .today-tag {
+    display: flex; align-items: center; gap: 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--intensity-color, var(--accent));
+    font-weight: 600;
+  }
+  .today-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .today-name {
+    font-family: "Fraunces", Georgia, serif;
+    font-optical-sizing: auto;
+    font-variation-settings: "opsz" 96;
+    font-weight: 500;
+    font-size: clamp(30px, 8vw, 40px);
+    line-height: 1.05;
+    margin: 10px 0 4px;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  .today-date {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px; color: var(--mute); font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .today-metrics {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    margin-bottom: 18px;
+  }
+  .metric {
+    background: var(--ground);
+    border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 14px;
+  }
+  .metric .label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mute); margin-bottom: 4px;
+  }
+  .metric .value {
+    font-family: "Fraunces", Georgia, serif;
+    font-variation-settings: "opsz" 72;
+    font-weight: 500;
+    font-size: 22px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .today-detail {
+    font-size: 15px;
+    color: var(--ink-2);
+    line-height: 1.55;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .today-detail strong { color: var(--ink); font-weight: 600; }
+  .today-notes {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--mute);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* Strength detail */
+  .strength-list {
+    margin-top: 14px;
+    display: grid; gap: 8px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+  }
+  .strength-list .row {
+    display: grid; grid-template-columns: 1fr auto; gap: 12px;
+    padding: 8px 10px; background: var(--ground); border-radius: 8px;
+  }
+  .strength-list .row .name { color: var(--ink); font-weight: 500; }
+  .strength-list .row .spec { color: var(--mute); font-weight: 400; }
+  .strength-list .row.new { border-left: 2px solid var(--accent); }
+
+  /* Section titles */
+  h2.section {
+    font-family: "Fraunces", Georgia, serif;
+    font-variation-settings: "opsz" 24;
+    font-weight: 500;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    margin: 32px 0 12px;
+    color: var(--ink);
+  }
+  h2.section .sub {
+    color: var(--mute); font-weight: 400; font-size: 14px; margin-left: 8px;
+    font-family: "Manrope", sans-serif;
+  }
+
+  /* Week strip */
+  .week-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(54px, 1fr)); gap: 8px;
+  }
+  .day-chip {
+    background: var(--raise);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 10px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    position: relative; overflow: hidden;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .day-chip::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    background: var(--dc, var(--line));
+  }
+  .day-chip.today {
+    border-color: var(--today-ring);
+    box-shadow: 0 0 0 2px var(--today-ring);
+  }
+  .day-chip .d {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mute); font-weight: 600;
+  }
+  .day-chip .n {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+  .day-chip .t {
+    font-size: 11px; color: var(--ink-2); text-align: center; margin-top: 2px;
+    line-height: 1.2; font-weight: 500;
+  }
+
+  /* All weeks accordion */
+  .weeks { display: grid; gap: 10px; }
+  .week-card {
+    background: var(--raise); border: 1px solid var(--line);
+    border-radius: 14px; overflow: hidden;
+  }
+  .week-card.active { border-color: var(--ink-2); }
+  .week-head {
+    padding: 14px 16px;
+    display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center;
+    cursor: pointer; background: none; border: 0; width: 100%; text-align: left;
+    font-family: inherit; color: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .week-num {
+    font-family: "Fraunces", Georgia, serif;
+    font-variation-settings: "opsz" 48;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    min-width: 32px;
+  }
+  .week-title { display: flex; flex-direction: column; gap: 2px; }
+  .week-title .theme { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .week-title .dates {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px; color: var(--mute); letter-spacing: 0.04em;
+  }
+  .week-meta {
+    display: flex; gap: 4px;
+  }
+  .week-meta .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .chev {
+    color: var(--mute); font-size: 12px;
+    transition: transform 0.2s ease;
+  }
+  .week-card.active .chev { transform: rotate(180deg); }
+  .week-body {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--line);
+  }
+  .week-card.active .week-body { display: block; }
+  .week-days { display: grid; gap: 8px; margin-top: 12px; }
+  .day-row {
+    display: grid; grid-template-columns: 60px 1fr; gap: 12px;
+    padding: 10px 12px; background: var(--ground); border-radius: 10px;
+    border-left: 3px solid var(--dc, var(--line));
+  }
+  .day-row .date {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px; color: var(--mute); font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .day-row .date .dn { color: var(--ink); font-weight: 600; display: block; font-size: 12px; }
+  .day-row .body .name { font-weight: 600; font-size: 14px; color: var(--ink); }
+  .day-row .body .detail {
+    font-size: 13px; color: var(--ink-2); margin-top: 2px; line-height: 1.4;
+  }
+  .day-row .body .pace {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px; color: var(--mute); margin-top: 4px;
+    letter-spacing: 0.03em;
+  }
+  .day-row.rest { opacity: 0.55; }
+
+  /* Pace zones */
+  .zones {
+    background: var(--raise); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px; margin-top: 10px;
+  }
+  .zones h3 {
+    margin: 0 0 12px; font-family: "Fraunces", serif; font-weight: 500;
+    font-size: 15px; letter-spacing: -0.01em;
+    font-variation-settings: "opsz" 24;
+  }
+  .zone-row {
+    display: grid; grid-template-columns: 1fr auto auto; gap: 14px; padding: 8px 0;
+    border-top: 1px solid var(--line); align-items: baseline;
+  }
+  .zone-row:first-of-type { border-top: 0; }
+  .zone-row .name { font-size: 13px; font-weight: 500; color: var(--ink); }
+  .zone-row .name .note { color: var(--mute); font-weight: 400; margin-left: 6px; display: block; font-size: 11px; margin-top: 1px; }
+  .zone-row .hr, .zone-row .pace {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px; font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    min-width: 78px; text-align: right;
+  }
+  .zone-row .pace { min-width: 96px; }
+  .zone-row .hr { color: var(--ink-2); font-weight: 500; }
+  .zone-row .pace { color: var(--mute); }
+  .zone-head {
+    display: grid; grid-template-columns: 1fr auto auto; gap: 14px;
+    padding-bottom: 8px; border-bottom: 2px solid var(--line);
+    margin-bottom: 4px;
+  }
+  .zone-head span {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mute); font-weight: 600;
+  }
+  .zone-head span:nth-child(2), .zone-head span:nth-child(3) {
+    min-width: 78px; text-align: right;
+  }
+
+
+  /* Clickable affordance */
+  .day-chip { transition: transform .12s ease, box-shadow .12s ease; }
+  .day-chip:hover { transform: translateY(-2px); }
+  .day-chip:active { transform: scale(0.97); }
+  .day-chip:focus-visible, .day-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .day-row { cursor: pointer; transition: transform .12s ease; }
+  .day-row:hover { transform: translateX(2px); }
+  .day-row:active { transform: scale(0.99); }
+
+  /* Day sheet (modal) */
+  .sheet-backdrop {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(20,17,14,0.45);
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    display: flex; align-items: flex-end; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity .18s ease;
+  }
+  .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+  .sheet {
+    background: var(--raise);
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: 22px 22px 0 0;
+    width: 100%; max-width: 640px;
+    max-height: 88vh; overflow-y: auto;
+    padding: 10px 20px calc(28px + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 40px rgba(0,0,0,0.25);
+    transform: translateY(16px); transition: transform .2s ease;
+    position: relative;
+  }
+  .sheet-backdrop.open .sheet { transform: translateY(0); }
+  @media (min-width: 700px) {
+    .sheet-backdrop { align-items: center; }
+    .sheet { border-radius: 22px; border-bottom: 1px solid var(--line); max-height: 84vh; }
+  }
+  .sheet .grab {
+    width: 40px; height: 4px; border-radius: 999px; background: var(--line);
+    margin: 6px auto 14px;
+  }
+  .sheet .close {
+    position: absolute; top: 14px; right: 16px;
+    background: var(--ground); border: 1px solid var(--line); color: var(--mute);
+    width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+    font-size: 15px; line-height: 1; display: grid; place-items: center;
+  }
+  .sheet .close:hover { color: var(--ink); border-color: var(--ink-2); }
+  .sheet-tag {
+    display: flex; align-items: center; gap: 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--sc, var(--accent)); font-weight: 600;
+  }
+  .sheet-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .sheet-name {
+    font-family: "Fraunces", Georgia, serif;
+    font-variation-settings: "opsz" 96; font-weight: 500;
+    font-size: clamp(26px, 7vw, 34px); line-height: 1.1;
+    margin: 10px 0 4px; letter-spacing: -0.02em; text-wrap: balance;
+  }
+  .sheet-date {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px; color: var(--mute); font-weight: 500; margin-bottom: 18px;
+  }
+  .sheet-metrics {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px;
+  }
+  .sheet-detail {
+    font-size: 15px; color: var(--ink-2); line-height: 1.55;
+    padding-top: 16px; border-top: 1px solid var(--line);
+  }
+  .sheet-detail strong { color: var(--ink); font-weight: 600; }
+  .sheet-notes {
+    margin-top: 12px; font-size: 14px; color: var(--mute);
+    line-height: 1.5; font-style: italic;
+  }
+  .sheet-nav {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px;
+  }
+  .sheet-nav button {
+    background: var(--ground); border: 1px solid var(--line); color: var(--ink-2);
+    border-radius: 10px; padding: 10px 12px; cursor: pointer;
+    font-family: "JetBrains Mono", monospace; font-size: 11px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .sheet-nav button:hover:not(:disabled) { color: var(--ink); border-color: var(--ink-2); }
+  .sheet-nav button:disabled { opacity: 0.35; cursor: default; }
+  body.sheet-open { overflow: hidden; }
+
+  /* Phase outline (specific phase, not yet day-by-day) */
+  .phase {
+    background: var(--raise); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px; margin-bottom: 10px;
+    border-left: 3px solid var(--pc, var(--line));
+  }
+  .phase .ph-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 12px; margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .phase .ph-title { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .phase .ph-when {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px; color: var(--mute); letter-spacing: 0.04em;
+  }
+  .phase .ph-body { font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+  .phase .ph-body strong { color: var(--ink); font-weight: 600; }
+  .phase .ph-long {
+    margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px; color: var(--mute);
+  }
+  .phase .ph-long b { color: var(--ink-2); font-weight: 500; }
+
+  /* Øktrapport-knapp og panel */
+  .report-wrap { margin-top: 18px; }
+  .report-btn {
+    width: 100%; border: 0; border-radius: 12px; padding: 14px 16px;
+    background: var(--intensity-color, var(--accent)); color: var(--raise);
+    font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity .15s ease, transform .1s ease;
+  }
+  .report-btn:hover:not(:disabled) { opacity: .9; }
+  .report-btn:active:not(:disabled) { transform: scale(.99); }
+  .report-btn:disabled { opacity: .5; cursor: default; }
+  .report-btn .spin {
+    width: 13px; height: 13px; border-radius: 50%;
+    border: 2px solid currentColor; border-right-color: transparent;
+    animation: rspin .7s linear infinite; display: none;
+  }
+  .report-btn.busy .spin { display: block; }
+  @keyframes rspin { to { transform: rotate(360deg); } }
+
+  .report-panel {
+    display: none; margin-top: 14px;
+    background: var(--ground); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px;
+  }
+  .report-panel.on { display: block; }
+  .report-panel .rhead {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mute); margin-bottom: 10px;
+    display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+  }
+  .report-panel .rbody {
+    font-size: 14.5px; line-height: 1.6; color: var(--ink-2);
+    white-space: pre-wrap; word-wrap: break-word;
+  }
+  .report-panel.err .rbody { color: var(--mute); font-style: italic; }
+  .report-panel .rfoot {
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line);
+    font-family: "JetBrains Mono", monospace; font-size: 10px;
+    letter-spacing: 0.08em; color: var(--mute);
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mute); text-align: center;
+  }
+  footer .goal {
+    font-family: "Fraunces", serif; font-style: italic;
+    text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--ink-2);
+    margin-top: 6px; display: block;
+  }
+  /* Sammenleggbare seksjoner */
+  details.fold { margin-top: 14px; background: var(--raise); border: 1px solid var(--line); border-radius: 14px; }
+  details.fold > summary {
+    list-style: none; cursor: pointer; padding: 14px 16px; min-height: 52px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    font-family: "Fraunces", Georgia, serif; font-size: 17px; font-weight: 500; color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  details.fold > summary::-webkit-details-marker { display: none; }
+  details.fold > summary .sub { font-family: "Manrope", sans-serif; font-size: 13px; color: var(--mute); font-weight: 400; margin-left: 8px; }
+  details.fold > summary::after { content: "▾"; color: var(--mute); font-size: 12px; transition: transform .2s ease; }
+  details.fold[open] > summary::after { transform: rotate(180deg); }
+  details.fold > .fold-body { padding: 0 12px 12px; }
+  details.fold .phase:last-child { margin-bottom: 0; }
+  .strength-list .ss { border: 1px solid var(--strength); border-left-width: 4px; border-radius: 10px; padding: 6px 6px 6px 8px; display: grid; gap: 6px; }
+  .strength-list .ss-tag { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--strength); font-weight: 700; padding: 2px 2px 0; }
+  .strength-list .row { grid-template-columns: 1fr; gap: 2px; }
+  .strength-list .row .spec { color: var(--ink-2); white-space: pre-line; }
+  .strength-list .pause { font-size: 11px; color: var(--mute); }
+  .today-detail, .sheet-detail { white-space: pre-line; }
+  .maxhr { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--raise); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
+  .maxhr label { font-weight: 600; font-size: 14px; color: var(--ink); flex: 1; }
+  .maxhr input { width: 84px; font: 600 18px "JetBrains Mono", monospace; color: var(--ink); background: var(--ground); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; text-align: center; }
+  .maxhr input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .maxhr button { background: none; border: 1px solid var(--line); color: var(--mute); border-radius: 999px; padding: 6px 12px; font: 500 11px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .strength-list .why-row { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .strength-list .why-i { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 8px; border-radius: 50%; border: 1px solid var(--strength); color: var(--strength); font-size: 10px; font-weight: 700; vertical-align: 1px; }
+  .strength-list .why { display: none; margin-top: 6px; font-family: "Manrope", sans-serif; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+  .strength-list .why b { color: var(--strength); font-weight: 600; }
+  .strength-list .why-row.open .why { display: block; }
+  .strength-list .why-row.open .why-i { background: var(--strength); color: var(--raise); }
+  @media (hover: hover) { .strength-list .why-row:hover .why { display: block; } }
+  .strength-list .ss-merk { display: block; font-size: 11px; color: var(--mute); font-weight: 400; margin-top: 2px; }
+</style>
+
+<header class="top">
+  <div class="inner">
+    <div>
+      <div class="eyebrow" id="hdrWeek">Laster</div>
+      <div class="eyebrow" id="hdrDate" style="color:var(--ink); margin-top: 4px; font-size: 12px;"></div>
+    </div>
+    <button class="toggle" id="themeToggle" aria-label="Bytt tema">Tema</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="today-hero" id="todayHero">
+    <div class="today-tag"><span class="dot"></span><span id="todayTag">I DAG</span></div>
+    <h1 class="today-name" id="todayName">–</h1>
+    <div class="today-date" id="todayDate"></div>
+    <div class="today-metrics" id="todayMetrics"></div>
+    <div class="today-detail" id="todayDetail"></div>
+    <div class="today-notes" id="todayNotes"></div>
+    <div id="todayStrength"></div>
+    <div class="report-wrap" id="reportWrap" hidden>
+      <button class="report-btn" id="reportBtn" type="button">
+        <span class="spin"></span><span id="reportBtnText">Oppsummer dagens økt</span>
+      </button>
+      <div class="report-panel" id="reportPanel">
+        <div class="rhead"><span id="reportTitle">Rapport</span><span id="reportMeta"></span></div>
+        <div class="rbody" id="reportBody"></div>
+        <div class="rfoot" id="reportFoot" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="section">Denne uken<span class="sub" id="weekSub"></span></h2>
+  <div class="eyebrow" style="margin-bottom:10px">Trykk på en dag for detaljer</div>
+  <div class="week-strip" id="weekStrip"></div>
+
+  <details class="fold" open>
+    <summary><span>Kommende uker<span class="sub">trykk på en uke</span></span></summary>
+    <div class="fold-body"><div class="weeks" id="weeksList"></div></div>
+  </details>
+
+  <details class="fold">
+    <summary><span>Tidligere uker<span class="sub" id="pastCount"></span></span></summary>
+    <div class="fold-body"><div class="weeks" id="pastList"></div></div>
+  </details>
+
+  <details class="fold">
+    <summary><span>Vinterregler<span class="sub">uka, vær, mølle</span></span></summary>
+    <div class="fold-body" data-hrtx>
+  <div class="phase" style="--pc:var(--easy)">
+    <div class="ph-head"><div class="ph-title">Uka</div><div class="ph-when">uke 50–13</div></div>
+    <div class="ph-body">
+      <strong>Maks 60 min løping per økt i vinter</strong>, oppvarming og nedjogg inkludert.
+      <br><br>
+      <b>Man:</b> ukas harde økt, i fast rekkefølge: I3-drag → nedre I4-drag → lett mandag (da er fredagen den harde).<br>
+      <b>Tir:</b> styrke S, 55–60 min. Uke 52–53 hjemme.<br>
+      <b>Ons:</b> hviledag. Gange går fint.<br>
+      <b>Tor:</b> 40–45 min rolig.<br>
+      <b>Fre:</b> 50–60 min ute. Innholdet øker: progressiv avslutning → stigningsløp → 10–20 min I3.<br>
+      <b>Helg:</b> valgfri, maks én økt, rolig eller padel. Fra februar er helgeøkta anbefalt: 30–45 min I1, lørdag eller søndag, når mandag til fredag er gjennomført og ingenting verker. Den er fortsatt valgfri og bærer ingen progresjon.
+    </div>
+    <div class="ph-long"><b>Deload:</b> uke 52, 3, 7 og 11 · <b>uke 52–53:</b> hver løper trener alene · ingen helgeøkt før uke 1</div>
+  </div>
+  <div class="phase" style="--pc:var(--quality)">
+    <div class="ph-head"><div class="ph-title">Sammen, men hver sin puls</div></div>
+    <div class="ph-body">
+      <strong>Rolige økter løper dere sammen, ut og hjem på tid.</strong> Dere starter sammen, og alle snur på halv tid og holder egen puls.
+      Den som er raskest, snur lengst ute, så dere kommer i mål omtrent samtidig.
+      Taket er 150, og alle skal kunne snakke i hele setninger. Over 150 i mer enn 30 s: sakk av, eller gå til pulsen er under 145. I motbakke går du når den passerer 150.
+      <br><br>
+      <strong>I3- og I4-økter løper dere på samme sted, men hver holder sin egen intensitet.</strong> Dere samles i pausene eller ved start og mål.
+      I3 skal ikke over 167. Nedre I4: over 173 senker du farten, og over 175 er draget ferdig.
+      <br><br>
+      <b>Pust når pulsen svikter</b> (kulde, klokka, de første minuttene av et drag): I2 hele setninger · I3 korte setninger · nedre I4 noen få ord.
+      I motbakke holder du pulsen og lar farten falle. I nedoverbakke lar du pulsen falle.
+      Faller ikke pulsen når du går, eller ligger den fast på samme tall som kadensen, måler klokka trolig steg. Stram klokka, og ha den under ermet.
+      <br><br>
+      <b>Brystbelte:</b> anbefales på harde økter. Håndleddspulsen bommer mest ved raske skift og ujevn bevegelse, altså på drag.
+      <br><br>
+      <strong>Røde flagg:</strong> Brystsmerte, hjertebank eller ujevn puls, uvanlig tung pust, eller uvanlig høy puls på en rolig tur: stopp økta. Få det sjekket av lege før du løper igjen, særlig etter sykdom.
+    </div>
+  </div>
+  <div class="phase" style="--pc:var(--long)">
+    <div class="ph-head"><div class="ph-title">Føret avgjør, ikke kulda</div><div class="ph-when">avgjør kvelden før</div></div>
+    <div class="ph-body">
+      <b>Bart:</b> alt ute.<br>
+      <b>Brøytet eller strødd, men ikke bart:</b> rolig ute (brodder ved is), kvalitet på mølla.<br>
+      <b>Mye snø eller ubrøytet · slaps eller regn · våt blankis:</b> mølle. Brodder hjelper ikke på våt blankis.<br>
+      <b>Under −15 °C i lufta:</b> mølle, eller ellipse hjemme. Det er den eneste kuldegrensen. Kuldegrensen på −15 °C gjelder lufttemperaturen, ikke følt temperatur: vinden teller for hud og klær, ikke for luftveiene.
+      <br><br>
+      <strong>Aldri kvalitet på glatt føre.</strong> Sklir du to ganger de første 2 km, går du hjem eller på mølla.
+      Gå nedoverbakkene når det er glatt. Hodelykt og refleksvest etter kl. 15.
+      Kle deg som om det var 10 grader varmere: lue og hansker under +5 °C, buff over munnen under −5 °C. Ha tørre klær klare etterpå.
+    </div>
+  </div>
+  <div class="phase" style="--pc:var(--deload)">
+    <div class="ph-head"><div class="ph-title">Mølle og flytting</div><div class="ph-when">2 møller</div></div>
+    <div class="ph-body">
+      To løpere deler én mølle og bytter etter hver bolk (A/B), så partnerens bolk er din pause.
+      1 % stigning og vifte. Bytt bare når båndet står stille. Løpetida i økta er per person.
+      Inne blir pulsen noen slag høyere: <b>senk farten, ikke grensen.</b>
+      <br><br>
+      <b>Alene eller oddetall:</b> samme drag, med 2 min gange mellom. <b>Bare 1 mølle:</b> ett par får plass. Det andre paret løper rolig ute hvis føret tåler det, ellers følger de flyttelista.
+      <br><br>
+      <b>Flytteliste:</b> mandag → onsdag · torsdag → ellipse hjemme eller dropp · fredag → lørdag (ikke søndag). Flyttes fredagsøkta, utgår helgeøkta.
+      <br><br>
+      <b>Fredagsøkta</b> løpes ute. Har du ikke løpt den ute de siste 14 dagene: 50 min. Ellers står planens tid.
+      Glatt fredag i en uke der fredagen er den harde økta: hele økta rolig, og uka får ingen hard økt. Det er greit.
+      <br><br>
+      Ellipse: maks én gang i uka, i stedet for en rolig tur. Romaskin brukes ikke.
+    </div>
+  </div>
+  <div class="phase" style="--pc:var(--strength)">
+    <div class="ph-head"><div class="ph-title">Sykdom, padel og parkrun</div></div>
+    <div class="ph-body">
+      <b>Snue (over halsen):</b> kort og rolig går fint. <b>Under halsen eller feber:</b> fri.
+      Etterpå løper du like mange dager rolig som du var syk, før neste harde økt.
+      <br><br>
+      <b>Padel:</b> maks én gang i uka, i helgen, og da er den ukas helgeøkt.
+      <b>Parkrun</b> er en hard økt. Den passer bare i uker med rolig fredag (ikke når fredagen er den harde, og ikke i deload), og da blir mandagen samme uke 40 min rolig.
+    </div>
+  </div>
+    </div>
+  </details>
+
+  <h2 class="section">Soner<span class="sub">Pulsen styrer. Pusten når pulsen svikter.</span></h2>
+  <div class="maxhr">
+    <label for="maxhrIn">Din makspuls</label>
+    <input id="maxhrIn" type="number" inputmode="numeric" min="150" max="220" step="1" value="193">
+    <button type="button" id="maxhrReset">Standard</button>
+  </div>
+  <div class="eyebrow" style="margin-bottom:10px" id="maxhrNote">Standard 193 · alle pulstall i appen regnes om · lagres bare på denne enheten</div>
+  <div class="zones" data-hrtx>
+    <div class="zone-head">
+      <span>Sone</span><span>HR</span><span>Pust</span>
+    </div>
+    <div class="zone-row">
+      <div class="name">I1 Restitusjon<span class="note">nedjogg og valgfri helgeøkt. Opptil 145 i bakker.</span></div>
+      <div class="hr">120–138</div><div class="pace">lett prat</div>
+    </div>
+    <div class="zone-row">
+      <div class="name">I2 Rolig<span class="note">rolig tur og fredagsøkt holdes 139–150. 151–158 bare i progressiv avslutning og korte bakker.</span></div>
+      <div class="hr">139–158</div><div class="pace">hele setninger</div>
+    </div>
+    <div class="zone-row">
+      <div class="name">I3 Sub-terskel<span class="note">mandagsdrag og fredagens I3-avslutning. Mølle: start ca. 9,0–9,5 km/t.</span></div>
+      <div class="hr">159–167</div><div class="pace">korte setninger</div>
+    </div>
+    <div class="zone-row">
+      <div class="name">Nedre I4<span class="note">kontrollerte drag, tak 175. Mølle: start ca. 10,5 km/t.</span></div>
+      <div class="hr">168–173</div><div class="pace">noen få ord</div>
+    </div>
+    <div class="zone-row">
+      <div class="name">I4 Terskel<span class="note">ikke i bruk i vinter utover nedre del.</span></div>
+      <div class="hr">168–177</div><div class="pace">2–3 ord</div>
+    </div>
+    <div class="zone-row">
+      <div class="name">I5 VO2<span class="note">ikke i vinterplanen. Stigningsløp er så korte at pulsen ikke rekker å stige.</span></div>
+      <div class="hr">178–193</div><div class="pace">ingen prat</div>
+    </div>
+  </div>
+
+  <details class="fold">
+    <summary><span>Om sonene<span class="sub">hvorfor tallene er som de er</span></span></summary>
+    <div class="fold-body" data-hrtx>
+  <div class="phase" style="--pc:var(--quality); margin-bottom:10px">
+    <div class="ph-body">
+      <strong>Sonene er prosent av makspuls</strong> (62/72/82/87/92 %). Appen bruker 193 som standard. Skriv inn din egen over sonetabellen, så regnes alle pulstall i øktene om for deg.
+      Ute finnes det ingen fartskrav. Velg rute etter føret: kupert og skog er greit. Pulsen bestemmer:
+      passerer den toppen av sona, senker du farten. I motbakke holder du pulsen og lar farten falle, i nedoverbakke lar du pulsen falle.
+      Stoler du ikke på pulsen (kulde, klokka, første minuttene av et drag), styrer du på pusten.
+      <br><br>
+      <strong>Formpunkter:</strong> mandagene 07.12, 28.12 og 25.01, men bare når rute og føre er normale. Ellers dropper du det, og det er greit.
+      Mølleøkter teller ikke som formpunkt.
+    </div>
+  </div>
+  <div class="phase" style="--pc:var(--easy); margin-bottom:10px">
+    <div class="ph-body">
+      <strong>Puls styrer. Farten blir det den blir.</strong> Samme puls gir ulik fart på asfalt, i skog, i motbakke og på snø, og det er helt i orden.
+      Startfart i km/t gjelder bare på mølla, der forholdene er like hver gang.
+    </div>
+  </div>
+    </div>
+  </details>
+
+  <footer>
+    Vinter 2026–27 · uke 50–13
+    <span class="goal">Ingen maraton spikret. Base og fart, maks 60 min løping — opptrapping når et løp er satt.</span>
+  </footer>
+</div>
+
+<div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetName">
+  <div class="sheet" id="sheet">
+    <div class="grab"></div>
+    <button class="close" id="sheetClose" aria-label="Lukk">&times;</button>
+    <div class="sheet-tag"><span class="dot"></span><span id="sheetTag"></span></div>
+    <h2 class="sheet-name" id="sheetName">–</h2>
+    <div class="sheet-date" id="sheetDate"></div>
+    <div class="sheet-metrics" id="sheetMetrics"></div>
+    <div class="sheet-detail" id="sheetDetail"></div>
+    <div class="sheet-notes" id="sheetNotes"></div>
+    <div id="sheetStrength"></div>
+    <div class="sheet-nav">
+      <button type="button" id="sheetPrev">‹ Forrige økt</button>
+      <button type="button" id="sheetNext">Neste økt ›</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---------- Plan data ----------
+// Historikk t.o.m. uke 49: Marathon-eksport 04.12.2026 (revisjon 7). Fra uke 50: vinterplan 2026–27.
+const STRENGTH_A = [["Bench Press", "4 × 5 @ 75 kg", false], ["Seated Cable Row", "4 × 6 @ 90 kg", false], ["Lat Pulldown", "3 × 8 @ 55 kg", false], ["Single-leg RDL", "3 × 8 @ 20 kg", true], ["Standing Calf Raise", "3 × 12", true], ["Cable Crunch", "3 × 10 @ 80 kg", false], ["Band Walks", "3 × 12 / retning", true]];
+const STRENGTH_B = [["Belt Squat (box + kabel)", "4 × 10 @ 100 kg — maskinmaks", false], ["Romanian Deadlift", "3 × 8 · 3 sek ned — vekt etter form", true], ["Bulgarian Split Squat", "3 × 10 @ 10 kg", false], ["Seated Calf Raise", "3 × 15 @ 40 kg", true], ["Seated Chest Fly", "3 × 12 @ 40 kg", false], ["Lying Leg Raise", "3 × 20", false], ["Clamshells + Side Plank", "3 × 10 / side", true]];
+const HELK_WEEKS = ["5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"];
+const HELK = [["Belt squat", ["2×8 @ 70 kg på beltet", "3×8 @ 80 kg på beltet", "3×8 @ 90 kg på beltet", "3×8 @ 90 kg på beltet", "2×8 @ 80 kg på beltet", "3×8 @ 100 kg på beltet", "ettbeins 3×6 per bein @ ~60 kg på beltet", "ettbeins 3×6 per bein @ ~60 kg på beltet", "ettbeins 2×6 per bein @ ~55 kg på beltet", "ettbeins 3×6 per bein @ ~60 kg på beltet", "ettbeins 3×6 per bein @ ~60 kg på beltet"]], ["Bulgarian split squat", ["2×8 per bein @ 10 kg i hver hånd", "3×8 per bein @ 12 kg i hver hånd", "3×8 per bein @ 12 kg i hver hånd", "3×8 per bein @ 14 kg i hver hånd", "2×8 per bein @ 12 kg i hver hånd", "3×8 per bein @ 14 kg i hver hånd", "3×10 per bein @ 14 kg i hver hånd", "3×10 per bein @ 14 kg i hver hånd", "2×10 per bein @ 12 kg i hver hånd", "3×10 per bein @ 14 kg i hver hånd", "3×8 per bein @ 16 kg i hver hånd"]], ["Seated leg curl", ["2×10 @ 82,5 kg på maskinen", "3×10 @ 97,5 kg på maskinen", "3×10 @ 105 kg på maskinen", "3×10 @ 105 kg på maskinen", "2×10 @ 90 kg på maskinen", "3×10 @ 112,5 kg på maskinen", "3×10 @ 120 kg på maskinen", "3×10 @ 120 kg på maskinen", "2×10 @ 105 kg på maskinen", "3×10 @ 120 kg på maskinen", "3×10 @ 120 kg på maskinen"]], ["Sittende tåhev, manualer på knærne", ["2×15 @ 52 kg totalt (2 × 26 kg)", null, null, null, null, null, null, null, null, null, null]], ["Ettbeins stående tåhev", [null, "3×12 per bein · kroppsvekt", "3×12 per bein · kroppsvekt", "3×12 per bein · kroppsvekt", "2×10 per bein · kroppsvekt", "3×12 per bein · kroppsvekt", "3×12 per bein · kroppsvekt", "3×12 per bein · kroppsvekt", "2×10 per bein · kroppsvekt", "3×12 per bein · kroppsvekt", "3×12 per bein · kroppsvekt"]], ["Leg extension", ["2×12 @ 90 kg på maskinen", "3×12 @ 105 kg på maskinen", "3×12 @ 112,5 kg på maskinen", "3×12 @ 112,5 kg på maskinen", "2×12 @ 97,5 kg på maskinen", "3×12 @ 120 kg på maskinen", "3×12 @ 127,5 kg på maskinen", "3×12 @ 127,5 kg på maskinen", "2×12 @ 112,5 kg på maskinen", "3×12 @ 127,5 kg på maskinen", "3×12 @ 127,5 kg på maskinen"]], ["Hip thrust (stang over hofta)", ["2×10 @ 60 kg totalt på stanga", "3×10 @ 70 kg totalt på stanga", "3×10 @ 80 kg totalt på stanga", "3×10 @ 80 kg totalt på stanga", "2×10 @ 70 kg totalt på stanga", "3×10 @ 90 kg totalt på stanga", "3×10 @ 100 kg totalt på stanga", "3×10 @ 100 kg totalt på stanga", "2×10 @ 90 kg totalt på stanga", "3×10 @ 100 kg totalt på stanga", "3×10 @ 100 kg totalt på stanga"]], ["Benkpress", ["2×5 @ 67,5 kg totalt på stanga", "3×5 @ 75 kg totalt på stanga", "3×5 @ 75 kg totalt på stanga", "3×5 @ 75 kg totalt på stanga", "2×5 @ 67,5 kg totalt på stanga", "3×5 @ 75 kg totalt på stanga", "3×5 @ 75 kg totalt på stanga", "3×5 @ 75 kg totalt på stanga", "2×5 @ 67,5 kg totalt på stanga", "3×5 @ 75 kg totalt på stanga", "3×5 @ 75 kg totalt på stanga"]], ["Lat pulldown", ["2×8 @ 50 kg på maskinen", "3×8 @ 55 kg på maskinen", "3×8 @ 55 kg på maskinen", "3×8 @ 55 kg på maskinen", "2×8 @ 50 kg på maskinen", "3×8 @ 55 kg på maskinen", "3×8 @ 55 kg på maskinen", "3×8 @ 55 kg på maskinen", "2×8 @ 50 kg på maskinen", "3×8 @ 55 kg på maskinen", "3×8 @ 55 kg på maskinen"]], ["Seated cable row, overkropp i ro", ["2×10 @ 60 kg på kabelen", "3×10 @ 70 kg på kabelen", "3×10 @ 70 kg på kabelen", "3×10 @ 70 kg på kabelen", "2×10 @ 60 kg på kabelen", "3×10 @ 70 kg på kabelen", "3×10 @ 70 kg på kabelen", "3×10 @ 70 kg på kabelen", "2×10 @ 60 kg på kabelen", "3×10 @ 70 kg på kabelen", "3×10 @ 70 kg på kabelen"]], ["Pallof press", ["2×10 per side @ 22,5 kg på kabelen", "3×10 per side @ 25 kg på kabelen", "3×10 per side @ 25 kg på kabelen", "3×10 per side @ 25 kg på kabelen", "2×10 per side @ 22,5 kg på kabelen", "3×10 per side @ 30 kg på kabelen", "3×10 per side @ 30 kg på kabelen", "3×10 per side @ 30 kg på kabelen", "2×10 per side @ 27,5 kg på kabelen", "3×10 per side @ 30 kg på kabelen", "3×10 per side @ 30 kg på kabelen"]], ["Sideplanke", ["2×30 s/side", null, null, null, null, null, null, null, null, null, null]], ["Bandwalks – strikk over knærne", [null, "2×10 steg i hver retning", "2×10 steg i hver retning", "2×10 steg i hver retning", "2×6 steg i hver retning", "2×10 steg i hver retning", "2×10 steg i hver retning", "2×10 steg i hver retning", "2×6 steg i hver retning", "2×10 steg i hver retning", "2×10 steg i hver retning"]]];
+const PAUSE = {"Belt squat": "2 min pause", "Bulgarian split squat": "90 s pause etter begge bein", "Leg extension": "60 s pause", "Hip thrust (stang over hofta)": "90 s pause", "Sideplanke": "30 s pause", "Ettbeins stående tåhev": "60 s etter begge bein", "Bandwalks – strikk over knærne": "30 s mellom sett"};
+const SS_PAUSE = {"A": "60 s", "B": "90 s", "C": "60 s"};
+const SUPERSETT = [["Seated leg curl", "Sittende tåhev, manualer på knærne"], ["Benkpress", "Lat pulldown"], ["Seated cable row, overkropp i ro", "Pallof press"], ["Seated leg curl", "Ettbeins stående tåhev"]];
+const HELK_BUILD = ["ettbeins 3×6 per bein", "3×8 per bein", "3×10", "", "3×12 per bein · kroppsvekt", "3×12", "3×10", "3×5", "3×8", "3×10", "3×10 per side", "", "2×10 steg i hver retning"];
+const STRENGTH_NEW_UNTIL = {"A": "2026-08-25", "B": "2026-09-01"};
+const PLAN = [
+ {
+  "label": "Bro",
+  "theme": "Bro-uke — 18 km bygg",
+  "strength": "A",
+  "days": [
+   {
+    "date": "2026-08-24",
+    "d": "Man",
+    "type": "easy",
+    "name": "6,2 km easy",
+    "detail": "Gjennomført.",
+    "pace": "I1–I2"
+   },
+   {
+    "date": "2026-08-25",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke A – no-legs",
+    "detail": "Gjennomført.",
+    "pace": "≈ 50 min"
+   },
+   {
+    "date": "2026-08-27",
+    "d": "Tor",
+    "type": "long",
+    "name": "18 km long",
+    "detail": "Gjennomført — snittpuls 148, midt i Z2.",
+    "pace": "HR Z2 · 7:54/km"
+   },
+   {
+    "date": "2026-08-28",
+    "d": "Fre",
+    "type": "easy",
+    "name": "5 km recovery",
+    "detail": "Gjennomført.",
+    "pace": "HR Z1"
+   }
+  ]
+ },
+ {
+  "label": "1",
+  "theme": "Reset – DELOAD",
+  "strength": "B",
+  "isDeload": true,
+  "days": [
+   {
+    "date": "2026-08-31",
+    "d": "Man",
+    "type": "deload",
+    "name": "5 km + 6 strides",
+    "detail": "Gjennomført — snittpuls 146, pace 6:47. Traff Z2 perfekt.",
+    "pace": "HR Z2 · + strides"
+   },
+   {
+    "date": "2026-09-01",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke B – leg-day",
+    "detail": "Belt squat, RDL, Bulgarians. Kort langtur å restituere til.",
+    "pace": "≈ 55 min"
+   },
+   {
+    "date": "2026-09-03",
+    "d": "Tor",
+    "type": "deload",
+    "name": "12 km rolig",
+    "detail": "Reset etter rask ramp 10 → 18. Ikke over Z2.",
+    "pace": "I1–I2 · ~7:15/km"
+   },
+   {
+    "date": "2026-09-04",
+    "d": "Fre",
+    "type": "deload",
+    "name": "4 km eller gåtur",
+    "detail": "Siste uke med fredagsøkt — fra uke 37 flyttes den til lørdag som kvalitetsøkt.",
+    "pace": "HR Z1"
+   }
+  ]
+ },
+ {
+  "label": "2",
+  "theme": "Bygg 1 – Terskel intro",
+  "strength": "A",
+  "days": [
+   {
+    "date": "2026-09-07",
+    "d": "Man",
+    "type": "quality",
+    "name": "Tempo 20 min",
+    "detail": "2 km opp (Z1–Z2) + 20 min på puls 156–165 + 2 km ned. KALIBRERING AV TERSKEL: kjør på puls, ikke klokke. Ikke jag et tempo — la pulsen bestemme og se hva farten blir. Farten hentes fra Strava etterpå, du trenger ikke notere noe. Dette er referansen terskelfremgang måles mot i uke 39 og 47. Den setter IKKE marathon pace — en 20-minutters innsats er 30–50 s/km raskere enn maratonfart, og MP settes etter halvmaraton i januar. HAR DU TID: utvid oppvarmingen til 4–6 km. Terskeløkter tåler — og har godt av — lang oppvarming, så det er det billigste stedet å hente ukesvolum.",
+    "pace": "I3 · ≈ 50 min"
+   },
+   {
+    "date": "2026-09-08",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke A – no-legs",
+    "detail": "Bench, row, lat pull, calf, cable crunch.",
+    "pace": "≈ 50 min"
+   },
+   {
+    "date": "2026-09-10",
+    "d": "Tor",
+    "type": "quality",
+    "name": "6 km + 8 bakkesprint",
+    "detail": "4 km rolig + 8 × 15 sek bratt bakke i full fart, gå rolig ned igjen, 2 km ned. Billigste fartsarbeidet som finnes — bygger senestyrke og teknikk med minimal slitasje. Kort oppvarming her. Økta skal være ferdig på under en time, så du er brukbar til langturen i morgen.",
+    "pace": "Z2 + 8 × 15 sek · ≈ 50 min"
+   },
+   {
+    "date": "2026-09-11",
+    "d": "Fre",
+    "type": "long",
+    "name": "16 km long",
+    "detail": "Puls 140–150, ingen avslutning over 155. Velg rute selv, gruppe er greit. Spis underveis. Legg inn RPE i Strava etterpå.",
+    "pace": "I2 · ≈ 2:00"
+   },
+   {
+    "date": "2026-09-13",
+    "d": "Søn",
+    "type": "easy",
+    "name": "4 km rolig",
+    "detail": "Ny fast økt: fjerde løpedag, to dager etter langturen. Den skal føles for lett — det er hele poenget. Puls 130–142, og går det for fort, gå ned i fart uansett hva klokka sier. Blir denne en kvalitetsøkt, ryker noe innen seks uker.",
+    "pace": "I1 · 7:20–7:45/km"
+   }
+  ]
+ },
+ {
+  "label": "3",
+  "theme": "Bygg 2 – Tempo bygger",
+  "strength": "A",
+  "days": [
+   {
+    "date": "2026-09-14",
+    "d": "Man",
+    "type": "quality",
+    "name": "Tempo 22 min",
+    "detail": "2 km opp + 22 min på puls 156–165 + 2 km ned. HAR DU TID: utvid oppvarmingen til 4–6 km. Terskeløkter tåler — og har godt av — lang oppvarming, så det er det billigste stedet å hente ukesvolum.",
+    "pace": "I3 · ≈ 55 min"
+   },
+   {
+    "date": "2026-09-15",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke A – no-legs",
+    "detail": "",
+    "pace": "≈ 50 min"
+   },
+   {
+    "date": "2026-09-17",
+    "d": "Tor",
+    "type": "quality",
+    "name": "6 km + 10 bakkesprint",
+    "detail": "To sprinter mer enn forrige uke. Kort oppvarming her. Økta skal være ferdig på under en time, så du er brukbar til langturen i morgen.",
+    "pace": "Z2 + 10 × 15 sek · ≈ 52 min"
+   },
+   {
+    "date": "2026-09-18",
+    "d": "Fre",
+    "type": "long",
+    "name": "16 km long",
+    "detail": "Ren Z2. Ingen MP-arbeid — bortkastet 28 uker fra løpet.",
+    "pace": "I2 · ≈ 2:00"
+   },
+   {
+    "date": "2026-09-20",
+    "d": "Søn",
+    "type": "easy",
+    "name": "4 km rolig",
+    "detail": "Samme som forrige søndag. Ikke øk — tre uker på samme lengde før vi rører den.",
+    "pace": "I1 · 7:20–7:45/km"
+   }
+  ]
+ },
+ {
+  "label": "4",
+  "theme": "Bygg 3 – Tempo utvidet",
+  "strength": "A",
+  "isPeak": true,
+  "days": [
+   {
+    "date": "2026-09-21",
+    "d": "Man",
+    "type": "quality",
+    "name": "Tempo 25 min",
+    "detail": "2 km opp + 25 min på puls 156–165 + 2 km ned. Samme økt som uke 37, 5 min lenger. Kjør på puls; sammenligningen mot uke 37 gjør jeg fra Strava. HAR DU TID: utvid oppvarmingen til 4–6 km. Terskeløkter tåler — og har godt av — lang oppvarming, så det er det billigste stedet å hente ukesvolum.",
+    "pace": "I3 · ≈ 60 min"
+   },
+   {
+    "date": "2026-09-22",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke A – lettere",
+    "detail": "Lette sett.",
+    "pace": "≈ 45 min"
+   },
+   {
+    "date": "2026-09-24",
+    "d": "Tor",
+    "type": "quality",
+    "name": "6 km + 10 bakkesprint",
+    "detail": "Kort oppvarming her. Økta skal være ferdig på under en time, så du er brukbar til langturen i morgen.",
+    "pace": "Z2 + 10 × 15 sek · ≈ 52 min"
+   },
+   {
+    "date": "2026-09-25",
+    "d": "Fre",
+    "type": "long",
+    "name": "18 km long",
+    "detail": "Test næring/væske allerede nå — det er en ferdighet som tar tid å lære. Langtur dagen etter kvalitet. Legg deg strengt i Z2 — hele poenget er at den er rolig. Beina er litt trøtte fra i går, og det er med vilje: i løpet løper du de siste 15 km på nettopp slike bein.",
+    "pace": "I2 · ≈ 2:15"
+   },
+   {
+    "date": "2026-09-27",
+    "d": "Søn",
+    "type": "easy",
+    "name": "4 km rolig",
+    "detail": "Siste uke på 4 km. Deload neste uke, så opp til 5 km etter det.",
+    "pace": "I1 · 7:20–7:45/km"
+   }
+  ]
+ },
+ {
+  "label": "5",
+  "theme": "DELOAD – løp og styrke",
+  "strength": "H",
+  "isDeload": true,
+  "days": [
+   {
+    "date": "2026-09-28",
+    "d": "Man",
+    "type": "deload",
+    "name": "5 km + 6 strides",
+    "detail": "Rolig med raske skritt til slutt. STRIDES: 6 × ca. 20 sek (80–100 m) på slutten av turen. Bygg opp farten jevnt til ca. 90 % — raskt og avslappet, ikke full sprint. Gå eller jogg rolig 60–90 sek mellom. Flatt underlag.",
+    "pace": "I2 · ≈ 40 min"
+   },
+   {
+    "date": "2026-09-29",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Helkropp – deload",
+    "detail": "Første økt i ny struktur. Leg extension og hip thrust tas lett i dag, så beina blir kjent med dem før byggeuka. Alle beinsett 4 reps i reserve.",
+    "pace": "≈ 50 min"
+   },
+   {
+    "date": "2026-10-01",
+    "d": "Tor",
+    "type": "deload",
+    "name": "35 min HR I1",
+    "detail": "Ute – hovedøkt.\n35 min i HR I1 (120–138). Anslått distanse ca. 4–4,5 km; appen har ikke fastsatt pace for I1. Ingen drag eller strides.\n\nMølle – 3 × 10 min + 1 × 5 min HR I1 (120–138) per person.\nLøper A og B veksler etter hver bolk. Totalt 35 min løping per person; 70 min mølletid for hele gruppa, pluss bytter. Alle bolkene går i HR I1. Ingen drag eller ekstra styrke. Bolkene er oppdelt løping med pauser, ikke en sammenhengende tur.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I1 · 35 min · ca. 4–4,5 km"
+   },
+   {
+    "date": "2026-10-02",
+    "d": "Fre",
+    "type": "deload",
+    "name": "90 min langtur HR I2",
+    "detail": "Ute – hovedøkt.\n90 min i HR I2 (139–158). Anslått distanse 11,3–12,3 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.\n\nMølle – 3 × 10 min HR I2 (139–158) per person.\nLøper A og B veksler etter hver bolk. Totalt 30 min løping per person; 60 min mølletid for hele gruppa, pluss bytter. Første 3 min av første bolk brukes til oppvarming i HR I1 (120–138), inkludert i løpetiden. Dette er en kortere, oppdelt reserveøkt og gir ikke samme langturbelastning som uteøkten. Ved flere påfølgende uker med denne reserven må langturplanen vurderes på nytt.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I2 · 90 min · ca. 11,3–12,3 km"
+   },
+   {
+    "date": "2026-10-04",
+    "d": "Søn",
+    "type": "rest",
+    "name": "Hvile",
+    "detail": "Ingen løpeøkt. Deloaduke.",
+    "pace": "Hvile"
+   }
+  ]
+ },
+ {
+  "label": "6",
+  "theme": "Base/fart 1 – I3 + stigningsløp",
+  "strength": "H",
+  "days": [
+   {
+    "date": "2026-10-05",
+    "d": "Man",
+    "type": "quality",
+    "name": "2 × 12 min HR I3 (159–167)",
+    "detail": "Ute – hovedøkt.\nTotalt 49 min: 8 min oppvarming HR I1 (120–138) + 4 min HR I2 (139–158); 2 × 12 min HR I3 (159–167), med 3 min joggepause; senk farten med HR I1 som mål; 10 min nedjogg HR I1. Grovt anslått totaldistanse ca. 6,5–7 km. HR styrer dragene; appens I3-pace 6:00–6:15/km er et anslag, ikke et pacekrav. HR stiger og faller med forsinkelse: ikke øk farten brått for å nå sonen, og ikke forleng pausen for å nå HR I1.\n\nMølle – 4 × 6 min HR I3 (159–167).\n10 min oppvarming per person: 6 min HR I1 (120–138) + 4 min HR I2 (139–158). Kjør oppvarmingen først for løper A, så B. Deretter 4 × 6 min HR I3 per person, vekselvis A og B; pause mens partneren løper. Avslutt med 6 min nedjogg HR I1 per person, først A, så B. Totalt 40 min løping per person; 80 min mølletid for hele gruppa, pluss bytter. Alternativet gir 24 min I3-arbeid med lengre pauser; det er ikke identisk med uteøkten.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I3 · 49 min · ca. 6,5–7 km"
+   },
+   {
+    "date": "2026-10-06",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Helkropp",
+    "detail": "Leg extension og hip thrust inn. Leg extension: kjenner du kneet, gå ned til 90 kg.\n\nEttbeins stående tåhev: kroppsvekt på flatt gulv, støtte med én hånd; 2 s opp, 1 s hold øverst, 2 s ned. Bandwalks: strikk over knærne; ett steg er ett sidesteg med begge føtter. Velg og noter strikken ved første økt; behold samme strikk i deload og bruk færre steg som vist.",
+    "pace": "≈ 80 min"
+   },
+   {
+    "date": "2026-10-08",
+    "d": "Tor",
+    "type": "easy",
+    "name": "40 min rolig HR I2 + 6 stigningsløp",
+    "detail": "Ute – hovedøkt.\n40 min totalt. Løp de første 30 min rolig i nedre/midtre HR I2 (139–150). I de siste 10 minuttene: 6 × 20 sek stigningsløp, med 60–70 sek svært rolig jogg mellom. Bygg farten gradvis til ca. 90 %; raskt og avslappet, aldri full sprint. Pulsen er ikke styrende under de korte stigningsløpene. Avslutt rolig slik at total løpetid blir 40 min. Dette er nevromuskulær fart, ikke en ekstra hardøkt.\n\nMølle – 4 × 10 min per person, vekselvis A og B. Første 3 min av første bolk i HR I1, deretter nedre/midtre HR I2 (139–150). I siste bolk kan 6 × 20 sek kontrollerte fartsøkninger med 60–70 sek rolig løp brukes dersom løperen er trygg på raske fartsendringer; ellers behold jevn I2. Totalt 40 min løping per person; 80 min mølletid for gruppa, pluss bytter.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Stigningsløpene skal ikke gjennomføres dersom beina er tunge etter styrken.",
+    "pace": "Rolig HR I2 139–150 · 40 min · 6 × 20 sek"
+   },
+   {
+    "date": "2026-10-09",
+    "d": "Fre",
+    "type": "long",
+    "name": "90 min langtur HR I2",
+    "detail": "Ute – hovedøkt.\n90 min i HR I2 (139–158). Anslått distanse 11,3–12,3 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.\n\nMølle – 3 × 15 min HR I2 (139–158) per person.\nLøper A og B veksler etter hver bolk. Totalt 45 min løping per person; 90 min mølletid for hele gruppa, pluss bytter. Første 3 min av første bolk brukes til oppvarming i HR I1 (120–138), inkludert i løpetiden. Dette er en kortere, oppdelt reserveøkt og gir ikke samme langturbelastning som uteøkten. Ved flere påfølgende uker med denne reserven må langturplanen vurderes på nytt.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I2 · 90 min · ca. 11,3–12,3 km"
+   },
+   {
+    "date": "2026-10-11",
+    "d": "Søn",
+    "type": "easy",
+    "name": "30 min HR I2",
+    "detail": "Ute – hovedøkt.\n30 min i HR I2 (139–158). Grovt distanseanslag 4,1–4,6 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (120–138) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.\n\nMølle – 3 × 10 min HR I2 (139–158) per person.\nLøper A og B veksler etter hver bolk. Totalt 30 min løping per person; 60 min mølletid for hele gruppa, pluss bytter. Første 3 min av første bolk brukes til oppvarming i HR I1 (120–138), inkludert i løpetiden; deretter HR I2. HR I1 er alternativ ved behov for lavere belastning. Bolkene er oppdelt løping med pauser, ikke en sammenhengende tur.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I2 · 30 min · ca. 4,1–4,6 km"
+   }
+  ]
+ },
+ {
+  "label": "7",
+  "theme": "Base/fart 2 – kontrollert I4",
+  "strength": "H",
+  "days": [
+   {
+    "date": "2026-10-12",
+    "d": "Man",
+    "type": "quality",
+    "name": "6 × 3 min nedre HR I4 (168–173)",
+    "detail": "Ute – hovedøkt.\nTotalt 50 min: 8 min oppvarming HR I1 (120–138) + 4 min HR I2 (139–150); 6 × 3 min i nedre HR I4 (168–173, absolutt tak 175), med 2 min rolig jogg mellom dragene; 10 min nedjogg HR I1. Grovt anslått totaldistanse ca. 7–7,5 km. Dette er ukas eneste harde løpeøkt og erstatter I3-økten; den kommer ikke i tillegg. Løp kontrollert rundt RPE 7/10. Pulsen stiger med forsinkelse, særlig i første drag: ikke sprint eller øk brått for å jage sonen. Avslutt økten dersom steget blir tungt eller ukontrollert.\n\nMølle – 6 × 3 min nedre HR I4 (168–173) per person.\n10 min oppvarming per person: 6 min HR I1 (120–138) + 4 min HR I2 (139–150). Kjør oppvarmingen først for løper A, så B. Deretter 6 × 3 min per person, vekselvis A og B; rolig pause mens partneren løper. Avslutt med 6 min nedjogg HR I1 per person, først A, så B. Totalt 34 min løping per person; 68 min mølletid for hele gruppa, pluss bytter. Pausen blir lengre enn ute fordi partneren løper; alternativet er derfor ikke identisk med uteøkten.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Øk fart gradvis etter pausene og ikke jag pulsen med brå fartsøkning.",
+    "pace": "Nedre HR I4 · 50 min · ca. 7–7,5 km"
+   },
+   {
+    "date": "2026-10-13",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Helkropp",
+    "detail": "Ettbeins stående tåhev: kroppsvekt på flatt gulv, støtte med én hånd; 2 s opp, 1 s hold øverst, 2 s ned. Bandwalks: strikk over knærne; ett steg er ett sidesteg med begge føtter. Velg og noter strikken ved første økt; behold samme strikk i deload og bruk færre steg som vist.",
+    "pace": "≈ 80 min"
+   },
+   {
+    "date": "2026-10-15",
+    "d": "Tor",
+    "type": "easy",
+    "name": "40 min rolig HR I2 (139–150)",
+    "detail": "Ute – hovedøkt.\n40 min rolig i nedre/midtre HR I2 (139–150). Ingen drag eller strides denne uka fordi mandagens økt gikk i I4. Tid og kontrollert innsats styrer; distansen er ikke et krav. HR I1 (120–138) er alternativ ved tunge bein.\n\nMølle – 4 × 10 min HR I2 (139–150) per person. Løper A og B veksler etter hver bolk. Første 3 min av første bolk brukes til oppvarming i HR I1. Totalt 40 min løping per person; 80 min mølletid for gruppa, pluss bytter. Bolkene er oppdelt løping med pauser og er ikke identiske med en sammenhengende tur.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Øk fart gradvis etter pausene.",
+    "pace": "Rolig HR I2 139–150 · 40 min"
+   },
+   {
+    "date": "2026-10-16",
+    "d": "Fre",
+    "type": "long",
+    "name": "95 min langtur HR I2",
+    "detail": "Ute – hovedøkt.\n95 min i HR I2 (139–158). Anslått distanse 11,9–13,0 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.\n\nMølle – 3 × 15 min HR I2 (139–158) per person.\nLøper A og B veksler etter hver bolk. Totalt 45 min løping per person; 90 min mølletid for hele gruppa, pluss bytter. Første 3 min av første bolk brukes til oppvarming i HR I1 (120–138), inkludert i løpetiden. Dette er en kortere, oppdelt reserveøkt og gir ikke samme langturbelastning som uteøkten. Ved flere påfølgende uker med denne reserven må langturplanen vurderes på nytt.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I2 · 95 min · ca. 11,9–13,0 km"
+   },
+   {
+    "date": "2026-10-18",
+    "d": "Søn",
+    "type": "easy",
+    "name": "30 min HR I2",
+    "detail": "Ute – hovedøkt.\n30 min i HR I2 (139–158). Grovt distanseanslag 4,1–4,6 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (120–138) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.\n\nMølle – 3 × 10 min HR I2 (139–158) per person.\nLøper A og B veksler etter hver bolk. Totalt 30 min løping per person; 60 min mølletid for hele gruppa, pluss bytter. Første 3 min av første bolk brukes til oppvarming i HR I1 (120–138), inkludert i løpetiden; deretter HR I2. HR I1 er alternativ ved behov for lavere belastning. Bolkene er oppdelt løping med pauser, ikke en sammenhengende tur.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I2 · 30 min · ca. 4,1–4,6 km"
+   }
+  ]
+ },
+ {
+  "label": "8",
+  "theme": "Base/fart 3 – I3 + stigningsløp",
+  "strength": "H",
+  "isPeak": true,
+  "days": [
+   {
+    "date": "2026-10-19",
+    "d": "Man",
+    "type": "quality",
+    "name": "3 × 10 min HR I3 (159–167)",
+    "detail": "Ute – hovedøkt.\nTotalt 56 min: 8 min oppvarming HR I1 (120–138) + 4 min HR I2 (139–158); 3 × 10 min HR I3 (159–167), med 2 min joggepause; senk farten med HR I1 som mål; 10 min nedjogg HR I1. Grovt anslått totaldistanse ca. 7,5–8 km. HR styrer dragene; appens I3-pace 6:00–6:15/km er et anslag, ikke et pacekrav. HR stiger og faller med forsinkelse: ikke øk farten brått for å nå sonen, og ikke forleng pausen for å nå HR I1.\n\nMølle – 4 × 6 min HR I3 (159–167).\n10 min oppvarming per person: 6 min HR I1 (120–138) + 4 min HR I2 (139–158). Kjør oppvarmingen først for løper A, så B. Deretter 4 × 6 min HR I3 per person, vekselvis A og B; pause mens partneren løper. Avslutt med 6 min nedjogg HR I1 per person, først A, så B. Totalt 40 min løping per person; 80 min mølletid for hele gruppa, pluss bytter. Alternativet gir 24 min I3-arbeid med lengre pauser; det er ikke identisk med uteøkten.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I3 · 56 min · ca. 7,5–8 km"
+   },
+   {
+    "date": "2026-10-20",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Helkropp – toppuke",
+    "detail": "Hold vekten fra forrige uke.\n\nEttbeins stående tåhev: kroppsvekt på flatt gulv, støtte med én hånd; 2 s opp, 1 s hold øverst, 2 s ned. Bandwalks: strikk over knærne; ett steg er ett sidesteg med begge føtter. Velg og noter strikken ved første økt; behold samme strikk i deload og bruk færre steg som vist.",
+    "pace": "≈ 80 min"
+   },
+   {
+    "date": "2026-10-22",
+    "d": "Tor",
+    "type": "easy",
+    "name": "40 min rolig HR I2 + 6 stigningsløp",
+    "detail": "Ute – hovedøkt.\n40 min totalt. Løp de første 30 min rolig i nedre/midtre HR I2 (139–150). I de siste 10 minuttene: 6 × 20 sek stigningsløp, med 60–70 sek svært rolig jogg mellom. Bygg farten gradvis til ca. 90 %; raskt og avslappet, aldri full sprint. Pulsen er ikke styrende under de korte stigningsløpene. Avslutt rolig slik at total løpetid blir 40 min. Dette er nevromuskulær fart, ikke en ekstra hardøkt.\n\nMølle – 4 × 10 min per person, vekselvis A og B. Første 3 min av første bolk i HR I1, deretter nedre/midtre HR I2 (139–150). I siste bolk kan 6 × 20 sek kontrollerte fartsøkninger med 60–70 sek rolig løp brukes dersom løperen er trygg på raske fartsendringer; ellers behold jevn I2. Totalt 40 min løping per person; 80 min mølletid for gruppa, pluss bytter.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Stigningsløpene skal ikke gjennomføres dersom beina er tunge etter styrken.",
+    "pace": "Rolig HR I2 139–150 · 40 min · 6 × 20 sek"
+   },
+   {
+    "date": "2026-10-23",
+    "d": "Fre",
+    "type": "long",
+    "name": "100 min langtur HR I2",
+    "detail": "Ute – hovedøkt.\n100 min i HR I2 (139–158). Anslått distanse 12,5–13,6 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.\n\nMølle – 3 × 15 min HR I2 (139–158) per person.\nLøper A og B veksler etter hver bolk. Totalt 45 min løping per person; 90 min mølletid for hele gruppa, pluss bytter. Første 3 min av første bolk brukes til oppvarming i HR I1 (120–138), inkludert i løpetiden. Dette er en kortere, oppdelt reserveøkt og gir ikke samme langturbelastning som uteøkten. Ved flere påfølgende uker med denne reserven må langturplanen vurderes på nytt.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I2 · 100 min · ca. 12,5–13,6 km"
+   },
+   {
+    "date": "2026-10-25",
+    "d": "Søn",
+    "type": "easy",
+    "name": "30 min HR I2",
+    "detail": "Ute – hovedøkt.\n30 min i HR I2 (139–158). Grovt distanseanslag 4,1–4,6 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (120–138) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.\n\nMølle – 3 × 10 min HR I2 (139–158) per person.\nLøper A og B veksler etter hver bolk. Totalt 30 min løping per person; 60 min mølletid for hele gruppa, pluss bytter. Første 3 min av første bolk brukes til oppvarming i HR I1 (120–138), inkludert i løpetiden; deretter HR I2. HR I1 er alternativ ved behov for lavere belastning. Bolkene er oppdelt løping med pauser, ikke en sammenhengende tur.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I2 · 30 min · ca. 4,1–4,6 km"
+   }
+  ]
+ },
+ {
+  "label": "9",
+  "theme": "DELOAD – redusert løp og styrke",
+  "strength": "H",
+  "isDeload": true,
+  "days": [
+   {
+    "date": "2026-10-26",
+    "d": "Man",
+    "type": "deload",
+    "name": "35 min HR I1",
+    "detail": "Ute – hovedøkt.\n35 min i HR I1 (120–138). Anslått distanse ca. 4–4,5 km; appen har ikke fastsatt pace for I1. Ingen drag eller strides.\n\nMølle – 3 × 10 min + 1 × 5 min HR I1 (120–138) per person.\nLøper A og B veksler etter hver bolk. Totalt 35 min løping per person; 70 min mølletid for hele gruppa, pluss bytter. Alle bolkene går i HR I1. Ingen drag eller ekstra styrke. Bolkene er oppdelt løping med pauser, ikke en sammenhengende tur.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I1 · 35 min · ca. 4–4,5 km"
+   },
+   {
+    "date": "2026-10-27",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Helkropp – deload",
+    "detail": "Samme øvelser, 2 sett og ca. 10 % lettere vekt enn forrige bygguke. Bandwalks 2 × 6 steg i hver retning; ettbeins stående tåhev 2 × 10 per bein.\n\nEttbeins stående tåhev: kroppsvekt på flatt gulv, støtte med én hånd; 2 s opp, 1 s hold øverst, 2 s ned. Bandwalks: strikk over knærne; ett steg er ett sidesteg med begge føtter. Velg og noter strikken ved første økt; behold samme strikk i deload og bruk færre steg som vist.",
+    "pace": "≈ 55 min"
+   },
+   {
+    "date": "2026-10-29",
+    "d": "Tor",
+    "type": "deload",
+    "name": "30 min HR I1",
+    "detail": "Ute – hovedøkt.\n30 min i HR I1 (120–138). Anslått distanse ca. 3,5–4 km; appen har ikke fastsatt pace for I1. Ingen drag eller strides.\n\nMølle – 3 × 10 min HR I1 (120–138) per person.\nLøper A og B veksler etter hver bolk. Totalt 30 min løping per person; 60 min mølletid for hele gruppa, pluss bytter. Alle bolkene går i HR I1. Ingen drag eller ekstra styrke. Bolkene er oppdelt løping med pauser, ikke en sammenhengende tur.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I1 · 30 min · ca. 3,5–4 km"
+   },
+   {
+    "date": "2026-10-30",
+    "d": "Fre",
+    "type": "deload",
+    "name": "65 min langtur HR I2",
+    "detail": "Ute – hovedøkt.\n65 min i HR I2 (139–158). Anslått distanse 8,1–8,9 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.\n\nMølle – 3 × 10 min HR I2 (139–158) per person.\nLøper A og B veksler etter hver bolk. Totalt 30 min løping per person; 60 min mølletid for hele gruppa, pluss bytter. Første 3 min av første bolk brukes til oppvarming i HR I1 (120–138), inkludert i løpetiden. Dette er en kortere, oppdelt reserveøkt og gir ikke samme langturbelastning som uteøkten. Ved flere påfølgende uker med denne reserven må langturplanen vurderes på nytt.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I2 · 65 min · ca. 8,1–8,9 km"
+   },
+   {
+    "date": "2026-11-01",
+    "d": "Søn",
+    "type": "rest",
+    "name": "Hvile",
+    "detail": "Ingen løpeøkt. Deloaduke.",
+    "pace": "Hvile"
+   }
+  ]
+ },
+ {
+  "label": "10",
+  "theme": "Base/fart 4 – kontrollert I4",
+  "strength": "H",
+  "days": [
+   {
+    "date": "2026-11-02",
+    "d": "Man",
+    "type": "quality",
+    "name": "5 × 4 min nedre HR I4 (168–173)",
+    "detail": "Ute – hovedøkt.\nTotalt 52 min: 8 min oppvarming HR I1 (120–138) + 4 min HR I2 (139–150); 5 × 4 min i nedre HR I4 (168–173, absolutt tak 175), med 2,5 min rolig jogg mellom dragene; 10 min nedjogg HR I1. Grovt anslått totaldistanse ca. 7–7,5 km. Dette er ukas eneste harde løpeøkt og erstatter I3-økten; den kommer ikke i tillegg. Løp kontrollert rundt RPE 7/10. Pulsen stiger med forsinkelse, særlig i første drag: ikke sprint eller øk brått for å jage sonen. Avslutt økten dersom steget blir tungt eller ukontrollert.\n\nMølle – 5 × 4 min nedre HR I4 (168–173) per person.\n10 min oppvarming per person: 6 min HR I1 (120–138) + 4 min HR I2 (139–150). Kjør oppvarmingen først for løper A, så B. Deretter 5 × 4 min per person, vekselvis A og B; rolig pause mens partneren løper. Avslutt med 6 min nedjogg HR I1 per person, først A, så B. Totalt 36 min løping per person; 72 min mølletid for hele gruppa, pluss bytter. Pausen blir lengre enn ute fordi partneren løper; alternativet er derfor ikke identisk med uteøkten.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Øk fart gradvis etter pausene og ikke jag pulsen med brå fartsøkning.",
+    "pace": "Nedre HR I4 · 52 min · ca. 7–7,5 km"
+   },
+   {
+    "date": "2026-11-03",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Helkropp",
+    "detail": "Ettbeins stående tåhev: kroppsvekt på flatt gulv, støtte med én hånd; 2 s opp, 1 s hold øverst, 2 s ned. Bandwalks: strikk over knærne; ett steg er ett sidesteg med begge føtter. Velg og noter strikken ved første økt; behold samme strikk i deload og bruk færre steg som vist.",
+    "pace": "≈ 80 min"
+   },
+   {
+    "date": "2026-11-05",
+    "d": "Tor",
+    "type": "easy",
+    "name": "40 min rolig HR I2 (139–150)",
+    "detail": "Ute – hovedøkt.\n40 min rolig i nedre/midtre HR I2 (139–150). Ingen drag eller strides denne uka fordi mandagens økt gikk i I4. Tid og kontrollert innsats styrer; distansen er ikke et krav. HR I1 (120–138) er alternativ ved tunge bein.\n\nMølle – 4 × 10 min HR I2 (139–150) per person. Løper A og B veksler etter hver bolk. Første 3 min av første bolk brukes til oppvarming i HR I1. Totalt 40 min løping per person; 80 min mølletid for gruppa, pluss bytter. Bolkene er oppdelt løping med pauser og er ikke identiske med en sammenhengende tur.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Øk fart gradvis etter pausene.",
+    "pace": "Rolig HR I2 139–150 · 40 min"
+   },
+   {
+    "date": "2026-11-06",
+    "d": "Fre",
+    "type": "long",
+    "name": "90 min langtur HR I2",
+    "detail": "Ute – hovedøkt.\n90 min i HR I2 (139–158). Anslått distanse 11,3–12,3 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.\n\nMølle – 3 × 15 min HR I2 (139–158) per person.\nLøper A og B veksler etter hver bolk. Totalt 45 min løping per person; 90 min mølletid for hele gruppa, pluss bytter. Første 3 min av første bolk brukes til oppvarming i HR I1 (120–138), inkludert i løpetiden. Dette er en kortere, oppdelt reserveøkt og gir ikke samme langturbelastning som uteøkten. Ved flere påfølgende uker med denne reserven må langturplanen vurderes på nytt.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I2 · 90 min · ca. 11,3–12,3 km"
+   },
+   {
+    "date": "2026-11-08",
+    "d": "Søn",
+    "type": "easy",
+    "name": "30 min HR I2",
+    "detail": "Ute – hovedøkt.\n30 min i HR I2 (139–158). Grovt distanseanslag 4,1–4,6 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (120–138) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.\n\nMølle – 3 × 10 min HR I2 (139–158) per person.\nLøper A og B veksler etter hver bolk. Totalt 30 min løping per person; 60 min mølletid for hele gruppa, pluss bytter. Første 3 min av første bolk brukes til oppvarming i HR I1 (120–138), inkludert i løpetiden; deretter HR I2. HR I1 er alternativ ved behov for lavere belastning. Bolkene er oppdelt løping med pauser, ikke en sammenhengende tur.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I2 · 30 min · ca. 4,1–4,6 km"
+   }
+  ]
+ },
+ {
+  "label": "11",
+  "theme": "Base/fart 5 – I3 + stigningsløp",
+  "strength": "H",
+  "days": [
+   {
+    "date": "2026-11-09",
+    "d": "Man",
+    "type": "quality",
+    "name": "2 × 15 min HR I3 (159–167)",
+    "detail": "Ute – hovedøkt.\nTotalt 55 min: 8 min oppvarming HR I1 (120–138) + 4 min HR I2 (139–150); 2 × 15 min HR I3 (159–167), med 3 min rolig jogg; 10 min nedjogg HR I1. Grovt anslått totaldistanse ca. 7,5–8 km. HR styrer dragene; løp jevnt og kontrollert, og ikke jag pulsen med brå fartsøkning.\n\nMølle – 4 × 6 min HR I3 (159–167).\n10 min oppvarming per person: 6 min HR I1 + 4 min HR I2. Kjør oppvarmingen først for løper A, så B. Deretter 4 × 6 min per person, vekselvis A og B; pause mens partneren løper. Avslutt med 6 min nedjogg HR I1 per person. Totalt 40 min løping per person; 80 min mølletid for hele gruppa, pluss bytter. Alternativet gir 24 min I3-arbeid med lengre pauser og er ikke identisk med uteøkten.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet.",
+    "pace": "HR I3 · 55 min · ca. 7,5–8 km"
+   },
+   {
+    "date": "2026-11-10",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Helkropp",
+    "detail": "Ettbeins belt squat inn (splittstilling i beltet), start ~60 kg per bein. Tillater ikke maskinen det: bli på 3×8 @ 100 kg.\n\nEttbeins stående tåhev: kroppsvekt på flatt gulv, støtte med én hånd; 2 s opp, 1 s hold øverst, 2 s ned. Bandwalks: strikk over knærne; ett steg er ett sidesteg med begge føtter. Velg og noter strikken ved første økt; behold samme strikk i deload og bruk færre steg som vist.",
+    "pace": "≈ 80 min"
+   },
+   {
+    "date": "2026-11-12",
+    "d": "Tor",
+    "type": "easy",
+    "name": "40 min rolig HR I2 + 6 stigningsløp",
+    "detail": "Ute – hovedøkt.\n40 min totalt. Løp de første 30 min rolig i nedre/midtre HR I2 (139–150). I de siste 10 minuttene: 6 × 20 sek stigningsløp, med 60–70 sek svært rolig jogg mellom. Bygg farten gradvis til ca. 90 %; raskt og avslappet, aldri full sprint. Pulsen er ikke styrende under de korte stigningsløpene. Avslutt rolig slik at total løpetid blir 40 min. Dette er nevromuskulær fart, ikke en ekstra hardøkt.\n\nMølle – 4 × 10 min per person, vekselvis A og B. Første 3 min av første bolk i HR I1, deretter nedre/midtre HR I2 (139–150). I siste bolk kan 6 × 20 sek kontrollerte fartsøkninger med 60–70 sek rolig løp brukes dersom løperen er trygg på raske fartsendringer; ellers behold jevn I2. Totalt 40 min løping per person; 80 min mølletid for gruppa, pluss bytter.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Stigningsløpene skal ikke gjennomføres dersom beina er tunge etter styrken.",
+    "pace": "Rolig HR I2 139–150 · 40 min · 6 × 20 sek"
+   },
+   {
+    "date": "2026-11-13",
+    "d": "Fre",
+    "type": "long",
+    "name": "95 min langtur HR I2",
+    "detail": "Ute – hovedøkt.\n95 min i HR I2 (139–158). Anslått distanse 11,9–13,0 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.\n\nMølle – 3 × 15 min HR I2 (139–158) per person.\nLøper A og B veksler etter hver bolk. Totalt 45 min løping per person; 90 min mølletid for hele gruppa, pluss bytter. Første 3 min av første bolk brukes til oppvarming i HR I1 (120–138), inkludert i løpetiden. Dette er en kortere, oppdelt reserveøkt og gir ikke samme langturbelastning som uteøkten. Ved flere påfølgende uker med denne reserven må langturplanen vurderes på nytt.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I2 · 95 min · ca. 11,9–13,0 km"
+   },
+   {
+    "date": "2026-11-15",
+    "d": "Søn",
+    "type": "easy",
+    "name": "30 min HR I2",
+    "detail": "Ute – hovedøkt.\n30 min i HR I2 (139–158). Grovt distanseanslag 4,1–4,6 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (120–138) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.\n\nMølle – 3 × 10 min HR I2 (139–158) per person.\nLøper A og B veksler etter hver bolk. Totalt 30 min løping per person; 60 min mølletid for hele gruppa, pluss bytter. Første 3 min av første bolk brukes til oppvarming i HR I1 (120–138), inkludert i løpetiden; deretter HR I2. HR I1 er alternativ ved behov for lavere belastning. Bolkene er oppdelt løping med pauser, ikke en sammenhengende tur.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I2 · 30 min · ca. 4,1–4,6 km"
+   }
+  ]
+ },
+ {
+  "label": "12",
+  "theme": "Base/fart 6 – kontrollert I4",
+  "strength": "H",
+  "isPeak": true,
+  "days": [
+   {
+    "date": "2026-11-16",
+    "d": "Man",
+    "type": "quality",
+    "name": "6 × 3 min nedre HR I4 (168–173)",
+    "detail": "Ute – hovedøkt.\nTotalt 50 min: 8 min oppvarming HR I1 (120–138) + 4 min HR I2 (139–150); 6 × 3 min i nedre HR I4 (168–173, absolutt tak 175), med 2 min rolig jogg mellom dragene; 10 min nedjogg HR I1. Grovt anslått totaldistanse ca. 7–7,5 km. Dette er ukas eneste harde løpeøkt og erstatter I3-økten; den kommer ikke i tillegg. Løp kontrollert rundt RPE 7/10. Pulsen stiger med forsinkelse, særlig i første drag: ikke sprint eller øk brått for å jage sonen. Avslutt økten dersom steget blir tungt eller ukontrollert.\n\nMølle – 6 × 3 min nedre HR I4 (168–173) per person.\n10 min oppvarming per person: 6 min HR I1 (120–138) + 4 min HR I2 (139–150). Kjør oppvarmingen først for løper A, så B. Deretter 6 × 3 min per person, vekselvis A og B; rolig pause mens partneren løper. Avslutt med 6 min nedjogg HR I1 per person, først A, så B. Totalt 34 min løping per person; 68 min mølletid for hele gruppa, pluss bytter. Pausen blir lengre enn ute fordi partneren løper; alternativet er derfor ikke identisk med uteøkten.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Øk fart gradvis etter pausene og ikke jag pulsen med brå fartsøkning.",
+    "pace": "Nedre HR I4 · 50 min · ca. 7–7,5 km"
+   },
+   {
+    "date": "2026-11-17",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Helkropp – toppuke",
+    "detail": "Hold vekten fra forrige uke.\n\nEttbeins stående tåhev: kroppsvekt på flatt gulv, støtte med én hånd; 2 s opp, 1 s hold øverst, 2 s ned. Bandwalks: strikk over knærne; ett steg er ett sidesteg med begge føtter. Velg og noter strikken ved første økt; behold samme strikk i deload og bruk færre steg som vist.",
+    "pace": "≈ 80 min"
+   },
+   {
+    "date": "2026-11-19",
+    "d": "Tor",
+    "type": "easy",
+    "name": "40 min rolig HR I2 (139–150)",
+    "detail": "Ute – hovedøkt.\n40 min rolig i nedre/midtre HR I2 (139–150). Ingen drag eller strides denne uka fordi mandagens økt gikk i I4. Tid og kontrollert innsats styrer; distansen er ikke et krav. HR I1 (120–138) er alternativ ved tunge bein.\n\nMølle – 4 × 10 min HR I2 (139–150) per person. Løper A og B veksler etter hver bolk. Første 3 min av første bolk brukes til oppvarming i HR I1. Totalt 40 min løping per person; 80 min mølletid for gruppa, pluss bytter. Bolkene er oppdelt løping med pauser og er ikke identiske med en sammenhengende tur.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Øk fart gradvis etter pausene.",
+    "pace": "Rolig HR I2 139–150 · 40 min"
+   },
+   {
+    "date": "2026-11-20",
+    "d": "Fre",
+    "type": "long",
+    "name": "100 min langtur HR I2",
+    "detail": "Ute – hovedøkt.\n100 min i HR I2 (139–158). Anslått distanse 12,5–13,6 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.\n\nMølle – 3 × 15 min HR I2 (139–158) per person.\nLøper A og B veksler etter hver bolk. Totalt 45 min løping per person; 90 min mølletid for hele gruppa, pluss bytter. Første 3 min av første bolk brukes til oppvarming i HR I1 (120–138), inkludert i løpetiden. Dette er en kortere, oppdelt reserveøkt og gir ikke samme langturbelastning som uteøkten. Ved flere påfølgende uker med denne reserven må langturplanen vurderes på nytt.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I2 · 100 min · ca. 12,5–13,6 km"
+   },
+   {
+    "date": "2026-11-22",
+    "d": "Søn",
+    "type": "easy",
+    "name": "30 min HR I2",
+    "detail": "Ute – hovedøkt.\n30 min i HR I2 (139–158). Grovt distanseanslag 4,1–4,6 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (120–138) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.\n\nMølle – 3 × 10 min HR I2 (139–158) per person.\nLøper A og B veksler etter hver bolk. Totalt 30 min løping per person; 60 min mølletid for hele gruppa, pluss bytter. Første 3 min av første bolk brukes til oppvarming i HR I1 (120–138), inkludert i løpetiden; deretter HR I2. HR I1 er alternativ ved behov for lavere belastning. Bolkene er oppdelt løping med pauser, ikke en sammenhengende tur.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I2 · 30 min · ca. 4,1–4,6 km"
+   }
+  ]
+ },
+ {
+  "label": "13",
+  "theme": "DELOAD – redusert løp og styrke",
+  "strength": "H",
+  "isDeload": true,
+  "days": [
+   {
+    "date": "2026-11-23",
+    "d": "Man",
+    "type": "deload",
+    "name": "35 min HR I1",
+    "detail": "Ute – hovedøkt.\n35 min i HR I1 (120–138). Anslått distanse ca. 4–4,5 km; appen har ikke fastsatt pace for I1. Ingen drag eller strides.\n\nMølle – 3 × 10 min + 1 × 5 min HR I1 (120–138) per person.\nLøper A og B veksler etter hver bolk. Totalt 35 min løping per person; 70 min mølletid for hele gruppa, pluss bytter. Alle bolkene går i HR I1. Ingen drag eller ekstra styrke. Bolkene er oppdelt løping med pauser, ikke en sammenhengende tur.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I1 · 35 min · ca. 4–4,5 km"
+   },
+   {
+    "date": "2026-11-24",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Helkropp – deload",
+    "detail": "Samme økt, 2 sett, ca. 10 % lettere enn forrige bygguke. Bandwalks 2 × 6 steg i hver retning; ettbeins stående tåhev 2 × 10 per bein.\n\nEttbeins stående tåhev: kroppsvekt på flatt gulv, støtte med én hånd; 2 s opp, 1 s hold øverst, 2 s ned. Bandwalks: strikk over knærne; ett steg er ett sidesteg med begge føtter. Velg og noter strikken ved første økt; behold samme strikk i deload og bruk færre steg som vist.",
+    "pace": "≈ 55 min"
+   },
+   {
+    "date": "2026-11-26",
+    "d": "Tor",
+    "type": "deload",
+    "name": "30 min HR I1",
+    "detail": "Ute – hovedøkt.\n30 min i HR I1 (120–138). Anslått distanse ca. 3,5–4 km; appen har ikke fastsatt pace for I1. Ingen drag eller strides.\n\nMølle – 3 × 10 min HR I1 (120–138) per person.\nLøper A og B veksler etter hver bolk. Totalt 30 min løping per person; 60 min mølletid for hele gruppa, pluss bytter. Alle bolkene går i HR I1. Ingen drag eller ekstra styrke. Bolkene er oppdelt løping med pauser, ikke en sammenhengende tur.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I1 · 30 min · ca. 3,5–4 km"
+   },
+   {
+    "date": "2026-11-27",
+    "d": "Fre",
+    "type": "deload",
+    "name": "65 min langtur HR I2",
+    "detail": "Ute – hovedøkt.\n65 min i HR I2 (139–158). Anslått distanse 8,1–8,9 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.\n\nMølle – 3 × 10 min HR I2 (139–158) per person.\nLøper A og B veksler etter hver bolk. Totalt 30 min løping per person; 60 min mølletid for hele gruppa, pluss bytter. Første 3 min av første bolk brukes til oppvarming i HR I1 (120–138), inkludert i løpetiden. Dette er en kortere, oppdelt reserveøkt og gir ikke samme langturbelastning som uteøkten. Ved flere påfølgende uker med denne reserven må langturplanen vurderes på nytt.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I2 · 65 min · ca. 8,1–8,9 km"
+   },
+   {
+    "date": "2026-11-29",
+    "d": "Søn",
+    "type": "rest",
+    "name": "Hvile",
+    "detail": "Ingen løpeøkt. Deloaduke.",
+    "pace": "Hvile"
+   }
+  ]
+ },
+ {
+  "label": "14",
+  "theme": "Base/fart 7 – I3 + stigningsløp",
+  "strength": "H",
+  "days": [
+   {
+    "date": "2026-11-30",
+    "d": "Man",
+    "type": "quality",
+    "name": "2 × 15 min HR I3 (159–167)",
+    "detail": "Ute – hovedøkt.\nTotalt 55 min: 8 min oppvarming HR I1 (120–138) + 4 min HR I2 (139–158); 2 × 15 min HR I3 (159–167), med 3 min joggepause; senk farten med HR I1 som mål; 10 min nedjogg HR I1. Grovt anslått totaldistanse ca. 7,5–8 km. HR styrer dragene; appens I3-pace 6:00–6:15/km er et anslag, ikke et pacekrav. HR stiger og faller med forsinkelse: ikke øk farten brått for å nå sonen, og ikke forleng pausen for å nå HR I1.\n\nMølle – 4 × 6 min HR I3 (159–167).\n10 min oppvarming per person: 6 min HR I1 (120–138) + 4 min HR I2 (139–158). Kjør oppvarmingen først for løper A, så B. Deretter 4 × 6 min HR I3 per person, vekselvis A og B; pause mens partneren løper. Avslutt med 6 min nedjogg HR I1 per person, først A, så B. Totalt 40 min løping per person; 80 min mølletid for hele gruppa, pluss bytter. Alternativet gir 24 min I3-arbeid med lengre pauser; det er ikke identisk med uteøkten.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I3 · 55 min · ca. 7,5–8 km"
+   },
+   {
+    "date": "2026-12-01",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Helkropp",
+    "detail": "Ettbeins stående tåhev: kroppsvekt på flatt gulv, støtte med én hånd; 2 s opp, 1 s hold øverst, 2 s ned. Bandwalks: strikk over knærne; ett steg er ett sidesteg med begge føtter. Velg og noter strikken ved første økt; behold samme strikk i deload og bruk færre steg som vist.",
+    "pace": "≈ 80 min"
+   },
+   {
+    "date": "2026-12-03",
+    "d": "Tor",
+    "type": "easy",
+    "name": "40 min rolig HR I2 + 6 stigningsløp",
+    "detail": "Ute – hovedøkt.\n40 min totalt. Løp de første 30 min rolig i nedre/midtre HR I2 (139–150). I de siste 10 minuttene: 6 × 20 sek stigningsløp, med 60–70 sek svært rolig jogg mellom. Bygg farten gradvis til ca. 90 %; raskt og avslappet, aldri full sprint. Pulsen er ikke styrende under de korte stigningsløpene. Avslutt rolig slik at total løpetid blir 40 min. Dette er nevromuskulær fart, ikke en ekstra hardøkt.\n\nMølle – 4 × 10 min per person, vekselvis A og B. Første 3 min av første bolk i HR I1, deretter nedre/midtre HR I2 (139–150). I siste bolk kan 6 × 20 sek kontrollerte fartsøkninger med 60–70 sek rolig løp brukes dersom løperen er trygg på raske fartsendringer; ellers behold jevn I2. Totalt 40 min løping per person; 80 min mølletid for gruppa, pluss bytter.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Stigningsløpene skal ikke gjennomføres dersom beina er tunge etter styrken.",
+    "pace": "Rolig HR I2 139–150 · 40 min · 6 × 20 sek"
+   },
+   {
+    "date": "2026-12-04",
+    "d": "Fre",
+    "type": "long",
+    "name": "50–60 min rolig",
+    "detail": "Ute. Rolig I2 139–150, tak 60 min (vintertaket gjelder fra nå). 151–158 er greit bare kort i bakker. Ingen drag. Gruppe: rolig-regelen gjelder, tak 150.\n\nLøper du minst 50 min sammenhengende i dag eller i helgen uten at noe verker, blir fredagsøkta 11.12 på 55 min. Ellers 50 min.\n\nMølle: A/B: 3 × 10 min I2 139–150 hver. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 50–60 min"
+   },
+   {
+    "date": "2026-12-06",
+    "d": "Søn",
+    "type": "easy",
+    "name": "30 min HR I2",
+    "detail": "Ute – hovedøkt.\n30 min i HR I2 (139–158). Grovt distanseanslag 4,1–4,6 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (120–138) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.\n\nMølle – 3 × 10 min HR I2 (139–158) per person.\nLøper A og B veksler etter hver bolk. Totalt 30 min løping per person; 60 min mølletid for hele gruppa, pluss bytter. Første 3 min av første bolk brukes til oppvarming i HR I1 (120–138), inkludert i løpetiden; deretter HR I2. HR I1 er alternativ ved behov for lavere belastning. Bolkene er oppdelt løping med pauser, ikke en sammenhengende tur.\nTo personer per mølle; de to parene følger samme opplegg samtidig. Bytt først når beltet er stoppet. Pausen er partnerens bolk og tiden til begge byttene; hvil eller gå mens du venter. Oppgitt løpetid gjelder per person, og byttetid kommer i tillegg til gruppetiden. Øk fart gradvis etter pausene; ikke jag nedre HR-grense med brå fartsøkning.",
+    "pace": "HR I2 · 30 min · ca. 4,1–4,6 km"
+   }
+  ]
+ },
+ {
+  "label": "W50",
+  "theme": "Gjenstart 1 – I3",
+  "strength": "S",
+  "days": [
+   {
+    "date": "2026-12-07",
+    "d": "Man",
+    "type": "quality",
+    "name": "3 × 8 min I3",
+    "detail": "10 min oppvarming I1–I2. 3 × 8 min I3 159–167, 60–90 s rolig jogg mellom. 8 min nedjogg I1. Pust: korte setninger. Vinterreglene gjelder.\n\nMølle: A/B, 1 %. 5 min oppvarming hver. 4 × 6 min I3 159–167 vekselvis A og B. 3 min nedjogg hver. Startfart ca. 9,0 km/t. Per person 32 min, mølletid ca. 70 min.",
+    "pace": "I3 159–167 · ca. 45 min"
+   },
+   {
+    "date": "2026-12-08",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke S",
+    "detail": "Program S, se Styrke. Første økt med hopp og tung tåhev. Hopp: 30 kontakter (pogo 2 × 10 + boks 2 × 5). Tåhev: 3 × 10 per bein med lett manual. Belt squat og bulgarsk på startvekt, vanlig tempo. 2 reps i reserve, faste pauser.",
+    "pace": "55–60 min"
+   },
+   {
+    "date": "2026-12-10",
+    "d": "Tor",
+    "type": "easy",
+    "name": "40 min rolig",
+    "detail": "40 min rolig I2 139–150. Ingen drag. Pust: hele setninger.\n\nMølle: A/B: 3 × 10 min hver, første 3 min I1, resten I2 139–150. Startfart ca. 7,5 km/t. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 40 min"
+   },
+   {
+    "date": "2026-12-11",
+    "d": "Fre",
+    "type": "long",
+    "name": "55 min rolig + 4 stigningsløp",
+    "detail": "55 min rolig I2 139–150 (151–158 bare kort i bakker). Siste 5 min: 4 × 20 s stigningsløp (90 %, avslappet), 40 s rolig jogg mellom. Pust: hele setninger. Vinterreglene gjelder.\n\nMølle: A/B: 3 × 10 min I2 139–150 hver, 4 × 20 s raskere i siste bolk. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 55 min"
+   }
+  ]
+ },
+ {
+  "label": "W51",
+  "theme": "Gjenstart 2 – nedre I4",
+  "strength": "S",
+  "days": [
+   {
+    "date": "2026-12-14",
+    "d": "Man",
+    "type": "quality",
+    "name": "4 × 5 min nedre I4",
+    "detail": "Bare hvis dragene 07.12 holdt seg under 167, torsdagen 10.12 holdt snitt under 150, og ingenting verker. Ellers: 3 × 8 min I3 som 07.12. 10 min oppvarming I1–I2 + 3 korte stigningsløp. 4 × 5 min nedre I4 168–173 (tak 175), 1,5 min rolig jogg mellom. 8 min nedjogg I1. Pust: noen få ord. Vinterreglene gjelder.\n\nMølle: A/B, 1 %. 5 min oppvarming hver. 4 × 5 min nedre I4 168–173 vekselvis A og B. 3 min nedjogg hver. Startfart ca. 10,5 km/t. Ikke øk farten fordi pulsen er under 168 de første 1–2 min: den henger etter. Per person 28 min, mølletid ca. 60 min.",
+    "pace": "Nedre I4 168–173, tak 175 · ca. 43 min"
+   },
+   {
+    "date": "2026-12-15",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke S",
+    "detail": "Program S, se Styrke. Ingen reaksjon i akilles, legg, kne eller rygg etter 08.12: hopp 45 kontakter (først pogo 2 × 15, så boksehopp 3 × 5) og vanlig progresjon på vektene. Reaksjon: samme dose som 08.12. 2 reps i reserve, faste pauser.",
+    "pace": "55–60 min"
+   },
+   {
+    "date": "2026-12-17",
+    "d": "Tor",
+    "type": "easy",
+    "name": "40 min rolig",
+    "detail": "40 min rolig I2 139–150. Ingen drag. Pust: hele setninger.\n\nMølle: A/B: 3 × 10 min hver, første 3 min I1, resten I2 139–150. Startfart ca. 7,5 km/t. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 40 min"
+   },
+   {
+    "date": "2026-12-18",
+    "d": "Fre",
+    "type": "long",
+    "name": "55 min rolig + 6 stigningsløp",
+    "detail": "55 min rolig I2 139–150 (151–158 bare kort i bakker). Siste 5 min: 6 × 20 s stigningsløp (90 %, avslappet), 40 s rolig jogg mellom. Pust: hele setninger. Vinterreglene gjelder.\n\nMølle: A/B: 3 × 10 min I2 139–150 hver, 4 × 20 s raskere i siste bolk. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 55 min"
+   }
+  ]
+ },
+ {
+  "label": "W52",
+  "theme": "DELOAD – jul, hver løper trener alene",
+  "strength": "HD",
+  "days": [
+   {
+    "date": "2026-12-21",
+    "d": "Man",
+    "type": "deload",
+    "name": "35 min I1",
+    "detail": "Alene. 35 min I1 120–138. Gå i bakkene hvis pulsen passerer 138.\n\nMølle: Alene: 2 × 12 min I1, ca. 7 km/t, 1 %, 2 min gange mellom.",
+    "pace": "I1 120–138 · 35 min"
+   },
+   {
+    "date": "2026-12-22",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke H-D hjemme (deload)",
+    "detail": "Alene. Program H-D, se Styrke. Pogo 2 × 10 på matte med sko, deretter kroppsvekt, stol og trapp. 2 reps i reserve, faste pauser.",
+    "pace": "ca. 20–25 min"
+   },
+   {
+    "date": "2026-12-23",
+    "d": "Ons",
+    "type": "deload",
+    "name": "30 min I1",
+    "detail": "Alene. Flyttet fra torsdag (julaften). 30 min I1 120–138. Gå i bakkene hvis pulsen passerer 138.\n\nMølle: Alene: 2 × 12 min I1, ca. 7 km/t, 1 %, 2 min gange mellom.",
+    "pace": "I1 120–138 · 30 min"
+   },
+   {
+    "date": "2026-12-24",
+    "d": "Tor",
+    "type": "rest",
+    "name": "Hvile",
+    "detail": "Julaften. Hvile.",
+    "pace": ""
+   },
+   {
+    "date": "2026-12-25",
+    "d": "Fre",
+    "type": "rest",
+    "name": "Hvile",
+    "detail": "1. juledag. Hvile.",
+    "pace": ""
+   },
+   {
+    "date": "2026-12-26",
+    "d": "Lør",
+    "type": "deload",
+    "name": "40 min rolig",
+    "detail": "Alene. Fredagsøkta, flyttet fra 1. juledag. I dagslys. 40 min rolig I2 139–150. Ingen stigningsløp.\n\nMølle: Alene: 2 × 12 min I2 139–150, 1 %, 2 min gange mellom.",
+    "pace": "I2 139–150 · 40 min"
+   }
+  ],
+  "isDeload": true
+ },
+ {
+  "label": "W53",
+  "theme": "Syklus 1 · bygg 1 – I3 (nyttår, hver løper trener alene)",
+  "strength": "H",
+  "days": [
+   {
+    "date": "2026-12-28",
+    "d": "Man",
+    "type": "quality",
+    "name": "2 × 12 min I3",
+    "detail": "Alene. 10 min oppvarming I1–I2. 2 × 12 min I3 159–167, 60–90 s rolig jogg mellom. 8 min nedjogg I1. Pust: korte setninger. Vinterreglene gjelder.\n\nMølle: Alene, 1 %. 5 min oppvarming. 4 × 6 min I3 159–167, 60–90 s gange mellom. 3 min nedjogg. Startfart ca. 9,5 km/t. Ca. 37 min.",
+    "pace": "I3 159–167 · ca. 44 min"
+   },
+   {
+    "date": "2026-12-29",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke H hjemme",
+    "detail": "Alene. Program H, se Styrke. Pogo 2 × 15 på matte med sko. Tåhev med sekk i hånda, avslutt med 30 s hold. Kroppsvekt, stol og trapp, sekk hvis for lett. 2 reps i reserve, faste pauser.",
+    "pace": "30–35 min"
+   },
+   {
+    "date": "2026-12-30",
+    "d": "Ons",
+    "type": "easy",
+    "name": "40 min rolig",
+    "detail": "Alene. Flyttet fra torsdag (nyttårsaften). 40 min rolig I2 139–150. Ingen drag. Pust: hele setninger.\n\nMølle: Alene: 3 × 10 min, første 3 min I1, resten I2 139–150, 2 min gange mellom. Startfart ca. 7,5 km/t.",
+    "pace": "I2 139–150 · 40 min"
+   },
+   {
+    "date": "2026-12-31",
+    "d": "Tor",
+    "type": "rest",
+    "name": "Hvile",
+    "detail": "Nyttårsaften. Hvile.",
+    "pace": ""
+   },
+   {
+    "date": "2027-01-01",
+    "d": "Fre",
+    "type": "rest",
+    "name": "Hvile",
+    "detail": "1. nyttårsdag. Hvile.",
+    "pace": ""
+   },
+   {
+    "date": "2027-01-02",
+    "d": "Lør",
+    "type": "long",
+    "name": "60 min rolig + 6 stigningsløp",
+    "detail": "Alene. Fredagsøkta, flyttet fra 1. nyttårsdag. Ble ikke 26.12 løpt ute: 50 min. 60 min rolig I2 139–150 (151–158 bare kort i bakker). Siste 5 min: 6 × 20 s stigningsløp (90 %, avslappet), 40 s rolig jogg mellom. Pust: hele setninger. Vinterreglene gjelder.\n\nMølle: Alene: 3 × 10 min I2 139–150, 4 × 20 s raskere i siste bolk, 2 min gange mellom.",
+    "pace": "I2 139–150 · 60 min"
+   }
+  ]
+ },
+ {
+  "label": "W1",
+  "theme": "Syklus 1 · bygg 2 – nedre I4",
+  "strength": "S",
+  "days": [
+   {
+    "date": "2027-01-04",
+    "d": "Man",
+    "type": "quality",
+    "name": "5 × 4 min nedre I4",
+    "detail": "10 min oppvarming I1–I2 + 3 korte stigningsløp. 5 × 4 min nedre I4 168–173 (tak 175), 1 min rolig jogg mellom. 8 min nedjogg I1. Pust: noen få ord. Vinterreglene gjelder.\n\nMølle: A/B, 1 %. 5 min oppvarming hver. 5 × 4 min nedre I4 168–173 vekselvis A og B. 3 min nedjogg hver. Startfart ca. 10,5 km/t. Ikke øk farten fordi pulsen er under 168 de første 1–2 min: den henger etter. Per person 28 min, mølletid ca. 60 min.",
+    "pace": "Nedre I4 168–173, tak 175 · ca. 42 min"
+   },
+   {
+    "date": "2027-01-05",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke S",
+    "detail": "Program S, se Styrke. 2 reps i reserve, faste pauser.",
+    "pace": "55–60 min"
+   },
+   {
+    "date": "2027-01-07",
+    "d": "Tor",
+    "type": "easy",
+    "name": "40 min rolig",
+    "detail": "40 min rolig I2 139–150. Ingen drag. Pust: hele setninger.\n\nMølle: A/B: 3 × 10 min hver, første 3 min I1, resten I2 139–150. Startfart ca. 7,5 km/t. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 40 min"
+   },
+   {
+    "date": "2027-01-08",
+    "d": "Fre",
+    "type": "long",
+    "name": "60 min rolig + 6 stigningsløp",
+    "detail": "60 min rolig I2 139–150 (151–158 bare kort i bakker). Siste 5 min: 6 × 20 s stigningsløp (90 %, avslappet), 40 s rolig jogg mellom. Pust: hele setninger. Vinterreglene gjelder.\n\nMølle: A/B: 3 × 10 min I2 139–150 hver, 4 × 20 s raskere i siste bolk. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 60 min"
+   },
+   {
+    "date": "2027-01-10",
+    "d": "Søn",
+    "type": "easy",
+    "name": "30 min I1 (valgfri helg)",
+    "detail": "Valgfri helgeøkt, lørdag eller søndag, maks én: 30 min I1 120–138 (opptil 145 i bakker), eller padel. Å hoppe over er greit.\n\nMølle: Ikke på mølla. Ellipse hjemme 30 min på samme puls, eller dropp.",
+    "pace": "I1 120–138 · 30 min"
+   }
+  ]
+ },
+ {
+  "label": "W2",
+  "theme": "Syklus 1 · bygg 3 – I3-avslutning fredag",
+  "strength": "S",
+  "days": [
+   {
+    "date": "2027-01-11",
+    "d": "Man",
+    "type": "easy",
+    "name": "40 min rolig + bakkestigning",
+    "detail": "40 min rolig I2 139–150. De siste 10 min: 6 × 15 s rask bakke (ca. 90 %, avslappet), gå eller jogg ned. Pust: hele setninger. Vinterreglene gjelder.\n\nMølle: A/B: 3 × 10 min I2 139–150 hver. I siste bolk 6 × 20 s raskere (ca. 12 km/t) på 3 %, 40 s rolig mellom. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 40 min"
+   },
+   {
+    "date": "2027-01-12",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke S",
+    "detail": "Program S, se Styrke. 2 reps i reserve, faste pauser.",
+    "pace": "55–60 min"
+   },
+   {
+    "date": "2027-01-14",
+    "d": "Tor",
+    "type": "easy",
+    "name": "40 min rolig",
+    "detail": "40 min rolig I2 139–150. Ingen drag. Pust: hele setninger.\n\nMølle: A/B: 3 × 10 min hver, første 3 min I1, resten I2 139–150. Startfart ca. 7,5 km/t. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 40 min"
+   },
+   {
+    "date": "2027-01-15",
+    "d": "Fre",
+    "type": "long",
+    "name": "60 min, siste 10 min I3",
+    "detail": "45 min rolig I2 139–150, så 10 min I3 159–167, så 5 min rolig. Pust i I3: korte setninger. Ukas harde økt. Glatt: hele økta rolig. Vinterreglene gjelder.\n\nMølle: A/B: 2 × 10 min I2 139–150 + 1 × 8 min I3 159–167 hver (I3 i siste bolk). Per person 28 min, mølletid ca. 60 min.",
+    "pace": "I2 139–150 + I3 159–167 · 60 min"
+   },
+   {
+    "date": "2027-01-17",
+    "d": "Søn",
+    "type": "easy",
+    "name": "30 min I1 (valgfri helg)",
+    "detail": "Valgfri helgeøkt, lørdag eller søndag, maks én: 30 min I1 120–138 (opptil 145 i bakker), eller padel. Å hoppe over er greit.\n\nMølle: Ikke på mølla. Ellipse hjemme 30 min på samme puls, eller dropp.",
+    "pace": "I1 120–138 · 30 min"
+   }
+  ]
+ },
+ {
+  "label": "W3",
+  "theme": "DELOAD",
+  "strength": "SD",
+  "days": [
+   {
+    "date": "2027-01-18",
+    "d": "Man",
+    "type": "deload",
+    "name": "35 min I1",
+    "detail": "35 min I1 120–138. Gå i bakkene hvis pulsen passerer 138.\n\nMølle: A/B: 2 × 12 min I1, ca. 7 km/t hver, 1 %. Per person 24 min, mølletid ca. 55 min.",
+    "pace": "I1 120–138 · 35 min"
+   },
+   {
+    "date": "2027-01-19",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke S-D (deload)",
+    "detail": "Program S-D, se Styrke. Ingen økninger denne uka.",
+    "pace": "ca. 40 min"
+   },
+   {
+    "date": "2027-01-21",
+    "d": "Tor",
+    "type": "deload",
+    "name": "30 min I1",
+    "detail": "30 min I1 120–138. Gå i bakkene hvis pulsen passerer 138.\n\nMølle: A/B: 2 × 12 min I1, ca. 7 km/t hver, 1 %. Per person 24 min, mølletid ca. 55 min.",
+    "pace": "I1 120–138 · 30 min"
+   },
+   {
+    "date": "2027-01-22",
+    "d": "Fre",
+    "type": "deload",
+    "name": "45 min rolig + 4 stigningsløp",
+    "detail": "45 min rolig I2 139–150. Siste 5 min: 4 × 20 s stigningsløp (90 %, avslappet), 40 s rolig jogg mellom. Pust: hele setninger. Vinterreglene gjelder.\n\nMølle: A/B: 2 × 12 min I2 139–150 hver, 1 %, 4 × 20 s raskere i siste bolk. Per person 24 min, mølletid ca. 55 min.",
+    "pace": "I2 139–150 · 45 min"
+   }
+  ],
+  "isDeload": true
+ },
+ {
+  "label": "W4",
+  "theme": "Syklus 2 · bygg 1 – I3",
+  "strength": "S",
+  "days": [
+   {
+    "date": "2027-01-25",
+    "d": "Man",
+    "type": "quality",
+    "name": "3 × 10 min I3",
+    "detail": "10 min oppvarming I1–I2. 3 × 10 min I3 159–167, 60–90 s rolig jogg mellom. 8 min nedjogg I1. Pust: korte setninger. Vinterreglene gjelder.\n\nMølle: A/B, 1 %. 5 min oppvarming hver. 4 × 6 min I3 159–167 vekselvis A og B. 3 min nedjogg hver. Startfart ca. 9,5 km/t. Per person 32 min, mølletid ca. 70 min.",
+    "pace": "I3 159–167 · ca. 51 min"
+   },
+   {
+    "date": "2027-01-26",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke S",
+    "detail": "Program S, se Styrke. 2 reps i reserve, faste pauser.",
+    "pace": "55–60 min"
+   },
+   {
+    "date": "2027-01-28",
+    "d": "Tor",
+    "type": "easy",
+    "name": "45 min rolig",
+    "detail": "45 min rolig I2 139–150. Ingen drag. Pust: hele setninger.\n\nMølle: A/B: 3 × 10 min hver, første 3 min I1, resten I2 139–150. Startfart ca. 7,5 km/t. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 45 min"
+   },
+   {
+    "date": "2027-01-29",
+    "d": "Fre",
+    "type": "long",
+    "name": "60 min, siste 10 min progressiv",
+    "detail": "50 min rolig I2 139–150, så 10 min gradvis opp til øvre I2 151–158 (ikke over 158). Ikke hardt. Pust: hele setninger hele veien. Vinterreglene gjelder.\n\nMølle: A/B: 3 × 10 min hver, siste bolk gradvis opp til 151–158. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 → 151–158 · 60 min"
+   },
+   {
+    "date": "2027-01-31",
+    "d": "Søn",
+    "type": "easy",
+    "name": "30 min I1 (valgfri helg)",
+    "detail": "Valgfri helgeøkt, lørdag eller søndag, maks én: 30 min I1 120–138 (opptil 145 i bakker), eller padel. Å hoppe over er greit.\n\nMølle: Ikke på mølla. Ellipse hjemme 30 min på samme puls, eller dropp.",
+    "pace": "I1 120–138 · 30 min"
+   }
+  ]
+ },
+ {
+  "label": "W5",
+  "theme": "Syklus 2 · bygg 2 – nedre I4",
+  "strength": "S",
+  "days": [
+   {
+    "date": "2027-02-01",
+    "d": "Man",
+    "type": "quality",
+    "name": "5 × 5 min nedre I4",
+    "detail": "10 min oppvarming I1–I2 + 3 korte stigningsløp. 5 × 5 min nedre I4 168–173 (tak 175), 1 min rolig jogg mellom. 8 min nedjogg I1. Pust: noen få ord. Vinterreglene gjelder.\n\nMølle: A/B, 1 %. 5 min oppvarming hver. 5 × 5 min nedre I4 168–173 vekselvis A og B. 3 min nedjogg hver. Startfart ca. 10,5 km/t. Ikke øk farten fordi pulsen er under 168 de første 1–2 min: den henger etter. Per person 33 min, mølletid ca. 70 min.",
+    "pace": "Nedre I4 168–173, tak 175 · ca. 47 min"
+   },
+   {
+    "date": "2027-02-02",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke S",
+    "detail": "Program S, se Styrke. 2 reps i reserve, faste pauser.",
+    "pace": "55–60 min"
+   },
+   {
+    "date": "2027-02-04",
+    "d": "Tor",
+    "type": "easy",
+    "name": "45 min rolig",
+    "detail": "45 min rolig I2 139–150. Ingen drag. Pust: hele setninger.\n\nMølle: A/B: 3 × 10 min hver, første 3 min I1, resten I2 139–150. Startfart ca. 7,5 km/t. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 45 min"
+   },
+   {
+    "date": "2027-02-05",
+    "d": "Fre",
+    "type": "long",
+    "name": "60 min rolig + 8 stigningsløp",
+    "detail": "60 min rolig I2 139–150 (151–158 bare kort i bakker). Siste 5 min: 8 × 20 s stigningsløp (90 %, avslappet), 40 s rolig jogg mellom. Pust: hele setninger. Vinterreglene gjelder.\n\nMølle: A/B: 3 × 10 min I2 139–150 hver, 4 × 20 s raskere i siste bolk. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 60 min"
+   },
+   {
+    "date": "2027-02-07",
+    "d": "Søn",
+    "type": "easy",
+    "name": "30–45 min I1 (anbefalt helg)",
+    "detail": "Anbefalt helgeøkt, lørdag eller søndag, maks én: 30–45 min I1 120–138 (opptil 145 i bakker), eller padel. Løp den når mandag til fredag er gjennomført og ingenting verker. Den er fortsatt valgfri.\n\nMølle: Ikke på mølla. Ellipse hjemme 30–45 min på samme puls, eller dropp.",
+    "pace": "I1 120–138 · 30–45 min"
+   }
+  ]
+ },
+ {
+  "label": "W6",
+  "theme": "Syklus 2 · bygg 3 – I3-avslutning fredag",
+  "strength": "S",
+  "days": [
+   {
+    "date": "2027-02-08",
+    "d": "Man",
+    "type": "easy",
+    "name": "45 min rolig + bakkestigning",
+    "detail": "45 min rolig I2 139–150. De siste 10 min: 8 × 15 s rask bakke (ca. 90 %, avslappet), gå eller jogg ned. Pust: hele setninger. Vinterreglene gjelder.\n\nMølle: A/B: 3 × 10 min I2 139–150 hver. I siste bolk 6 × 20 s raskere (ca. 12 km/t) på 3 %, 40 s rolig mellom. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 45 min"
+   },
+   {
+    "date": "2027-02-09",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke S",
+    "detail": "Program S, se Styrke. 2 reps i reserve, faste pauser.",
+    "pace": "55–60 min"
+   },
+   {
+    "date": "2027-02-11",
+    "d": "Tor",
+    "type": "easy",
+    "name": "45 min rolig",
+    "detail": "45 min rolig I2 139–150. Ingen drag. Pust: hele setninger.\n\nMølle: A/B: 3 × 10 min hver, første 3 min I1, resten I2 139–150. Startfart ca. 7,5 km/t. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 45 min"
+   },
+   {
+    "date": "2027-02-12",
+    "d": "Fre",
+    "type": "long",
+    "name": "60 min, siste 15 min I3",
+    "detail": "40 min rolig I2 139–150, så 15 min I3 159–167, så 5 min rolig. Pust i I3: korte setninger. Ukas harde økt. Glatt: hele økta rolig. Vinterreglene gjelder.\n\nMølle: A/B: 2 × 10 min I2 139–150 + 1 × 8 min I3 159–167 hver (I3 i siste bolk). Per person 28 min, mølletid ca. 60 min.",
+    "pace": "I2 139–150 + I3 159–167 · 60 min"
+   },
+   {
+    "date": "2027-02-14",
+    "d": "Søn",
+    "type": "easy",
+    "name": "30–45 min I1 (anbefalt helg)",
+    "detail": "Anbefalt helgeøkt, lørdag eller søndag, maks én: 30–45 min I1 120–138 (opptil 145 i bakker), eller padel. Løp den når mandag til fredag er gjennomført og ingenting verker. Den er fortsatt valgfri.\n\nMølle: Ikke på mølla. Ellipse hjemme 30–45 min på samme puls, eller dropp.",
+    "pace": "I1 120–138 · 30–45 min"
+   }
+  ]
+ },
+ {
+  "label": "W7",
+  "theme": "DELOAD",
+  "strength": "SD",
+  "days": [
+   {
+    "date": "2027-02-15",
+    "d": "Man",
+    "type": "deload",
+    "name": "35 min I1",
+    "detail": "35 min I1 120–138. Gå i bakkene hvis pulsen passerer 138.\n\nMølle: A/B: 2 × 12 min I1, ca. 7 km/t hver, 1 %. Per person 24 min, mølletid ca. 55 min.",
+    "pace": "I1 120–138 · 35 min"
+   },
+   {
+    "date": "2027-02-16",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke S-D (deload)",
+    "detail": "Program S-D, se Styrke. Ingen økninger denne uka.",
+    "pace": "ca. 40 min"
+   },
+   {
+    "date": "2027-02-18",
+    "d": "Tor",
+    "type": "deload",
+    "name": "30 min I1",
+    "detail": "30 min I1 120–138. Gå i bakkene hvis pulsen passerer 138.\n\nMølle: A/B: 2 × 12 min I1, ca. 7 km/t hver, 1 %. Per person 24 min, mølletid ca. 55 min.",
+    "pace": "I1 120–138 · 30 min"
+   },
+   {
+    "date": "2027-02-19",
+    "d": "Fre",
+    "type": "deload",
+    "name": "45 min rolig + 4 stigningsløp",
+    "detail": "45 min rolig I2 139–150. Siste 5 min: 4 × 20 s stigningsløp (90 %, avslappet), 40 s rolig jogg mellom. Pust: hele setninger. Vinterreglene gjelder.\n\nMølle: A/B: 2 × 12 min I2 139–150 hver, 1 %, 4 × 20 s raskere i siste bolk. Per person 24 min, mølletid ca. 55 min.",
+    "pace": "I2 139–150 · 45 min"
+   }
+  ],
+  "isDeload": true
+ },
+ {
+  "label": "W8",
+  "theme": "Syklus 3 · bygg 1 – I3",
+  "strength": "S",
+  "days": [
+   {
+    "date": "2027-02-22",
+    "d": "Man",
+    "type": "quality",
+    "name": "2 × 15 min I3",
+    "detail": "10 min oppvarming I1–I2. 2 × 15 min I3 159–167, 60–90 s rolig jogg mellom. 8 min nedjogg I1. Pust: korte setninger. Vinterreglene gjelder.\n\nMølle: A/B, 1 %. 5 min oppvarming hver. 4 × 6 min I3 159–167 vekselvis A og B. 3 min nedjogg hver. Startfart ca. 9,5 km/t. Per person 32 min, mølletid ca. 70 min.",
+    "pace": "I3 159–167 · ca. 50 min"
+   },
+   {
+    "date": "2027-02-23",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke S",
+    "detail": "Program S, se Styrke. 2 reps i reserve, faste pauser.",
+    "pace": "55–60 min"
+   },
+   {
+    "date": "2027-02-25",
+    "d": "Tor",
+    "type": "easy",
+    "name": "45 min rolig",
+    "detail": "45 min rolig I2 139–150. Ingen drag. Pust: hele setninger.\n\nMølle: A/B: 3 × 10 min hver, første 3 min I1, resten I2 139–150. Startfart ca. 7,5 km/t. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 45 min"
+   },
+   {
+    "date": "2027-02-26",
+    "d": "Fre",
+    "type": "long",
+    "name": "60 min, siste 15 min progressiv",
+    "detail": "45 min rolig I2 139–150, så 15 min gradvis opp til øvre I2 151–158 (ikke over 158). Ikke hardt. Pust: hele setninger hele veien. Vinterreglene gjelder.\n\nMølle: A/B: 3 × 10 min hver, siste bolk gradvis opp til 151–158. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 → 151–158 · 60 min"
+   },
+   {
+    "date": "2027-02-28",
+    "d": "Søn",
+    "type": "easy",
+    "name": "30–45 min I1 (anbefalt helg)",
+    "detail": "Anbefalt helgeøkt, lørdag eller søndag, maks én: 30–45 min I1 120–138 (opptil 145 i bakker), eller padel. Løp den når mandag til fredag er gjennomført og ingenting verker. Den er fortsatt valgfri.\n\nMølle: Ikke på mølla. Ellipse hjemme 30–45 min på samme puls, eller dropp.",
+    "pace": "I1 120–138 · 30–45 min"
+   }
+  ]
+ },
+ {
+  "label": "W9",
+  "theme": "Syklus 3 · bygg 2 – nedre I4",
+  "strength": "S",
+  "days": [
+   {
+    "date": "2027-03-01",
+    "d": "Man",
+    "type": "quality",
+    "name": "4 × 6 min nedre I4",
+    "detail": "10 min oppvarming I1–I2 + 3 korte stigningsløp. 4 × 6 min nedre I4 168–173 (tak 175), 1 min rolig jogg mellom. 8 min nedjogg I1. Pust: noen få ord. Vinterreglene gjelder.\n\nMølle: A/B, 1 %. 5 min oppvarming hver. 4 × 6 min nedre I4 168–173 vekselvis A og B. 3 min nedjogg hver. Startfart ca. 10,5 km/t. Ikke øk farten fordi pulsen er under 168 de første 1–2 min: den henger etter. Per person 32 min, mølletid ca. 70 min.",
+    "pace": "Nedre I4 168–173, tak 175 · ca. 45 min"
+   },
+   {
+    "date": "2027-03-02",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke S",
+    "detail": "Program S, se Styrke. 2 reps i reserve, faste pauser.",
+    "pace": "55–60 min"
+   },
+   {
+    "date": "2027-03-04",
+    "d": "Tor",
+    "type": "easy",
+    "name": "45 min rolig",
+    "detail": "45 min rolig I2 139–150. Ingen drag. Pust: hele setninger.\n\nMølle: A/B: 3 × 10 min hver, første 3 min I1, resten I2 139–150. Startfart ca. 7,5 km/t. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 45 min"
+   },
+   {
+    "date": "2027-03-05",
+    "d": "Fre",
+    "type": "long",
+    "name": "60 min rolig + 8 stigningsløp",
+    "detail": "60 min rolig I2 139–150 (151–158 bare kort i bakker). Siste 5 min: 8 × 20 s stigningsløp (90 %, avslappet), 40 s rolig jogg mellom. Pust: hele setninger. Vinterreglene gjelder.\n\nMølle: A/B: 3 × 10 min I2 139–150 hver, 4 × 20 s raskere i siste bolk. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 60 min"
+   },
+   {
+    "date": "2027-03-07",
+    "d": "Søn",
+    "type": "easy",
+    "name": "30–45 min I1 (anbefalt helg)",
+    "detail": "Anbefalt helgeøkt, lørdag eller søndag, maks én: 30–45 min I1 120–138 (opptil 145 i bakker), eller padel. Løp den når mandag til fredag er gjennomført og ingenting verker. Den er fortsatt valgfri.\n\nMølle: Ikke på mølla. Ellipse hjemme 30–45 min på samme puls, eller dropp.",
+    "pace": "I1 120–138 · 30–45 min"
+   }
+  ]
+ },
+ {
+  "label": "W10",
+  "theme": "Syklus 3 · bygg 3 – I3-avslutning fredag",
+  "strength": "S",
+  "days": [
+   {
+    "date": "2027-03-08",
+    "d": "Man",
+    "type": "easy",
+    "name": "45 min rolig + bakkestigning",
+    "detail": "45 min rolig I2 139–150. De siste 10 min: 8 × 15 s rask bakke (ca. 90 %, avslappet), gå eller jogg ned. Pust: hele setninger. Vinterreglene gjelder.\n\nMølle: A/B: 3 × 10 min I2 139–150 hver. I siste bolk 6 × 20 s raskere (ca. 12 km/t) på 3 %, 40 s rolig mellom. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 45 min"
+   },
+   {
+    "date": "2027-03-09",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke S",
+    "detail": "Program S, se Styrke. 2 reps i reserve, faste pauser.",
+    "pace": "55–60 min"
+   },
+   {
+    "date": "2027-03-11",
+    "d": "Tor",
+    "type": "easy",
+    "name": "45 min rolig",
+    "detail": "45 min rolig I2 139–150. Ingen drag. Pust: hele setninger.\n\nMølle: A/B: 3 × 10 min hver, første 3 min I1, resten I2 139–150. Startfart ca. 7,5 km/t. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 45 min"
+   },
+   {
+    "date": "2027-03-12",
+    "d": "Fre",
+    "type": "long",
+    "name": "60 min, siste 20 min I3",
+    "detail": "35 min rolig I2 139–150, så 20 min I3 159–167, så 5 min rolig. Pust i I3: korte setninger. Ukas harde økt. Glatt: hele økta rolig. Vinterreglene gjelder.\n\nMølle: A/B: 2 × 10 min I2 139–150 + 1 × 8 min I3 159–167 hver (I3 i siste bolk). Per person 28 min, mølletid ca. 60 min.",
+    "pace": "I2 139–150 + I3 159–167 · 60 min"
+   },
+   {
+    "date": "2027-03-14",
+    "d": "Søn",
+    "type": "easy",
+    "name": "30–45 min I1 (anbefalt helg)",
+    "detail": "Anbefalt helgeøkt, lørdag eller søndag, maks én: 30–45 min I1 120–138 (opptil 145 i bakker), eller padel. Løp den når mandag til fredag er gjennomført og ingenting verker. Den er fortsatt valgfri.\n\nMølle: Ikke på mølla. Ellipse hjemme 30–45 min på samme puls, eller dropp.",
+    "pace": "I1 120–138 · 30–45 min"
+   }
+  ]
+ },
+ {
+  "label": "W11",
+  "theme": "DELOAD",
+  "strength": "SD",
+  "days": [
+   {
+    "date": "2027-03-15",
+    "d": "Man",
+    "type": "deload",
+    "name": "35 min I1",
+    "detail": "35 min I1 120–138. Gå i bakkene hvis pulsen passerer 138.\n\nMølle: A/B: 2 × 12 min I1, ca. 7 km/t hver, 1 %. Per person 24 min, mølletid ca. 55 min.",
+    "pace": "I1 120–138 · 35 min"
+   },
+   {
+    "date": "2027-03-16",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke S-D (deload)",
+    "detail": "Program S-D, se Styrke. Ingen økninger denne uka.",
+    "pace": "ca. 40 min"
+   },
+   {
+    "date": "2027-03-18",
+    "d": "Tor",
+    "type": "deload",
+    "name": "30 min I1",
+    "detail": "30 min I1 120–138. Gå i bakkene hvis pulsen passerer 138.\n\nMølle: A/B: 2 × 12 min I1, ca. 7 km/t hver, 1 %. Per person 24 min, mølletid ca. 55 min.",
+    "pace": "I1 120–138 · 30 min"
+   },
+   {
+    "date": "2027-03-19",
+    "d": "Fre",
+    "type": "deload",
+    "name": "45 min rolig + 4 stigningsløp",
+    "detail": "45 min rolig I2 139–150. Siste 5 min: 4 × 20 s stigningsløp (90 %, avslappet), 40 s rolig jogg mellom. Pust: hele setninger. Vinterreglene gjelder.\n\nMølle: A/B: 2 × 12 min I2 139–150 hver, 1 %, 4 × 20 s raskere i siste bolk. Per person 24 min, mølletid ca. 55 min.",
+    "pace": "I2 139–150 · 45 min"
+   }
+  ],
+  "isDeload": true
+ },
+ {
+  "label": "W12",
+  "theme": "Syklus 4 · bygg 1 – I3 (påske)",
+  "strength": "S",
+  "days": [
+   {
+    "date": "2027-03-22",
+    "d": "Man",
+    "type": "quality",
+    "name": "3 × 11 min I3",
+    "detail": "10 min oppvarming I1–I2. 3 × 11 min I3 159–167, 60–90 s rolig jogg mellom. 8 min nedjogg I1. Pust: korte setninger. Vinterreglene gjelder.\n\nMølle: A/B, 1 %. 5 min oppvarming hver. 4 × 6 min I3 159–167 vekselvis A og B. 3 min nedjogg hver. Startfart ca. 9,5 km/t. Per person 32 min, mølletid ca. 70 min.",
+    "pace": "I3 159–167 · ca. 54 min"
+   },
+   {
+    "date": "2027-03-23",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke S",
+    "detail": "Program S, se Styrke. 2 reps i reserve, faste pauser.",
+    "pace": "55–60 min"
+   },
+   {
+    "date": "2027-03-25",
+    "d": "Tor",
+    "type": "easy",
+    "name": "45 min rolig",
+    "detail": "45 min rolig I2 139–150. Ingen drag. Pust: hele setninger.\n\nMølle: A/B: 3 × 10 min hver, første 3 min I1, resten I2 139–150. Startfart ca. 7,5 km/t. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 45 min"
+   },
+   {
+    "date": "2027-03-26",
+    "d": "Fre",
+    "type": "long",
+    "name": "60 min, siste 15 min progressiv",
+    "detail": "Langfredag. 45 min rolig I2 139–150, så 15 min gradvis opp til øvre I2 151–158 (ikke over 158). Ikke hardt. Pust: hele setninger hele veien. Vinterreglene gjelder.\n\nMølle: A/B: 3 × 10 min hver, siste bolk gradvis opp til 151–158. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 → 151–158 · 60 min"
+   },
+   {
+    "date": "2027-03-28",
+    "d": "Søn",
+    "type": "easy",
+    "name": "30–45 min I1 (anbefalt helg)",
+    "detail": "Anbefalt helgeøkt, lørdag eller søndag, maks én: 30–45 min I1 120–138 (opptil 145 i bakker), eller padel. Løp den når mandag til fredag er gjennomført og ingenting verker. Den er fortsatt valgfri.\n\nMølle: Ikke på mølla. Ellipse hjemme 30–45 min på samme puls, eller dropp.",
+    "pace": "I1 120–138 · 30–45 min"
+   }
+  ]
+ },
+ {
+  "label": "W13",
+  "theme": "Syklus 4 · bygg 2 – nedre I4",
+  "strength": "S",
+  "days": [
+   {
+    "date": "2027-03-29",
+    "d": "Man",
+    "type": "quality",
+    "name": "3 × 8 min nedre I4",
+    "detail": "10 min oppvarming I1–I2 + 3 korte stigningsløp. 3 × 8 min nedre I4 168–173 (tak 175), 1,5 min rolig jogg mellom. 8 min nedjogg I1. Pust: noen få ord. Vinterreglene gjelder.\n\nMølle: A/B, 1 %. 5 min oppvarming hver. 3 × 8 min nedre I4 168–173 vekselvis A og B. 3 min nedjogg hver. Startfart ca. 10,5 km/t. Ikke øk farten fordi pulsen er under 168 de første 1–2 min: den henger etter. Per person 32 min, mølletid ca. 70 min.",
+    "pace": "Nedre I4 168–173, tak 175 · ca. 45 min"
+   },
+   {
+    "date": "2027-03-30",
+    "d": "Tir",
+    "type": "strength",
+    "name": "Styrke S",
+    "detail": "Program S, se Styrke. 2 reps i reserve, faste pauser.",
+    "pace": "55–60 min"
+   },
+   {
+    "date": "2027-04-01",
+    "d": "Tor",
+    "type": "easy",
+    "name": "45 min rolig",
+    "detail": "45 min rolig I2 139–150. Ingen drag. Pust: hele setninger.\n\nMølle: A/B: 3 × 10 min hver, første 3 min I1, resten I2 139–150. Startfart ca. 7,5 km/t. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 45 min"
+   },
+   {
+    "date": "2027-04-02",
+    "d": "Fre",
+    "type": "long",
+    "name": "60 min rolig + 8 stigningsløp",
+    "detail": "60 min rolig I2 139–150 (151–158 bare kort i bakker). Siste 5 min: 8 × 20 s stigningsløp (90 %, avslappet), 40 s rolig jogg mellom. Pust: hele setninger. Vinterreglene gjelder.\n\nMølle: A/B: 3 × 10 min I2 139–150 hver, 4 × 20 s raskere i siste bolk. Per person 30 min, mølletid ca. 65 min.",
+    "pace": "I2 139–150 · 60 min"
+   },
+   {
+    "date": "2027-04-04",
+    "d": "Søn",
+    "type": "easy",
+    "name": "30–45 min I1 (anbefalt helg)",
+    "detail": "Anbefalt helgeøkt, lørdag eller søndag, maks én: 30–45 min I1 120–138 (opptil 145 i bakker), eller padel. Løp den når mandag til fredag er gjennomført og ingenting verker. Den er fortsatt valgfri.\n\nMølle: Ikke på mølla. Ellipse hjemme 30–45 min på samme puls, eller dropp.",
+    "pace": "I1 120–138 · 30–45 min"
+   }
+  ]
+ }
+];
+
+// Vinter 2026–27: styrke S (bygg) og S-D (deload). Supersettene kjøres annenhver, pausen tas etter runden.
+const STYRKE_S = {
+ "S": {
+  "tid": "55–60 min",
+  "opp": "5 min rask gange på mølla (gjerne i motbakke) eller lett jogg · bandwalks 2 × 10 steg hver vei",
+  "blokker": [
+   {
+    "pause": "",
+    "rader": [
+     [
+      "Pogo",
+      "2 × 15 · små, stive hopp på stærne · 30 s pause mellom settene · sko på, på matte"
+     ],
+     [
+      "Boksehopp",
+      "3 × 5 · lav boks · hopp opp, gå ned, hopp igjen · aldri hopp ned · gjøres etter pogo"
+     ]
+    ]
+   },
+   {
+    "tag": "Supersett 1",
+    "pause": "90 s etter runden",
+    "rader": [
+     [
+      "Belt squat (box + belte)",
+      "3 × 8 · 90 kg på beltet · først 1 × 10 @ 60 kg som oppvarming · ved 100 kg: fortsatt 3 × 8, med 3 s ned og 1 s pause rett over boksen"
+     ],
+     [
+      "Ettbeins stående tåhev på kant",
+      "3 × 8–12 per bein · manual ca. 10–12 kg i hånda på samme side, den andre hånda lett mot veggen · 2 s opp, 1 s på toppen, 2 s ned"
+     ]
+    ]
+   },
+   {
+    "tag": "Supersett 2",
+    "pause": "60 s etter runden",
+    "rader": [
+     [
+      "Bulgarsk splittknebøy, lett foroverlent",
+      "3 × 8 per bein · 10 kg i hver hånd · manualene fra benk, ikke gulv"
+     ],
+     [
+      "Pallof press",
+      "2 × 10 per side · 25 kg i kabelen"
+     ]
+    ]
+   },
+   {
+    "pause": "60 s pause",
+    "rader": [
+     [
+      "Seated leg curl",
+      "3 × 10 · 97,5 kg på apparatet"
+     ]
+    ]
+   },
+   {
+    "tag": "Supersett 3",
+    "pause": "90 s etter runden",
+    "rader": [
+     [
+      "Benkpress",
+      "2 × 5 · 70 kg totalt på stanga"
+     ],
+     [
+      "Lat pulldown",
+      "2 × 8 · 60 kg på apparatet"
+     ]
+    ]
+   }
+  ]
+ },
+ "SD": {
+  "tid": "ca. 40 min",
+  "opp": "5 min rask gange på mølla eller lett jogg · bandwalks 2 × 6 steg hver vei",
+  "blokker": [
+   {
+    "pause": "",
+    "rader": [
+     [
+      "Pogo",
+      "2 × 10 · små, stive hopp på stærne · 30 s pause mellom settene · sko på, på matte"
+     ]
+    ]
+   },
+   {
+    "tag": "Supersett 1",
+    "pause": "90 s etter runden",
+    "rader": [
+     [
+      "Belt squat (box + belte)",
+      "2 × 8 · 80 kg på beltet"
+     ],
+     [
+      "Ettbeins stående tåhev på kant",
+      "2 × 8 per bein · samme manual som i S, i hånda på samme side · 2 s opp, 1 s på toppen, 2 s ned"
+     ]
+    ]
+   },
+   {
+    "tag": "Supersett 2",
+    "pause": "60 s etter runden",
+    "rader": [
+     [
+      "Bulgarsk splittknebøy, lett foroverlent",
+      "2 × 6 per bein · samme kg i hver hånd som i S"
+     ],
+     [
+      "Pallof press",
+      "2 × 10 per side · 22,5 kg i kabelen"
+     ]
+    ]
+   },
+   {
+    "pause": "60 s pause",
+    "rader": [
+     [
+      "Seated leg curl",
+      "2 × 10 · 87,5 kg på apparatet"
+     ]
+    ]
+   },
+   {
+    "tag": "Supersett 3",
+    "pause": "90 s etter runden",
+    "rader": [
+     [
+      "Benkpress",
+      "2 × 5 · 62,5 kg totalt på stanga"
+     ],
+     [
+      "Lat pulldown",
+      "2 × 8 · 55 kg på apparatet"
+     ]
+    ]
+   }
+  ]
+ },
+ "H": {
+  "tid": "30–35 min",
+  "opp": "5 min rask gange, trappegang eller lett jogg · bandwalks 2 × 10 steg hver vei · 1 lett runde bulgarsk, 5 per bein",
+  "blokker": [
+   {
+    "pause": "",
+    "rader": [
+     [
+      "Pogo",
+      "2 × 15 · små, stive hopp på stærne · 30 s pause mellom settene · på matte eller teppe, ikke i trapp"
+     ]
+    ]
+   },
+   {
+    "tag": "Supersett 1",
+    "pause": "60 s etter runden",
+    "rader": [
+     [
+      "Bulgarsk splittknebøy, lett foroverlent",
+      "3 × 8 per bein · bakfoten på stol, 3 s ned · kroppsvekt, sekk i hendene ved behov"
+     ],
+     [
+      "Ettbeins stående tåhev på kant",
+      "3 × 8–12 per bein på trappetrinn · sekk i hånda på samme side, den andre hånda i rekkverket · 2 s opp, 1 s på toppen, 2 s ned · siste sett: hold 30 s halvveis oppe"
+     ]
+    ]
+   },
+   {
+    "tag": "Supersett 2",
+    "pause": "45 s etter runden",
+    "rader": [
+     [
+      "Ettbeins hoftehev, hælen på stol",
+      "3 × 10 per bein · kroppsvekt · stopp når hofta er strak, ikke svai"
+     ],
+     [
+      "Planke med skulderklapp",
+      "2 × 10 per side · kroppsvekt · hofta i ro, føttene bredt"
+     ]
+    ]
+   },
+   {
+    "tag": "Supersett 3",
+    "pause": "60 s etter runden",
+    "rader": [
+     [
+      "Armhevinger",
+      "2 × 10 · kroppsvekt · hendene på stol hvis 10 ikke går"
+     ],
+     [
+      "Ettarms roing med sekk",
+      "2 × 10 per arm · sekk eller vannkanne · hånd og kne på stol"
+     ]
+    ]
+   }
+  ]
+ },
+ "HD": {
+  "tid": "20–25 min",
+  "opp": "3 min rask gange eller trappegang · bandwalks 2 × 6 steg hver vei",
+  "blokker": [
+   {
+    "pause": "",
+    "rader": [
+     [
+      "Pogo",
+      "2 × 10 · små, stive hopp på stærne · 30 s pause mellom settene · på matte eller teppe, ikke i trapp"
+     ]
+    ]
+   },
+   {
+    "tag": "Supersett 1",
+    "pause": "60 s etter runden",
+    "rader": [
+     [
+      "Bulgarsk splittknebøy, lett foroverlent",
+      "2 × 6 per bein · kroppsvekt"
+     ],
+     [
+      "Ettbeins stående tåhev på kant",
+      "2 × 10 per bein · kroppsvekt · 2 s opp, 1 s på toppen, 2 s ned"
+     ]
+    ]
+   },
+   {
+    "tag": "Supersett 2",
+    "pause": "45 s etter runden",
+    "rader": [
+     [
+      "Ettbeins hoftehev, hælen på stol",
+      "2 × 8 per bein · kroppsvekt"
+     ],
+     [
+      "Planke med skulderklapp",
+      "2 × 8 per side · kroppsvekt"
+     ]
+    ]
+   },
+   {
+    "tag": "Supersett 3",
+    "pause": "60 s etter runden",
+    "rader": [
+     [
+      "Armhevinger",
+      "2 × 8 · kroppsvekt"
+     ],
+     [
+      "Ettarms roing med sekk",
+      "2 × 10 per arm · lett sekk"
+     ]
+    ]
+   }
+  ]
+ }
+};
+
+
+// ---------- Egen makspuls ----------
+// Pulstallene i vinterukene og vintertekstene er skrevet for makspuls 193 og regnes om med samme prosentgrenser.
+const HR_STD = 193;
+let MAXHR = HR_STD;
+try { const v = parseInt(localStorage.getItem("marathon.maxpuls"), 10); if (v >= 150 && v <= 220) MAXHR = v; } catch (e) {}
+function hrMap(m) {
+  const c = p => Math.ceil(p * m - 1e-9), f = p => Math.floor(p * m + 1e-9);
+  return { 120: c(.62), 138: c(.72) - 1, 139: c(.72), 145: f(.755), 150: f(.78), 151: f(.78) + 1, 158: c(.82) - 1,
+    159: c(.82), 165: f(.855), 167: c(.87) - 1, 168: c(.87), 173: f(.90), 175: f(.91), 177: c(.92) - 1, 178: c(.92), 193: m };
+}
+function hrTx(s) {
+  if (!s || MAXHR === HR_STD) return s;
+  const M = hrMap(MAXHR);
+  return String(s).replace(/\b(1[2-9]\d)\b/g, x => (M[x] !== undefined ? M[x] : x));
+}
+const PLAN_ORIG = JSON.parse(JSON.stringify(PLAN));
+function applyHr() {
+  PLAN.forEach((wk, i) => {
+    if (!String(wk.label).startsWith("W")) return;
+    wk.days.forEach((d, j) => { const o = PLAN_ORIG[i].days[j]; d.name = hrTx(o.name); d.pace = hrTx(o.pace); d.detail = hrTx(o.detail); });
+  });
+  document.querySelectorAll("[data-hrtx]").forEach(el => {
+    if (el.dataset.orig === undefined) el.dataset.orig = el.innerHTML;
+    el.innerHTML = hrTx(el.dataset.orig);
+  });
+}
+applyHr();
+
+function isoUke(dateStr) {
+  const d = new Date(dateStr + "T12:00:00");
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day);
+  const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  return Math.ceil(((t - y0) / 86400000 + 1) / 7);
+}
+function ukeNr(wk) { return isoUke(wk.days[0].date); }
+  const TYPE_COLORS = {
+    easy: "var(--easy)",
+    long: "var(--long)",
+    quality: "var(--quality)",
+    strength: "var(--strength)",
+    deload: "var(--deload)",
+    rest: "var(--line)",
+  };
+  const TYPE_LABELS = {
+    easy: "Easy",
+    long: "Fredagsøkt",
+    quality: "Kvalitet",
+    strength: "Styrke",
+    deload: "Deload",
+    rest: "Hvile",
+  };
+  const DAY_FULL = { Man:"Mandag", Tir:"Tirsdag", Ons:"Onsdag", Tor:"Torsdag", Fre:"Fredag", Lør:"Lørdag", Søn:"Søndag" };
+
+  // ---------- Date helpers ----------
+  function todayISO() {
+    const d = new Date();
+    return d.toISOString().slice(0, 10);
+  }
+  function fmtDate(iso) {
+    const d = new Date(iso + "T12:00:00");
+    const days = ["Søn","Man","Tir","Ons","Tor","Fre","Lør"];
+    const months = ["jan","feb","mar","apr","mai","jun","jul","aug","sep","okt","nov","des"];
+    return `${days[d.getDay()]} ${d.getDate()}. ${months[d.getMonth()]}`;
+  }
+  function fmtDateShort(iso) {
+    const d = new Date(iso + "T12:00:00");
+    return `${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}`;
+  }
+
+  // ---------- Find today / this week ----------
+  const today = todayISO();
+
+  function findToday() {
+    for (const wk of PLAN) {
+      for (const day of wk.days) {
+        if (day.date === today) return { wk, day };
+      }
+    }
+    // If today is not a training day (Wed/Sat/Sun) or after plan ends, show closest upcoming
+    let nearestWk = null, nearestDay = null;
+    for (const wk of PLAN) {
+      for (const day of wk.days) {
+        if (day.date >= today) {
+          if (!nearestDay || day.date < nearestDay.date) { nearestWk = wk; nearestDay = day; }
+        }
+      }
+    }
+    if (nearestDay) return { wk: nearestWk, day: nearestDay, upcoming: true };
+    return { wk: PLAN[PLAN.length-1], day: PLAN[PLAN.length-1].days[PLAN[PLAN.length-1].days.length-1], past: true };
+  }
+
+  function findWeekOfToday() {
+    // Which week's range contains today?
+    for (const wk of PLAN) {
+      const first = wk.days[0].date;
+      const last = wk.days[wk.days.length-1].date;
+      // Extend week to end of Sunday
+      const lastD = new Date(last + "T12:00:00");
+      lastD.setDate(lastD.getDate() + ((7 - lastD.getDay()) % 7)); // fram til søndag; uker som alt slutter på søndag står
+      const lastEnd = lastD.toISOString().slice(0,10);
+      if (today >= first && today <= lastEnd) return wk;
+    }
+    // fall back: if before plan, week 0
+    for (const wk of PLAN) {
+      if (today < wk.days[0].date) return wk;
+    }
+    return PLAN[PLAN.length-1];
+  }
+
+  // ---------- Render ----------
+  function renderToday() {
+    const { day, wk, upcoming } = findToday();
+    const isToday = day.date === today;
+    document.getElementById("todayTag").textContent = isToday ? `I DAG · ${TYPE_LABELS[day.type]}` : `NESTE · ${TYPE_LABELS[day.type]}`;
+    document.getElementById("todayName").textContent = day.name;
+
+    const dobj = new Date(day.date + "T12:00:00");
+    const dayName = DAY_FULL[day.d] || day.d;
+    document.getElementById("todayDate").textContent = `${dayName} ${fmtDateShort(day.date)}${isToday ? "" : " · om " + Math.round((dobj - new Date()) / 86400000) + " dager"}`;
+
+    // Set intensity color on hero
+    document.getElementById("todayHero").style.setProperty("--intensity-color", TYPE_COLORS[day.type]);
+    document.getElementById("todayHero").setAttribute("data-date", day.date);
+    document.getElementById("todayHero").style.cursor = "pointer";
+
+    // Metrics
+    let metrics = "";
+    if (day.pace) metrics += metricCard("Mål", day.pace);
+    metrics += metricCard("Type", TYPE_LABELS[day.type]);
+    document.getElementById("todayMetrics").innerHTML = metrics;
+
+    // Detail
+    document.getElementById("todayDetail").innerHTML = day.detail ? `<strong>Økt:</strong> ${escapeHtml(day.detail)}` : "";
+
+    // Notes based on type
+    const notes = notesFor(day.type, wk);
+    document.getElementById("todayNotes").textContent = notes;
+
+    // Strength detail if today is Tuesday
+    const sd = document.getElementById("todayStrength");
+    if (day.type === "strength") {
+      sd.innerHTML = strengthHtml(wk.strength, "today-notes", wk);
+    } else {
+      sd.innerHTML = "";
+    }
+
+    // Header
+    document.getElementById("hdrWeek").textContent = `Uke ${ukeNr(wk)} · ${wk.theme.split(" – ")[0]}`;
+    document.getElementById("hdrDate").textContent = fmtDate(today);
+  }
+
+function helkroppHtml(label, noteClass) {
+  const idx = HELK_WEEKS.indexOf(label);
+  const rader = HELK.map((r, k) => {
+    const spec = idx >= 0 ? r[1][idx] : HELK_BUILD[k];
+    return spec === null ? null : { navn: r[0], spec: spec };
+  }).filter(Boolean);
+  const radHtml = x => '<div class="row"><div class="name">' + escapeHtml(x.navn) +
+    (x.navn === "Leg extension" ? '<span class="ss-merk">samme apparat som leg curl</span>' : "") +
+    '</div><div class="spec">' + escapeHtml(x.spec) + '</div>' +
+    (PAUSE[x.navn] ? '<div class="pause">' + PAUSE[x.navn] + '</div>' : '') + '</div>';
+  let list = "", n = 0;
+  for (let k = 0; k < rader.length; k++) {
+    const par = SUPERSETT.find(ss => ss[0] === rader[k].navn);
+    const neste = rader[k + 1];
+    if (par && neste && neste.navn === par[1]) {
+      n++;
+      const bokstav = String.fromCharCode(64 + n);
+      list += '<div class="ss"><div class="ss-tag">Supersett ' + bokstav + ' · annenhver · ingen pause mellom, ' + SS_PAUSE[bokstav] + ' etter paret</div>' +
+              radHtml(rader[k]) + radHtml(neste) + '</div>';
+      k++;
+    } else list += radHtml(rader[k]);
+  }
+  const deload = ["5","9","13"].includes(label);
+  const head = deload
+    ? "<b>Deload:</b> samme øvelser, 2 sett og ca. 10 % lettere vekt. 3–4 reps i reserve — det skal kjennes lett."
+    : "<b>Byggeuke:</b> 2 reps i reserve. Vekt opp bare når kneet er rolig, stølhet torsdag ≤ 2/10 og fredagens langtur gikk som forventet. Ellers står vekten.";
+  const extra = idx < 0 ? " Vekter: fortsett fra uke 48 etter progresjonsregelen." : "";
+  return '<div class="strength-list">' + list + '</div>' +
+    '<div class="' + noteClass + '" style="margin-top:12px">' + head + extra +
+    '<br><br><b>Byggeuker:</b> kontrollert ned, eksplosivt opp på belt squat, bulgarians og hip thrust. Hip thrust: stopp ved nøytral hofte.<br><br><b>Ryggen:</b> stopp beindelen ved kne over 3/10, verk som øker, eller noe i rygg/sete. Hip thrust: stanga rulles inn over lårene, aldri opp i fanget — stopp settet ved svai. Bulgarian-manualer hentes fra stativ, ikke gulv. Skiver løftes én og én, tett inntil kroppen.' + '</div>';
+}
+
+// Hvorfor-tekst per øvelse (hovedcoach 04.12). Vises ved trykk eller musepeker.
+const HVORFOR = {
+ "Pogo": "Lave, stive hopp trener legg og ankel til å ta imot og gi fra seg kraft raskt, slik løpesteget gjør. Lave hopp og kort bakkekontakt holder støtet lite.",
+ "Boksehopp": "Trener lår, sete og legg til å skyve fra raskt og kraftig. Du går ned fra boksen, så du får spensten uten den harde landingen.",
+ "Ettbeins hoftehev, hælen på stol": "Erstatter leg curl hjemme: baksida av låret og setet jobber sammen uten belastning på ryggen. Sterke hamstrings og sete holder bekkenet stødig i hvert steg.",
+ "Planke med skulderklapp": "Erstatter Pallof press: når én hånd løftes, må magen og hofta stå imot vridning. Det er samme jobb midtpartiet gjør i hvert løpesteg, særlig når du blir sliten.",
+ "Armhevinger": "Holder press for bryst, skuldre og armer ved like uten utstyr. En sterk overkropp gir stødigere armpendel og holdning sent i økta.",
+ "Ettarms roing med sekk": "Erstatter nedtrekket: styrker øvre rygg og drar skuldrene bakover, mens stolen avlaster korsryggen. Motvekt til armhevingene og rakere holdning når du løper sliten.",
+ "Oppvarming": "Øker pulsen og varmer opp musklene før de tunge settene. Bandwalks vekker setemusklene som holder kneet stabilt i hvert løpssteg, og lette belt squat-sett gjør beina klare til tyngre vekt.",
+ "Belt squat (box + belte)": "Bygger kraft i lår og sete, og det gir sterkere fraspark og et steg som holder seg når beina blir slitne. Vekta henger i hofta, så øvelsen er skånsom for korsryggen.",
+ "Ettbeins stående tåhev på kant": "Styrker legg og akillessene, som tar imot flere ganger kroppsvekta i hvert steg. Sterke legger tåler flere kilometer og gir et mer spenstig fraspark.",
+ "Bulgarsk splittknebøy, lett foroverlent": "Du jobber med ett bein om gangen, som når du løper, og bygger sete, lår og balanse. Lener du deg lett fram fra hofta, tar setet mer av jobben, og forskjeller mellom beina jevnes ut.",
+ "Pallof press": "Lærer midtpartiet å stå imot vridning, slik at overkroppen holder seg rolig mens beina jobber. Med et stabilt midtparti sløser du mindre kraft og holder teknikken når du blir sliten.",
+ "Seated leg curl": "Styrker baksida av låret, som trekker beinet fram og bremser det før landing. En sterk bakside av låret tåler fart og bakker bedre og blir sjeldnere strukket.",
+ "Benkpress": "Holder ved like styrken i bryst, skuldre og armer, som driver armpendelen og holder deg oppreist. Det lave volumet gir nok effekt uten å ta overskudd fra løpingen.",
+ "Lat pulldown": "Styrker ryggen og baksida av skuldrene, slik at du holder deg oppreist med avslappede skuldre sent i løpet. Den balanserer benkpressen, så holdningen ikke trekkes framover."
+};
+
+function styrkeSHtml(variant, noteClass) {
+  const p = STYRKE_S[variant];
+  const rad = (r, pause) => {
+    const w = HVORFOR[r[0]];
+    return '<div class="row' + (w ? ' why-row' : '') + '"' + (w ? ' role="button" tabindex="0" aria-expanded="false"' : '') + '>' +
+      '<div class="name">' + escapeHtml(r[0]) + (w ? '<span class="why-i" aria-hidden="true">?</span>' : '') + '</div>' +
+      '<div class="spec">' + escapeHtml(r[1]) + '</div>' + (pause ? '<div class="pause">' + pause + '</div>' : '') +
+      (w ? '<div class="why"><b>Hvorfor:</b> ' + escapeHtml(w) + '</div>' : '') + '</div>';
+  };
+  let list = rad(["Oppvarming", p.opp]);
+  for (const b of p.blokker) {
+    if (b.tag) list += '<div class="ss"><div class="ss-tag">' + b.tag + ' · annenhver · ' + b.pause + '</div>' + b.rader.map(r => rad(r)).join("") + '</div>';
+    else list += b.rader.map(r => rad(r, b.pause)).join("");
+  }
+  const note = (variant === "H" || variant === "HD")
+    ? "Trykk på en øvelse for å se hvorfor vi tar den.<br><br><b>Hjemme, " + p.tid + ".</b> Kroppsvekt, en stol eller trapp, og strikken til bandwalks. Stopp med 2 reps i reserve, ingen sett til utmattelse." +
+      (variant === "HD" ? " Deload: 2 sett, det skal kjennes lett." : " Blir det for lett, holder du en sekk eller vannkanne.") +
+      "<br><br>Hoftehev: stopp når hofta er strak, ikke svai. Roing: hånd og kne på stolen avlaster korsryggen."
+    : variant === "SD"
+    ? "<b>Deload, " + p.tid + ":</b> samme øvelser og supersett, 2 sett og ca. 10 % lettere enn din vanlige vekt. Kg er et eksempel. Ingen økninger denne uka. Det skal kjennes lett."
+    : "Trykk på en øvelse for å se hvorfor vi tar den.<br><br><b>Kg er startvekt.</b> Hver bruker egen vekt: juster til du har <b>2 reps i reserve</b>. Ingen sett til utmattelse." +
+      "<br><br><b>Pausene er faste</b> (" + p.tid + " totalt). Bruk klokka, og vent ikke lenger fordi du er knust. Kommer du ikke i gang igjen etter pausen, er vekta for tung: senk den og behold reps. Rekkefølgen er prioritet: har du passert 50 min ved supersett 3, tar du 2 sett der." +
+      "<br><br><b>Progresjon,</b> maks én økning per øvelse per økt: belt squat +5 kg til 100 kg (taket); der blir det 3 × 8 med 3 s ned og 1 s pause · bulgarsk: neste manual (12 kg, så 14 kg) når 3 × 8 går med 2 i reserve · tåhev: tyngre manual når 3 × 12 går med 2 i reserve · hopp: 30 kontakter første gang, så 45 · leg curl +7,5 kg · benk, nedtrekk og Pallof står." +
+      "<br><br>Bulgarsk: len deg fram fra hofta med nøytral rygg. Ingen stang på ryggen og ingen hengselløft med stang. Leg extension, hip thrust og kabelroing er tatt ut.";
+  return '<div class="strength-list">' + list + '</div><div class="' + noteClass + '" style="margin-top:12px">' + note + '</div>';
+}
+
+function strengthHtml(variant, noteClass, wk) {
+  if (STYRKE_S[variant]) return styrkeSHtml(variant, noteClass);
+  if (variant === "H") return helkroppHtml(wk ? wk.label : "", noteClass);
+  const rows = variant === "B" ? STRENGTH_B : STRENGTH_A;
+  const isNew = today <= (STRENGTH_NEW_UNTIL[variant] || "");
+  const list = rows.map(r => {
+    const mark = isNew && r[2];
+    return '<div class="row' + (mark ? " new" : "") + '">' +
+      '<div class="name">' + escapeHtml(r[0]) + (mark ? " ★" : "") + '</div>' +
+      '<div class="spec">' + escapeHtml(r[1]) + '</div></div>';
+  }).join("");
+  const note = isNew
+    ? "★ = ny øvelse. Stjernen forsvinner så snart du har kjørt økta én gang."
+    : "Skadeforebygging: RDL, calf raise og band walks / clamshells. De føles små, men de er grunnen til at du står gjennom hele oppkjøringen — ikke hopp over dem.";
+  const cap = variant === "B"
+    ? '<div class="' + noteClass + '" style="margin-top:10px">Belt squat er taket på 100 kg (box + kabelrack). Når 4 × 10 går lett, øk med <b>tempo</b> — 3 sek ned, 1 sek pause i bunn — ikke vekt. Videre beinstyrke hentes fra Bulgarians, som ikke har noe tak.<br><br>RDL: <b>hoftehengsel, ikke knebøy.</b> Skyv hofta bakover, myke knær, vekta inntil beina. Stopp der hamstringene slutter å strekkes — ikke ved gulvet. 3 sek ned. Vekta skal være det tyngste du klarer <i>uten</i> at ryggen runder — kjenner du det i korsryggen er den for tung eller formen glapp.</div>'
+    : "";
+  return '<div class="strength-list">' + list + '</div>' +
+    '<div class="' + noteClass + '" style="margin-top:12px">' + note + '</div>' + cap;
+}
+
+
+  function metricCard(label, val) {
+    return `<div class="metric"><div class="label">${label}</div><div class="value">${escapeHtml(val)}</div></div>`;
+  }
+
+  function renderWeekStrip() {
+    const wk = findWeekOfToday();
+    const strip = document.getElementById("weekStrip");
+    document.getElementById("weekSub").textContent = `Uke ${ukeNr(wk)}`;
+    strip.innerHTML = wk.days.map(day => {
+      const isToday = day.date === today;
+      return `<div class="day-chip${isToday ? " today" : ""}" style="--dc:${TYPE_COLORS[day.type]}" data-date="${day.date}" role="button" tabindex="0" aria-label="Se ${escapeHtml(day.name)}">
+        <div class="d">${day.d}</div>
+        <div class="n">${fmtDateShort(day.date)}</div>
+        <div class="t">${escapeHtml(day.name.split(" ").slice(0, 3).join(" "))}</div>
+      </div>`;
+    }).join("");
+  }
+
+  function weekEnd(wk) {
+    const lastD = new Date(wk.days[wk.days.length-1].date + "T12:00:00");
+    lastD.setDate(lastD.getDate() + ((7 - lastD.getDay()) % 7));
+    return lastD.getFullYear() + "-" + String(lastD.getMonth()+1).padStart(2,"0") + "-" + String(lastD.getDate()).padStart(2,"0");
+  }
+
+  function weekCard(wk, isCurrent) {
+    const first = fmtDateShort(wk.days[0].date);
+    const last = fmtDateShort(wk.days[wk.days.length-1].date);
+    return `<div class="week-card${isCurrent ? " active" : ""}" data-week="${wk.label}">
+      <button class="week-head" type="button">
+        <div class="week-num">${ukeNr(wk)}</div>
+        <div class="week-title">
+          <div class="theme">${escapeHtml(wk.theme)}</div>
+          <div class="dates">${first} – ${last}</div>
+        </div>
+        <div class="chev">▾</div>
+      </button>
+      <div class="week-body">
+        <div class="week-days">
+          ${wk.days.map(d => `
+            <div class="day-row" style="--dc:${TYPE_COLORS[d.type]}" data-date="${d.date}" role="button" tabindex="0">
+              <div class="date"><span class="dn">${d.d}</span>${fmtDateShort(d.date)}</div>
+              <div class="body">
+                <div class="name">${escapeHtml(d.name)}</div>
+                ${d.pace ? `<div class="pace">${escapeHtml(d.pace)}</div>` : ""}
+              </div>
+            </div>`).join("")}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function renderWeeksList() {
+    const currentWk = findWeekOfToday();
+    const past = PLAN.filter(wk => weekEnd(wk) < today && wk !== currentWk);
+    const coming = PLAN.filter(wk => !past.includes(wk));
+    document.getElementById("weeksList").innerHTML = coming.map(wk => weekCard(wk, wk === currentWk)).join("");
+    document.getElementById("pastList").innerHTML = past.slice().reverse().map(wk => weekCard(wk, false)).join("");
+    document.getElementById("pastCount").textContent = past.length + " uker";
+    document.querySelectorAll(".week-head").forEach(btn => {
+      btn.addEventListener("click", () => { btn.parentElement.classList.toggle("active"); });
+    });
+  }
+
+  // ---------- Day sheet ----------
+  const FLAT = [];
+  PLAN.forEach(wk => wk.days.forEach(day => FLAT.push({ wk, day })));
+
+  function notesWinter(type, wk) {
+    const vaer = " Vått eller mye snø: se Vinterregler.";
+    if (type === "long") return "Ute, rolig og pratefart. Tak 60 min." + vaer;
+    if (type === "quality") return "Samme sted, hver sin puls. Pulsen styrer, ikke farten; stoler du ikke på den, styr på pusten. Aldri kvalitet på glatt føre: da mølle.";
+    if (type === "deload") return "Målet er å komme ut frisk. Ikke et sekund raskere enn planlagt.";
+    if (type === "easy") return "Tak 150, hele setninger. Over 150 i mer enn 30 s: sakk av eller gå." + vaer;
+    if (type === "strength") return wk.strength === "HD" ? "Hjemme, deload: 20–25 min, kroppsvekt, 2 sett." : wk.strength === "H" ? "Hjemme: 30–35 min, kroppsvekt. Pogo først. 2 reps i reserve." : wk.strength === "SD" ? "Deload: ca. 40 min, 2 sett, lettere vekt." : "55–60 min. Hopp først, så supersettene. 2 reps i reserve på alle sett.";
+    return "";
+  }
+  function notesFor(type, wk) {
+    if (wk && String(wk.label).startsWith("W")) return hrTx(notesWinter(type, wk));
+    if (type === "long") return "Prat-test hele veien. Ved tung dag: gå de siste 2 km.";
+    if (type === "quality") return "Full oppvarming (min. 2 km) før du åpner. Kvalitet krever ferske bein.";
+    if (type === "deload") return "Målet er å komme ut FRISK. Ikke et sekund raskere enn planlagt.";
+    if (type === "easy") return "Sirkulasjon, ikke arbeid. Bruk den til god form.";
+    if (type === "strength") return "Ca. 80 min i byggeuker, ca. 50 min i deload (maks 90). 8 min oppvarming først: 5 min sykkel + band walks og clamshells. Supersett: leg curl + tåhev, benk + nedtrekk, roing + Pallof. Leg extension tas rett etter leg curl på samme apparat — juster én gang.";
+    return "";
+  }
+
+  const backdrop = document.getElementById("sheetBackdrop");
+  let sheetIndex = -1;
+  let lastFocus = null;
+
+  function openDay(date) {
+    const i = FLAT.findIndex(x => x.day.date === date);
+    if (i < 0) return;
+    sheetIndex = i;
+    renderSheet();
+    if (!backdrop.classList.contains("open")) {
+      lastFocus = document.activeElement;
+      backdrop.classList.add("open");
+      document.body.classList.add("sheet-open");
+      document.getElementById("sheetClose").focus();
+    }
+    document.getElementById("sheet").scrollTop = 0;
+  }
+
+  function closeSheet() {
+    backdrop.classList.remove("open");
+    document.body.classList.remove("sheet-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function renderSheet() {
+    const { wk, day } = FLAT[sheetIndex];
+    const isToday = day.date === today;
+    const isPast = day.date < today;
+    const dobj = new Date(day.date + "T12:00:00");
+    const diff = Math.round((dobj - new Date(today + "T12:00:00")) / 86400000);
+
+    document.getElementById("sheet").style.setProperty("--sc", TYPE_COLORS[day.type]);
+
+    let tag = TYPE_LABELS[day.type].toUpperCase();
+    if (isToday) tag = "I DAG · " + tag;
+    else if (diff === 1) tag = "I MORGEN · " + tag;
+    else if (isPast) tag = "GJENNOMFØRT · " + tag;
+    document.getElementById("sheetTag").textContent = tag;
+
+    document.getElementById("sheetName").textContent = day.name;
+
+    const dayName = DAY_FULL[day.d] || day.d;
+    let when = `${dayName} ${fmtDateShort(day.date)} · ${"Uke " + ukeNr(wk)}`;
+    if (!isToday && diff > 1) when += ` · om ${diff} dager`;
+    else if (isPast) when += ` · for ${Math.abs(diff)} dag${Math.abs(diff) === 1 ? "" : "er"} siden`;
+    document.getElementById("sheetDate").textContent = when;
+
+    let metrics = "";
+    if (day.pace) metrics += metricCard("Mål", day.pace);
+    metrics += metricCard("Type", TYPE_LABELS[day.type]);
+    document.getElementById("sheetMetrics").innerHTML = metrics;
+
+    document.getElementById("sheetDetail").innerHTML = day.detail
+      ? `<strong>Økt:</strong> ${escapeHtml(day.detail)}`
+      : `<strong>Økt:</strong> ${escapeHtml(day.name)}`;
+    document.getElementById("sheetNotes").textContent = notesFor(day.type);
+
+    const sd = document.getElementById("sheetStrength");
+    if (day.type === "strength") {
+      sd.innerHTML = strengthHtml(wk.strength, "sheet-notes", wk);
+    } else {
+      sd.innerHTML = "";
+    }
+
+    const prev = document.getElementById("sheetPrev");
+    const next = document.getElementById("sheetNext");
+    prev.disabled = sheetIndex === 0;
+    next.disabled = sheetIndex === FLAT.length - 1;
+    prev.textContent = sheetIndex > 0 ? `‹ ${FLAT[sheetIndex-1].day.d} ${fmtDateShort(FLAT[sheetIndex-1].day.date)}` : "‹ Forrige økt";
+    next.textContent = sheetIndex < FLAT.length - 1 ? `${FLAT[sheetIndex+1].day.d} ${fmtDateShort(FLAT[sheetIndex+1].day.date)} ›` : "Neste økt ›";
+  }
+
+  document.getElementById("sheetClose").addEventListener("click", closeSheet);
+  backdrop.addEventListener("click", e => { if (e.target === backdrop) closeSheet(); });
+  document.getElementById("sheetPrev").addEventListener("click", () => { if (sheetIndex > 0) { sheetIndex--; renderSheet(); document.getElementById("sheet").scrollTop = 0; } });
+  document.getElementById("sheetNext").addEventListener("click", () => { if (sheetIndex < FLAT.length - 1) { sheetIndex++; renderSheet(); document.getElementById("sheet").scrollTop = 0; } });
+  document.addEventListener("keydown", e => {
+    if (!backdrop.classList.contains("open")) return;
+    if (e.key === "Escape") closeSheet();
+    if (e.key === "ArrowLeft") document.getElementById("sheetPrev").click();
+    if (e.key === "ArrowRight") document.getElementById("sheetNext").click();
+  });
+
+  // Hvorfor-tekst på styrkeøvelser: trykk åpner/lukker, og skal ikke åpne dagsarket.
+  function toggleWhy(row) { row.classList.toggle("open"); row.setAttribute("aria-expanded", row.classList.contains("open")); }
+  document.addEventListener("click", e => {
+    const row = e.target.closest(".why-row");
+    if (row) { e.stopImmediatePropagation(); toggleWhy(row); }
+  }, true);
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const row = document.activeElement && document.activeElement.closest ? document.activeElement.closest(".why-row") : null;
+    if (row) { e.preventDefault(); e.stopImmediatePropagation(); toggleWhy(row); }
+  }, true);
+
+  // Delegated: any element carrying data-date opens that day
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-date]");
+    if (el && !backdrop.contains(el)) openDay(el.getAttribute("data-date"));
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const el = document.activeElement && document.activeElement.closest ? document.activeElement.closest("[data-date]") : null;
+    if (el && !backdrop.contains(el)) { e.preventDefault(); openDay(el.getAttribute("data-date")); }
+  });
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  }
+
+  // Theme toggle
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme");
+    const isDark = cur === "dark" || (!cur && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+  });
+
+
+  // ---------- Øktrapport: henter dagens økt fra Strava og lar Claude oppsummere ----------
+  const SRV = "Strava";
+  const btn   = document.getElementById("reportBtn");
+  const btnTx = document.getElementById("reportBtnText");
+  const panel = document.getElementById("reportPanel");
+  const rbody = document.getElementById("reportBody");
+  const rtitle= document.getElementById("reportTitle");
+  const rmeta = document.getElementById("reportMeta");
+  const rfoot = document.getElementById("reportFoot");
+  let MCP = null, SAMPLE = null, running = false;
+
+  // Capabilities resolver etter at scriptet har kjørt. I den delte versjonen er connectors
+  // ikke slått på; da blir begge null og knappen forblir skjult.
+  const canUse = typeof claude !== "undefined" && claude && typeof claude.use === "function";
+  (canUse ? Promise.all([claude.use("mcp"), claude.use("sample")]) : Promise.resolve([null, null]))
+  .then(([m, sm]) => {
+    if (!m || !sm) return;
+    MCP = m; SAMPLE = sm;
+    document.getElementById("reportWrap").hidden = false;
+  }).catch(() => {});
+
+  function say(text, isErr) {
+    panel.classList.add("on");
+    panel.classList.toggle("err", !!isErr);
+    rbody.textContent = text;
+  }
+  function busy(on, label) {
+    running = on;
+    btn.disabled = on;
+    btn.classList.toggle("busy", on);
+    btnTx.textContent = on ? (label || "Henter…") : "Oppsummer dagens økt";
+  }
+
+  function isoLocal(d) {
+    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  }
+  function fmtPace(mps) {
+    if (!mps || mps <= 0) return null;
+    const s = Math.round(1000 / mps);
+    return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0") + "/km";
+  }
+  function fmtDur(sec) {
+    const h = Math.floor(sec/3600), m = Math.round((sec%3600)/60);
+    return h ? h + "t " + String(m).padStart(2,"0") + "m" : m + " min";
+  }
+
+  async function call(tool, input) {
+    const res = await MCP.callTool(SRV, tool, input, { cache: false });
+    return res.payload;
+  }
+
+  // Dagens økter; er dagen tom, prøv gårsdagen så en kveldsøkt sjekket neste morgen også treffer.
+  async function fetchDay() {
+    const today0 = new Date();
+    for (let back = 0; back <= 1; back++) {
+      const d = new Date(today0); d.setDate(d.getDate() - back);
+      const day = isoLocal(d);
+      const p = await call("list_activities", {
+        first: 10,
+        range_start: day + "T00:00:00",
+        range_end: day + "T23:59:59",
+      });
+      const acts = (p && p.activities) || [];
+      if (acts.length) return { day, acts, back };
+    }
+    return { day: isoLocal(today0), acts: [], back: 0 };
+  }
+
+  function planFor(dateStr) {
+    for (const wk of PLAN) for (const d of wk.days) {
+      if (d.date === dateStr) return { wk, d };
+    }
+    return null;
+  }
+
+  async function buildFacts(acts) {
+    const out = [];
+    for (const a of acts) {
+      const sm = a.summary || {};
+      const line = {
+        navn: a.name,
+        type: a.sport_type,
+        start: a.start_local,
+        varighet: sm.moving_time ? fmtDur(sm.moving_time) : null,
+      };
+      if (sm.distance > 0) {
+        line.distanse_km = +(sm.distance / 1000).toFixed(2);
+        line.pace = fmtPace(sm.avg_speed);
+        line.hoydemeter = sm.elevation_gain;
+      }
+      if (a.sport_type === "WeightTraining") {
+        try {
+          const det = await call("get_strength_workout_details", { activity_ids: [String(a.id)] });
+          const sets = (Array.isArray(det) && det[0] && det[0].exercise_sets) || [];
+          const grouped = {};
+          for (const st of sets) {
+            const n = st.exercise_name || "Ukjent";
+            (grouped[n] = grouped[n] || []).push(
+              [st.weight && st.weight.value, st.reps && st.reps.value].filter(Boolean).join(" × ")
+            );
+          }
+          line.ovelser = Object.entries(grouped).map(([n, v]) => n + ": " + v.join(", "));
+        } catch (e) { line.styrke_feil = e && e.code; }
+      } else {
+        try {
+          const pf = await call("get_activity_performance", { activity_id: String(a.id) });
+          if (pf) {
+            line.snittpuls = pf.average_heartrate != null ? Math.round(pf.average_heartrate) : null;
+            line.makspuls  = pf.max_heartrate;
+            if (Array.isArray(pf.laps)) {
+              line.runder = pf.laps.filter(l => l.distance > 200).map(l => ({
+                km: +(l.distance/1000).toFixed(2),
+                tid: fmtDur(l.moving_time || l.elapsed_time),
+                puls: l.avg_hr != null ? Math.round(l.avg_hr) : null,
+              }));
+            }
+          }
+        } catch (e) { line.puls_feil = e && e.code; }
+      }
+      out.push(line);
+    }
+    return out;
+  }
+
+  btn.addEventListener("click", async () => {
+    if (running) return;
+    panel.classList.remove("on", "err");
+    rfoot.hidden = true;
+    busy(true, "Henter fra Strava…");
+    let day, acts, back, facts;
+    try {
+      ({ day, acts, back } = await fetchDay());
+      if (!acts.length) {
+        const pl = planFor(isoLocal(new Date()));
+        busy(false);
+        say(pl ? "Ingen økt logget i dag eller i går. På planen i dag: " + pl.d.name + "."
+               : "Ingen økt logget i dag eller i går, og ingen økt på planen i dag.");
+        return;
+      }
+      facts = await buildFacts(acts);
+    } catch (e) {
+      busy(false);
+      const c = e && e.code;
+      say(c === "needs_reauth" ? "Strava-koblingen må kobles til på nytt i Claude-innstillingene."
+        : c === "not_granted" ? "Ingen tilgang til Strava i denne visningen."
+        : c === "rate_limited" ? "Strava svarer ikke akkurat nå — prøv om et par minutter."
+        : "Fikk ikke hentet økta fra Strava" + (c ? " (" + c + ")" : "") + ".", true);
+      return;
+    }
+
+    const pl = planFor(day);
+    const planTxt = pl
+      ? [pl.d.name, pl.d.detail, pl.d.pace, "Uke " + ukeNr(pl.wk) + " — " + pl.wk.theme].filter(Boolean).join(" · ")
+      : "Ingen økt planlagt denne datoen (fridag eller avvik fra planen).";
+
+    const prompt = [
+      "Du er treningsassistent for en løper. Vinteren 2026–27 er base og fart: ingen maraton er spikret, og ingen løpeøkt skal over 60 min. Svar på norsk.",
+      "",
+      "PLANLAGT " + day + ": " + planTxt,
+      "",
+      "FAKTISK GJENNOMFØRT (rådata fra Strava):",
+      JSON.stringify(facts, null, 1),
+      "",
+      hrTx("PULSSONER (OLT-soner mot makspuls 193):"),
+      hrTx("I1 120–138 · I2 139–158 (rolige turer har tak 150) · I3 159–167 · nedre I4 168–173 (tak 175) · I4 168–177 · I5 178–193."),
+      "Planen er PULSSTYRT. Traff økta riktig sone er hovedkriteriet; pace er sekundært og varierer med føre, terreng og mølle (inne 3–8 slag høyere).",
+      hrTx("Rolig tur med snittpuls over 150 er for hardt — si fra. Ute finnes ingen fartskrav: rutene er kuperte og føret varierer, så vurder puls, ikke pace."),
+      "Belt squat har utstyrstak på 100 kg — foreslå aldri tyngre vekt der; progresjon går via reps (3 × 10). Foreslå aldri stang på ryggen eller tunge hengselløft med stang.",
+      "",
+      "SKRIV MAKS 160 ORD, ren tekst uten overskrifter og uten punktliste:",
+      "1) Første setning: traff økta det den skulle? Rett på sak.",
+      "2) Så nøkkeltallene som betyr noe — ikke gjenta alt.",
+      "3) Til slutt én konkret observasjon verdt å vite: pulsdrift, om en vekt bør økes, avvik fra planen, eller tegn på slitasje.",
+      "",
+      "Ikke finn på tall som ikke står i rådataene. Mangler noe, si det. Ikke skryt uten dekning — var økta for hard eller for lett i forhold til hensikten, si det rett ut.",
+    ].join("\n");
+
+    busy(true, "Claude analyserer…");
+    rtitle.textContent = back === 1 ? "Gårsdagens økt" : "Dagens økt";
+    rmeta.textContent = acts.length > 1 ? acts.length + " økter" : "";
+    say("Tenker…");
+    try {
+      const { truncated } = await SAMPLE(prompt, {
+        modelTier: "default",
+        cache: false,
+        onText: ({ text }) => { rbody.textContent = text; },
+      });
+      rfoot.hidden = false;
+      rfoot.textContent = (back === 1 ? "Basert på økt fra " + day : "Basert på økt fra i dag")
+        + (truncated ? " · svaret ble kuttet" : "");
+    } catch (e) {
+      const c = e && e.code;
+      if (c === "cancelled") { say("Avbrutt."); }
+      else if (e && e.text) { rbody.textContent = e.text; rfoot.hidden = false; rfoot.textContent = "Svaret ble avbrutt underveis"; }
+      else say(c === "not_granted" ? "Ingen tilgang til å spørre Claude i denne visningen."
+             : c === "rate_limited" ? "For mange forespørsler akkurat nå — vent litt."
+             : "Fikk ikke laget oppsummering" + (c ? " (" + c + ")" : "") + ".", true);
+    } finally {
+      busy(false);
+    }
+  });
+
+  // Makspuls-felt
+  const hrIn = document.getElementById("maxhrIn");
+  hrIn.value = MAXHR;
+  function setMaxHr(v) {
+    MAXHR = v;
+    try { if (v === HR_STD) localStorage.removeItem("marathon.maxpuls"); else localStorage.setItem("marathon.maxpuls", String(v)); } catch (e) {}
+    applyHr();
+    document.getElementById("maxhrNote").textContent = (v === HR_STD ? "Standard 193" : "Din makspuls " + v) + " · alle pulstall i appen regnes om · lagres bare på denne enheten";
+    renderToday(); renderWeekStrip(); renderWeeksList();
+    if (backdrop.classList.contains("open")) renderSheet();
+  }
+  hrIn.addEventListener("change", () => {
+    const v = parseInt(hrIn.value, 10);
+    if (v >= 150 && v <= 220) setMaxHr(v); else hrIn.value = MAXHR;
+  });
+  document.getElementById("maxhrReset").addEventListener("click", () => { hrIn.value = HR_STD; setMaxHr(HR_STD); });
+  if (MAXHR !== HR_STD) document.getElementById("maxhrNote").textContent = "Din makspuls " + MAXHR + " · alle pulstall i appen regnes om · lagres bare på denne enheten";
+
+  // Init
+  renderToday();
+  renderWeekStrip();
+  renderWeeksList();
+</script>
+
+</body></html>
