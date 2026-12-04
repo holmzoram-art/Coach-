@@ -2253,7 +2253,7 @@ const PLAN = [
 const STYRKE_S = {
   S: { tid: "55–65 min", opp: "5 min ellipse eller rask gange i motbakke på mølla · bandwalks 2 × 10 steg hver vei · belt squat 1 × 10 @ 60 kg på beltet", blokker: [
     { tag: "Supersett 1", pause: "90 s etter runden", rader: [["Belt squat (box + kabel)", "3 × 8 @ 100 kg på beltet"], ["Ettbeins stående tåhev på kant", "3 × 15 per bein · kroppsvekt"]] },
-    { tag: "Supersett 2", pause: "60 s etter runden", rader: [["Bulgarsk splittknebøy, lett foroverlent", "3 × 8 per bein @ 20 kg i hver hånd"], ["Pallof press", "3 × 10 per side @ 25 kg på kabelen"]] },
+    { tag: "Supersett 2", pause: "60 s etter runden", rader: [["Bulgarsk splittknebøy, lett foroverlent", "3 × 8 per bein @ 10 kg i hver hånd"], ["Pallof press", "3 × 10 per side @ 25 kg på kabelen"]] },
     { pause: "60 s pause", rader: [["Seated leg curl", "3 × 10 @ 105 kg på maskinen"]] },
     { tag: "Supersett 3", pause: "90 s etter runden", rader: [["Benkpress", "3 × 5 @ 75 kg totalt på stanga"], ["Lat pulldown", "3 × 8 @ 60 kg på maskinen"]] },
   ]},
@@ -2434,7 +2434,7 @@ function styrkeSHtml(variant, noteClass) {
     ? "<b>Deload, " + p.tid + ":</b> samme øvelser og supersett, 2 sett og lettere vekt. Ingen økninger denne uka. Det skal kjennes lett."
     : "<b>" + p.tid + ".</b> Alle sett stopper med <b>2 reps i reserve</b>, ingen sett til utmattelse. Bruk klokka på pausene. Rekkefølgen er prioritet: har du passert 50 min ved supersett 3, tar du 2 sett der." +
       "<br><br><b>For tungt?</b> Går ikke repsene med 2 i reserve, senker du vekta ca. 10 % (belt squat 90 kg, leg curl 97,5 kg) og beholder reps." +
-      "<br><br><b>Progresjon,</b> maks én økning per økt: belt squat 3 × 8 → 3 × 10 (maskinen stopper på 100 kg) · bulgarsk: neste manual når 3 × 8 går med 2 i reserve · tåhev: når 3 × 15 er lett, hold en manual på ca. 10 kg og ta 3 × 12 · leg curl +7,5 kg · benk, nedtrekk og Pallof står." +
+      "<br><br><b>Progresjon,</b> maks én økning per økt: belt squat 3 × 8 → 3 × 10 (maskinen stopper på 100 kg) · bulgarsk: neste manual (12 kg, så 14 kg) når 3 × 8 går med 2 i reserve · tåhev: når 3 × 15 er lett, hold en manual på ca. 10 kg og ta 3 × 12 · leg curl +7,5 kg · benk, nedtrekk og Pallof står." +
       "<br><br>Ingen stang på ryggen og ingen hengselløft med stang. Leg extension, hip thrust og kabelroing er tatt ut.";
   return '<div class="strength-list">' + list + '</div><div class="' + noteClass + '" style="margin-top:12px">' + note + '</div>';
 }
