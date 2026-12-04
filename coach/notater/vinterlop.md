@@ -6,7 +6,7 @@ Ukeplanen ligger i `coach/plan/vinter-2026-27.md`.
 
 ## Avgjør kvelden før (yr, «føles som»)
 
-| Forhold | Kvalitet (mandag) | Rolig og langtur |
+| Forhold | Kvalitet (mandag) | Rolig og fredagsøkt |
 |---|---|---|
 | Ned til −10 °C følt | Ute | Ute |
 | −10 til −15 °C følt | Mølle | Ute, kortere eller med buff over munnen |
@@ -30,14 +30,14 @@ Ukeplanen ligger i `coach/plan/vinter-2026-27.md`.
 
 6. **Mølla:** 1 % stigning og vifte. Inne blir pulsen 3–8 slag høyere ved samme fart, så **senk farten, ikke pulsgrensen**. Før inn distansen fra displayet.
 7. **4 løpere på 2 møller:** A/B på hver mølle, og partnerens bolk er din pause. **På 1 mølle får bare ett par plass.** Det andre paret løper ute rolig eller flytter økta én dag.
-8. **Langturen flyttes i dager før den flyttes inn:** fredag → lørdag → søndag, i dagslys. Mølleversjonen er kortere og erstatter ikke langturen.
+8. **Ingen løpeøkt over 60 min i vinter.** Går ikke fredagsøkta ute, tar du mølleversjonen eller flytter den til lørdag (ikke søndag).
 9. **Ellipse:** maks én økt i uka, og bare i stedet for en rolig tur. Styr på samme puls, men ikke kjør intervaller på ellipsen.
 10. **Romaskin aldri** (prolaps).
 
 ## Tilbake ute
 
-11. **Har langturen vært tapt eller tatt på mølla,** er neste langtur ute samme lengde som den siste du faktisk løp ute, ikke planens tall.
-12. **Har 3 av 4 løpeøkter vært på mølla i 2 uker,** står langturen stille den første uka ute.
+11. **Har fredagsøkta vært tapt eller tatt på mølla,** er neste fredagsøkt ute samme lengde som den siste du faktisk løp ute, ikke planens tall.
+12. **Har 3 av 4 løpeøkter vært på mølla i 2 uker,** står fredagsøkta stille den første uka ute.
 
 ## Én gang
 
