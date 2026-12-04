@@ -1,0 +1,1093 @@
+{
+  "revision": 3,
+  "document": {
+    "weeks": [
+      {
+        "label": "Bro",
+        "theme": "Bro-uke — 18 km bygg",
+        "strength": "A",
+        "days": [
+          {
+            "date": "2026-08-24",
+            "d": "Man",
+            "type": "easy",
+            "name": "6,2 km easy",
+            "detail": "Gjennomført.",
+            "pace": "I1–I2"
+          },
+          {
+            "date": "2026-08-25",
+            "d": "Tir",
+            "type": "strength",
+            "name": "Styrke A – no-legs",
+            "detail": "Gjennomført.",
+            "pace": "≈ 50 min"
+          },
+          {
+            "date": "2026-08-27",
+            "d": "Tor",
+            "type": "long",
+            "name": "18 km long",
+            "detail": "Gjennomført — snittpuls 148, midt i Z2.",
+            "pace": "HR Z2 · 7:54/km"
+          },
+          {
+            "date": "2026-08-28",
+            "d": "Fre",
+            "type": "easy",
+            "name": "5 km recovery",
+            "detail": "Gjennomført.",
+            "pace": "HR Z1"
+          }
+        ]
+      },
+      {
+        "label": "1",
+        "theme": "Reset – DELOAD",
+        "strength": "B",
+        "isDeload": true,
+        "days": [
+          {
+            "date": "2026-08-31",
+            "d": "Man",
+            "type": "deload",
+            "name": "5 km + 6 strides",
+            "detail": "Gjennomført — snittpuls 146, pace 6:47. Traff Z2 perfekt.",
+            "pace": "HR Z2 · + strides"
+          },
+          {
+            "date": "2026-09-01",
+            "d": "Tir",
+            "type": "strength",
+            "name": "Styrke B – leg-day",
+            "detail": "Belt squat, RDL, Bulgarians. Kort langtur å restituere til.",
+            "pace": "≈ 55 min"
+          },
+          {
+            "date": "2026-09-03",
+            "d": "Tor",
+            "type": "deload",
+            "name": "12 km rolig",
+            "detail": "Reset etter rask ramp 10 → 18. Ikke over Z2.",
+            "pace": "I1–I2 · ~7:15/km"
+          },
+          {
+            "date": "2026-09-04",
+            "d": "Fre",
+            "type": "deload",
+            "name": "4 km eller gåtur",
+            "detail": "Siste uke med fredagsøkt — fra uke 37 flyttes den til lørdag som kvalitetsøkt.",
+            "pace": "HR Z1"
+          }
+        ]
+      },
+      {
+        "label": "2",
+        "theme": "Bygg 1 – Terskel intro",
+        "strength": "A",
+        "days": [
+          {
+            "date": "2026-09-07",
+            "d": "Man",
+            "type": "quality",
+            "name": "Tempo 20 min",
+            "detail": "2 km opp (Z1–Z2) + 20 min på puls 156–165 + 2 km ned. KALIBRERING AV TERSKEL: kjør på puls, ikke klokke. Ikke jag et tempo — la pulsen bestemme og se hva farten blir. Farten hentes fra Strava etterpå, du trenger ikke notere noe. Dette er referansen terskelfremgang måles mot i uke 39 og 47. Den setter IKKE marathon pace — en 20-minutters innsats er 30–50 s/km raskere enn maratonfart, og MP settes etter halvmaraton i januar. HAR DU TID: utvid oppvarmingen til 4–6 km. Terskeløkter tåler — og har godt av — lang oppvarming, så det er det billigste stedet å hente ukesvolum.",
+            "pace": "I3 · ≈ 50 min"
+          },
+          {
+            "date": "2026-09-08",
+            "d": "Tir",
+            "type": "strength",
+            "name": "Styrke A – no-legs",
+            "detail": "Bench, row, lat pull, calf, cable crunch.",
+            "pace": "≈ 50 min"
+          },
+          {
+            "date": "2026-09-10",
+            "d": "Tor",
+            "type": "quality",
+            "name": "6 km + 8 bakkesprint",
+            "detail": "4 km rolig + 8 × 15 sek bratt bakke i full fart, gå rolig ned igjen, 2 km ned. Billigste fartsarbeidet som finnes — bygger senestyrke og teknikk med minimal slitasje. Kort oppvarming her. Økta skal være ferdig på under en time, så du er brukbar til langturen i morgen.",
+            "pace": "Z2 + 8 × 15 sek · ≈ 50 min"
+          },
+          {
+            "date": "2026-09-11",
+            "d": "Fre",
+            "type": "long",
+            "name": "16 km long",
+            "detail": "Puls 140–150, ingen avslutning over 155. Velg rute selv, gruppe er greit. Spis underveis. Legg inn RPE i Strava etterpå.",
+            "pace": "I2 · ≈ 2:00"
+          },
+          {
+            "date": "2026-09-13",
+            "d": "Søn",
+            "type": "easy",
+            "name": "4 km rolig",
+            "detail": "Ny fast økt: fjerde løpedag, to dager etter langturen. Den skal føles for lett — det er hele poenget. Puls 130–142, og går det for fort, gå ned i fart uansett hva klokka sier. Blir denne en kvalitetsøkt, ryker noe innen seks uker.",
+            "pace": "I1 · 7:20–7:45/km"
+          }
+        ]
+      },
+      {
+        "label": "3",
+        "theme": "Bygg 2 – Tempo bygger",
+        "strength": "A",
+        "days": [
+          {
+            "date": "2026-09-14",
+            "d": "Man",
+            "type": "quality",
+            "name": "Tempo 22 min",
+            "detail": "2 km opp + 22 min på puls 156–165 + 2 km ned. HAR DU TID: utvid oppvarmingen til 4–6 km. Terskeløkter tåler — og har godt av — lang oppvarming, så det er det billigste stedet å hente ukesvolum.",
+            "pace": "I3 · ≈ 55 min"
+          },
+          {
+            "date": "2026-09-15",
+            "d": "Tir",
+            "type": "strength",
+            "name": "Styrke A – no-legs",
+            "detail": "",
+            "pace": "≈ 50 min"
+          },
+          {
+            "date": "2026-09-17",
+            "d": "Tor",
+            "type": "quality",
+            "name": "6 km + 10 bakkesprint",
+            "detail": "To sprinter mer enn forrige uke. Kort oppvarming her. Økta skal være ferdig på under en time, så du er brukbar til langturen i morgen.",
+            "pace": "Z2 + 10 × 15 sek · ≈ 52 min"
+          },
+          {
+            "date": "2026-09-18",
+            "d": "Fre",
+            "type": "long",
+            "name": "16 km long",
+            "detail": "Ren Z2. Ingen MP-arbeid — bortkastet 28 uker fra løpet.",
+            "pace": "I2 · ≈ 2:00"
+          },
+          {
+            "date": "2026-09-20",
+            "d": "Søn",
+            "type": "easy",
+            "name": "4 km rolig",
+            "detail": "Samme som forrige søndag. Ikke øk — tre uker på samme lengde før vi rører den.",
+            "pace": "I1 · 7:20–7:45/km"
+          }
+        ]
+      },
+      {
+        "label": "4",
+        "theme": "Bygg 3 – Tempo utvidet",
+        "strength": "A",
+        "isPeak": true,
+        "days": [
+          {
+            "date": "2026-09-21",
+            "d": "Man",
+            "type": "quality",
+            "name": "Tempo 25 min",
+            "detail": "2 km opp + 25 min på puls 156–165 + 2 km ned. Samme økt som uke 37, 5 min lenger. Kjør på puls; sammenligningen mot uke 37 gjør jeg fra Strava. HAR DU TID: utvid oppvarmingen til 4–6 km. Terskeløkter tåler — og har godt av — lang oppvarming, så det er det billigste stedet å hente ukesvolum.",
+            "pace": "I3 · ≈ 60 min"
+          },
+          {
+            "date": "2026-09-22",
+            "d": "Tir",
+            "type": "strength",
+            "name": "Styrke A – lettere",
+            "detail": "Lette sett.",
+            "pace": "≈ 45 min"
+          },
+          {
+            "date": "2026-09-24",
+            "d": "Tor",
+            "type": "quality",
+            "name": "6 km + 10 bakkesprint",
+            "detail": "Kort oppvarming her. Økta skal være ferdig på under en time, så du er brukbar til langturen i morgen.",
+            "pace": "Z2 + 10 × 15 sek · ≈ 52 min"
+          },
+          {
+            "date": "2026-09-25",
+            "d": "Fre",
+            "type": "long",
+            "name": "18 km long",
+            "detail": "Test næring/væske allerede nå — det er en ferdighet som tar tid å lære. Langtur dagen etter kvalitet. Legg deg strengt i Z2 — hele poenget er at den er rolig. Beina er litt trøtte fra i går, og det er med vilje: i løpet løper du de siste 15 km på nettopp slike bein.",
+            "pace": "I2 · ≈ 2:15"
+          },
+          {
+            "date": "2026-09-27",
+            "d": "Søn",
+            "type": "easy",
+            "name": "4 km rolig",
+            "detail": "Siste uke på 4 km. Deload neste uke, så opp til 5 km etter det.",
+            "pace": "I1 · 7:20–7:45/km"
+          }
+        ]
+      },
+      {
+        "label": "5",
+        "theme": "DELOAD – løp og styrke",
+        "strength": "H",
+        "isDeload": true,
+        "days": [
+          {
+            "date": "2026-09-28",
+            "d": "Man",
+            "type": "deload",
+            "name": "5 km + 6 strides",
+            "detail": "Rolig med raske skritt til slutt. STRIDES: 6 × ca. 20 sek (80–100 m) på slutten av turen. Bygg opp farten jevnt til ca. 90 % — raskt og avslappet, ikke full sprint. Gå eller jogg rolig 60–90 sek mellom. Flatt underlag.",
+            "pace": "I2 · ≈ 40 min"
+          },
+          {
+            "date": "2026-09-29",
+            "d": "Tir",
+            "type": "strength",
+            "name": "Helkropp – deload",
+            "detail": "Første økt i ny struktur. Leg extension og hip thrust tas lett i dag, så beina blir kjent med dem før byggeuka. Alle beinsett 4 reps i reserve.",
+            "pace": "≈ 50 min"
+          },
+          {
+            "date": "2026-10-01",
+            "d": "Tor",
+            "type": "deload",
+            "name": "35 min HR I1",
+            "detail": "35 min i HR I1 (118–136). Anslått distanse ca. 4–4,5 km; appen har ikke fastsatt pace for I1. Ingen drag eller strides.",
+            "pace": "HR I1 · 35 min · ca. 4–4,5 km"
+          },
+          {
+            "date": "2026-10-02",
+            "d": "Fre",
+            "type": "deload",
+            "name": "90 min langtur HR I2",
+            "detail": "90 min i HR I2 (137–155). Anslått distanse 11,3–12,3 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.",
+            "pace": "HR I2 · 90 min · ca. 11,3–12,3 km"
+          },
+          {
+            "date": "2026-10-04",
+            "d": "Søn",
+            "type": "rest",
+            "name": "Hvile",
+            "detail": "Ingen løpeøkt. Deloaduke.",
+            "pace": "Hvile"
+          }
+        ]
+      },
+      {
+        "label": "6",
+        "theme": "Bygg 4 – HR I3 og tidsstyrt langtur",
+        "strength": "H",
+        "days": [
+          {
+            "date": "2026-10-05",
+            "d": "Man",
+            "type": "quality",
+            "name": "2 × 12 min HR I3 (156–165)",
+            "detail": "Totalt 49 min: 8 min oppvarming HR I1 (118–136) + 4 min HR I2 (137–155); 2 × 12 min HR I3 (156–165), med 3 min joggepause; senk farten med HR I1 som mål; 10 min nedjogg HR I1. Grovt anslått totaldistanse ca. 6,5–7 km. HR styrer dragene; appens I3-pace 6:00–6:15/km er et anslag, ikke et pacekrav. HR stiger og faller med forsinkelse: ikke øk farten brått for å nå sonen, og ikke forleng pausen for å nå HR I1.",
+            "pace": "HR I3 · 49 min · ca. 6,5–7 km"
+          },
+          {
+            "date": "2026-10-06",
+            "d": "Tir",
+            "type": "strength",
+            "name": "Helkropp",
+            "detail": "Leg extension og hip thrust inn. Leg extension: kjenner du kneet, gå ned til 90 kg.",
+            "pace": "≈ 80 min"
+          },
+          {
+            "date": "2026-10-08",
+            "d": "Tor",
+            "type": "easy",
+            "name": "40 min HR I2",
+            "detail": "40 min i HR I2 (137–155). Grovt distanseanslag 5,5–6,2 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (118–136) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.",
+            "pace": "HR I2 · 40 min · ca. 5,5–6,2 km"
+          },
+          {
+            "date": "2026-10-09",
+            "d": "Fre",
+            "type": "long",
+            "name": "90 min langtur HR I2",
+            "detail": "90 min i HR I2 (137–155). Anslått distanse 11,3–12,3 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.",
+            "pace": "HR I2 · 90 min · ca. 11,3–12,3 km"
+          },
+          {
+            "date": "2026-10-11",
+            "d": "Søn",
+            "type": "easy",
+            "name": "30 min HR I2",
+            "detail": "30 min i HR I2 (137–155). Grovt distanseanslag 4,1–4,6 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (118–136) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.",
+            "pace": "HR I2 · 30 min · ca. 4,1–4,6 km"
+          }
+        ]
+      },
+      {
+        "label": "7",
+        "theme": "Bygg 5 – HR I3 og tidsstyrt langtur",
+        "strength": "H",
+        "days": [
+          {
+            "date": "2026-10-12",
+            "d": "Man",
+            "type": "quality",
+            "name": "2 × 15 min HR I3 (156–165)",
+            "detail": "Totalt 55 min: 8 min oppvarming HR I1 (118–136) + 4 min HR I2 (137–155); 2 × 15 min HR I3 (156–165), med 3 min joggepause; senk farten med HR I1 som mål; 10 min nedjogg HR I1. Grovt anslått totaldistanse ca. 7,5–8 km. HR styrer dragene; appens I3-pace 6:00–6:15/km er et anslag, ikke et pacekrav. HR stiger og faller med forsinkelse: ikke øk farten brått for å nå sonen, og ikke forleng pausen for å nå HR I1.",
+            "pace": "HR I3 · 55 min · ca. 7,5–8 km"
+          },
+          {
+            "date": "2026-10-13",
+            "d": "Tir",
+            "type": "strength",
+            "name": "Helkropp",
+            "detail": "",
+            "pace": "≈ 80 min"
+          },
+          {
+            "date": "2026-10-15",
+            "d": "Tor",
+            "type": "easy",
+            "name": "40 min HR I2",
+            "detail": "40 min i HR I2 (137–155). Grovt distanseanslag 5,5–6,2 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (118–136) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.",
+            "pace": "HR I2 · 40 min · ca. 5,5–6,2 km"
+          },
+          {
+            "date": "2026-10-16",
+            "d": "Fre",
+            "type": "long",
+            "name": "95 min langtur HR I2",
+            "detail": "95 min i HR I2 (137–155). Anslått distanse 11,9–13,0 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.",
+            "pace": "HR I2 · 95 min · ca. 11,9–13,0 km"
+          },
+          {
+            "date": "2026-10-18",
+            "d": "Søn",
+            "type": "easy",
+            "name": "30 min HR I2",
+            "detail": "30 min i HR I2 (137–155). Grovt distanseanslag 4,1–4,6 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (118–136) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.",
+            "pace": "HR I2 · 30 min · ca. 4,1–4,6 km"
+          }
+        ]
+      },
+      {
+        "label": "8",
+        "theme": "Bygg 6 – 30 min HR I3 og tidsstyrt langtur",
+        "strength": "H",
+        "isPeak": true,
+        "days": [
+          {
+            "date": "2026-10-19",
+            "d": "Man",
+            "type": "quality",
+            "name": "3 × 10 min HR I3 (156–165)",
+            "detail": "Totalt 56 min: 8 min oppvarming HR I1 (118–136) + 4 min HR I2 (137–155); 3 × 10 min HR I3 (156–165), med 2 min joggepause; senk farten med HR I1 som mål; 10 min nedjogg HR I1. Grovt anslått totaldistanse ca. 7,5–8 km. HR styrer dragene; appens I3-pace 6:00–6:15/km er et anslag, ikke et pacekrav. HR stiger og faller med forsinkelse: ikke øk farten brått for å nå sonen, og ikke forleng pausen for å nå HR I1.",
+            "pace": "HR I3 · 56 min · ca. 7,5–8 km"
+          },
+          {
+            "date": "2026-10-20",
+            "d": "Tir",
+            "type": "strength",
+            "name": "Helkropp – toppuke",
+            "detail": "Hold vekten fra forrige uke.",
+            "pace": "≈ 80 min"
+          },
+          {
+            "date": "2026-10-22",
+            "d": "Tor",
+            "type": "easy",
+            "name": "40 min HR I2",
+            "detail": "40 min i HR I2 (137–155). Grovt distanseanslag 5,5–6,2 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (118–136) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.",
+            "pace": "HR I2 · 40 min · ca. 5,5–6,2 km"
+          },
+          {
+            "date": "2026-10-23",
+            "d": "Fre",
+            "type": "long",
+            "name": "100 min langtur HR I2",
+            "detail": "100 min i HR I2 (137–155). Anslått distanse 12,5–13,6 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.",
+            "pace": "HR I2 · 100 min · ca. 12,5–13,6 km"
+          },
+          {
+            "date": "2026-10-25",
+            "d": "Søn",
+            "type": "easy",
+            "name": "30 min HR I2",
+            "detail": "30 min i HR I2 (137–155). Grovt distanseanslag 4,1–4,6 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (118–136) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.",
+            "pace": "HR I2 · 30 min · ca. 4,1–4,6 km"
+          }
+        ]
+      },
+      {
+        "label": "9",
+        "theme": "DELOAD – redusert løp og styrke",
+        "strength": "H",
+        "isDeload": true,
+        "days": [
+          {
+            "date": "2026-10-26",
+            "d": "Man",
+            "type": "deload",
+            "name": "35 min HR I1",
+            "detail": "35 min i HR I1 (118–136). Anslått distanse ca. 4–4,5 km; appen har ikke fastsatt pace for I1. Ingen drag eller strides.",
+            "pace": "HR I1 · 35 min · ca. 4–4,5 km"
+          },
+          {
+            "date": "2026-10-27",
+            "d": "Tir",
+            "type": "strength",
+            "name": "Helkropp – deload",
+            "detail": "Samme øvelser, 2 sett og ca. 10 % lettere vekt enn forrige bygguke. Sideplanke 2 × 20 s per side.",
+            "pace": "≈ 55 min"
+          },
+          {
+            "date": "2026-10-29",
+            "d": "Tor",
+            "type": "deload",
+            "name": "30 min HR I1",
+            "detail": "30 min i HR I1 (118–136). Anslått distanse ca. 3,5–4 km; appen har ikke fastsatt pace for I1. Ingen drag eller strides.",
+            "pace": "HR I1 · 30 min · ca. 3,5–4 km"
+          },
+          {
+            "date": "2026-10-30",
+            "d": "Fre",
+            "type": "deload",
+            "name": "65 min langtur HR I2",
+            "detail": "65 min i HR I2 (137–155). Anslått distanse 8,1–8,9 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.",
+            "pace": "HR I2 · 65 min · ca. 8,1–8,9 km"
+          },
+          {
+            "date": "2026-11-01",
+            "d": "Søn",
+            "type": "rest",
+            "name": "Hvile",
+            "detail": "Ingen løpeøkt. Deloaduke.",
+            "pace": "Hvile"
+          }
+        ]
+      },
+      {
+        "label": "10",
+        "theme": "Bygg 7 – HR I3 og tidsstyrt langtur",
+        "strength": "H",
+        "days": [
+          {
+            "date": "2026-11-02",
+            "d": "Man",
+            "type": "quality",
+            "name": "3 × 8 min HR I3 (156–165)",
+            "detail": "Totalt 50 min: 8 min oppvarming HR I1 (118–136) + 4 min HR I2 (137–155); 3 × 8 min HR I3 (156–165), med 2 min joggepause; senk farten med HR I1 som mål; 10 min nedjogg HR I1. Grovt anslått totaldistanse ca. 7–7,5 km. HR styrer dragene; appens I3-pace 6:00–6:15/km er et anslag, ikke et pacekrav. HR stiger og faller med forsinkelse: ikke øk farten brått for å nå sonen, og ikke forleng pausen for å nå HR I1.",
+            "pace": "HR I3 · 50 min · ca. 7–7,5 km"
+          },
+          {
+            "date": "2026-11-03",
+            "d": "Tir",
+            "type": "strength",
+            "name": "Helkropp",
+            "detail": "",
+            "pace": "≈ 80 min"
+          },
+          {
+            "date": "2026-11-05",
+            "d": "Tor",
+            "type": "easy",
+            "name": "40 min HR I2",
+            "detail": "40 min i HR I2 (137–155). Grovt distanseanslag 5,5–6,2 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (118–136) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.",
+            "pace": "HR I2 · 40 min · ca. 5,5–6,2 km"
+          },
+          {
+            "date": "2026-11-06",
+            "d": "Fre",
+            "type": "long",
+            "name": "90 min langtur HR I2",
+            "detail": "90 min i HR I2 (137–155). Anslått distanse 11,3–12,3 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.",
+            "pace": "HR I2 · 90 min · ca. 11,3–12,3 km"
+          },
+          {
+            "date": "2026-11-08",
+            "d": "Søn",
+            "type": "easy",
+            "name": "30 min HR I2",
+            "detail": "30 min i HR I2 (137–155). Grovt distanseanslag 4,1–4,6 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (118–136) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.",
+            "pace": "HR I2 · 30 min · ca. 4,1–4,6 km"
+          }
+        ]
+      },
+      {
+        "label": "11",
+        "theme": "Bygg 8 – HR I3 og tidsstyrt langtur",
+        "strength": "H",
+        "days": [
+          {
+            "date": "2026-11-09",
+            "d": "Man",
+            "type": "quality",
+            "name": "3 × 10 min HR I3 (156–165)",
+            "detail": "Totalt 56 min: 8 min oppvarming HR I1 (118–136) + 4 min HR I2 (137–155); 3 × 10 min HR I3 (156–165), med 2 min joggepause; senk farten med HR I1 som mål; 10 min nedjogg HR I1. Grovt anslått totaldistanse ca. 7,5–8 km. HR styrer dragene; appens I3-pace 6:00–6:15/km er et anslag, ikke et pacekrav. HR stiger og faller med forsinkelse: ikke øk farten brått for å nå sonen, og ikke forleng pausen for å nå HR I1.",
+            "pace": "HR I3 · 56 min · ca. 7,5–8 km"
+          },
+          {
+            "date": "2026-11-10",
+            "d": "Tir",
+            "type": "strength",
+            "name": "Helkropp",
+            "detail": "Ettbeins belt squat inn (splittstilling i beltet), start ~60 kg per bein. Tillater ikke maskinen det: bli på 3×8 @ 100 kg.",
+            "pace": "≈ 80 min"
+          },
+          {
+            "date": "2026-11-12",
+            "d": "Tor",
+            "type": "easy",
+            "name": "40 min HR I2",
+            "detail": "40 min i HR I2 (137–155). Grovt distanseanslag 5,5–6,2 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (118–136) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.",
+            "pace": "HR I2 · 40 min · ca. 5,5–6,2 km"
+          },
+          {
+            "date": "2026-11-13",
+            "d": "Fre",
+            "type": "long",
+            "name": "95 min langtur HR I2",
+            "detail": "95 min i HR I2 (137–155). Anslått distanse 11,9–13,0 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.",
+            "pace": "HR I2 · 95 min · ca. 11,9–13,0 km"
+          },
+          {
+            "date": "2026-11-15",
+            "d": "Søn",
+            "type": "easy",
+            "name": "30 min HR I2",
+            "detail": "30 min i HR I2 (137–155). Grovt distanseanslag 4,1–4,6 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (118–136) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.",
+            "pace": "HR I2 · 30 min · ca. 4,1–4,6 km"
+          }
+        ]
+      },
+      {
+        "label": "12",
+        "theme": "Bygg 9 – 30 min HR I3 og tidsstyrt langtur",
+        "strength": "H",
+        "isPeak": true,
+        "days": [
+          {
+            "date": "2026-11-16",
+            "d": "Man",
+            "type": "quality",
+            "name": "30 min sammenhengende HR I3",
+            "detail": "Totalt 52 min: 8 min oppvarming HR I1 (118–136) + 4 min HR I2 (137–155); 30 min sammenhengende HR I3 (156–165); 10 min nedjogg HR I1. Grovt anslått totaldistanse ca. 7,5–8 km. HR styrer; appens I3-pace 6:00–6:15/km er et anslag, ikke et pacekrav. HR stiger og faller med forsinkelse: ikke øk farten brått for å nå sonen, og ikke forleng pausen for å nå HR I1.",
+            "pace": "HR I3 · 52 min · ca. 7,5–8 km"
+          },
+          {
+            "date": "2026-11-17",
+            "d": "Tir",
+            "type": "strength",
+            "name": "Helkropp – toppuke",
+            "detail": "Hold vekten fra forrige uke.",
+            "pace": "≈ 80 min"
+          },
+          {
+            "date": "2026-11-19",
+            "d": "Tor",
+            "type": "easy",
+            "name": "40 min HR I2",
+            "detail": "40 min i HR I2 (137–155). Grovt distanseanslag 5,5–6,2 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (118–136) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.",
+            "pace": "HR I2 · 40 min · ca. 5,5–6,2 km"
+          },
+          {
+            "date": "2026-11-20",
+            "d": "Fre",
+            "type": "long",
+            "name": "100 min langtur HR I2",
+            "detail": "100 min i HR I2 (137–155). Anslått distanse 12,5–13,6 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.",
+            "pace": "HR I2 · 100 min · ca. 12,5–13,6 km"
+          },
+          {
+            "date": "2026-11-22",
+            "d": "Søn",
+            "type": "easy",
+            "name": "30 min HR I2",
+            "detail": "30 min i HR I2 (137–155). Grovt distanseanslag 4,1–4,6 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (118–136) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.",
+            "pace": "HR I2 · 30 min · ca. 4,1–4,6 km"
+          }
+        ]
+      },
+      {
+        "label": "13",
+        "theme": "DELOAD – redusert løp og styrke",
+        "strength": "H",
+        "isDeload": true,
+        "days": [
+          {
+            "date": "2026-11-23",
+            "d": "Man",
+            "type": "deload",
+            "name": "35 min HR I1",
+            "detail": "35 min i HR I1 (118–136). Anslått distanse ca. 4–4,5 km; appen har ikke fastsatt pace for I1. Ingen drag eller strides.",
+            "pace": "HR I1 · 35 min · ca. 4–4,5 km"
+          },
+          {
+            "date": "2026-11-24",
+            "d": "Tir",
+            "type": "strength",
+            "name": "Helkropp – deload",
+            "detail": "Samme økt, 2 sett, ca. 10 % lettere enn forrige bygguke. Sideplanke 2 × 20 s per side.",
+            "pace": "≈ 55 min"
+          },
+          {
+            "date": "2026-11-26",
+            "d": "Tor",
+            "type": "deload",
+            "name": "30 min HR I1",
+            "detail": "30 min i HR I1 (118–136). Anslått distanse ca. 3,5–4 km; appen har ikke fastsatt pace for I1. Ingen drag eller strides.",
+            "pace": "HR I1 · 30 min · ca. 3,5–4 km"
+          },
+          {
+            "date": "2026-11-27",
+            "d": "Fre",
+            "type": "deload",
+            "name": "65 min langtur HR I2",
+            "detail": "65 min i HR I2 (137–155). Anslått distanse 8,1–8,9 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.",
+            "pace": "HR I2 · 65 min · ca. 8,1–8,9 km"
+          },
+          {
+            "date": "2026-11-29",
+            "d": "Søn",
+            "type": "rest",
+            "name": "Hvile",
+            "detail": "Ingen løpeøkt. Deloaduke.",
+            "pace": "Hvile"
+          }
+        ]
+      },
+      {
+        "label": "14",
+        "theme": "Base – HR I3 og tidsstyrt langtur",
+        "strength": "H",
+        "days": [
+          {
+            "date": "2026-11-30",
+            "d": "Man",
+            "type": "quality",
+            "name": "2 × 15 min HR I3 (156–165)",
+            "detail": "Totalt 55 min: 8 min oppvarming HR I1 (118–136) + 4 min HR I2 (137–155); 2 × 15 min HR I3 (156–165), med 3 min joggepause; senk farten med HR I1 som mål; 10 min nedjogg HR I1. Grovt anslått totaldistanse ca. 7,5–8 km. HR styrer dragene; appens I3-pace 6:00–6:15/km er et anslag, ikke et pacekrav. HR stiger og faller med forsinkelse: ikke øk farten brått for å nå sonen, og ikke forleng pausen for å nå HR I1.",
+            "pace": "HR I3 · 55 min · ca. 7,5–8 km"
+          },
+          {
+            "date": "2026-12-01",
+            "d": "Tir",
+            "type": "strength",
+            "name": "Helkropp",
+            "detail": "",
+            "pace": "≈ 80 min"
+          },
+          {
+            "date": "2026-12-03",
+            "d": "Tor",
+            "type": "easy",
+            "name": "40 min HR I2",
+            "detail": "40 min i HR I2 (137–155). Grovt distanseanslag 5,5–6,2 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (118–136) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.",
+            "pace": "HR I2 · 40 min · ca. 5,5–6,2 km"
+          },
+          {
+            "date": "2026-12-04",
+            "d": "Fre",
+            "type": "long",
+            "name": "90 min langtur HR I2",
+            "detail": "90 min i HR I2 (137–155). Anslått distanse 11,3–12,3 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.",
+            "pace": "HR I2 · 90 min · ca. 11,3–12,3 km"
+          },
+          {
+            "date": "2026-12-06",
+            "d": "Søn",
+            "type": "easy",
+            "name": "30 min HR I2",
+            "detail": "30 min i HR I2 (137–155). Grovt distanseanslag 4,1–4,6 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (118–136) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.",
+            "pace": "HR I2 · 30 min · ca. 4,1–4,6 km"
+          }
+        ]
+      },
+      {
+        "label": "15",
+        "theme": "Base – 30 min HR I3 og tidsstyrt langtur",
+        "strength": "H",
+        "days": [
+          {
+            "date": "2026-12-07",
+            "d": "Man",
+            "type": "quality",
+            "name": "30 min sammenhengende HR I3",
+            "detail": "Totalt 52 min: 8 min oppvarming HR I1 (118–136) + 4 min HR I2 (137–155); 30 min sammenhengende HR I3 (156–165); 10 min nedjogg HR I1. Grovt anslått totaldistanse ca. 7,5–8 km. HR styrer; appens I3-pace 6:00–6:15/km er et anslag, ikke et pacekrav. HR stiger og faller med forsinkelse: ikke øk farten brått for å nå sonen, og ikke forleng pausen for å nå HR I1.",
+            "pace": "HR I3 · 52 min · ca. 7,5–8 km"
+          },
+          {
+            "date": "2026-12-08",
+            "d": "Tir",
+            "type": "strength",
+            "name": "Helkropp",
+            "detail": "",
+            "pace": "≈ 80 min"
+          },
+          {
+            "date": "2026-12-10",
+            "d": "Tor",
+            "type": "easy",
+            "name": "40 min HR I2",
+            "detail": "40 min i HR I2 (137–155). Grovt distanseanslag 5,5–6,2 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (118–136) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.",
+            "pace": "HR I2 · 40 min · ca. 5,5–6,2 km"
+          },
+          {
+            "date": "2026-12-11",
+            "d": "Fre",
+            "type": "long",
+            "name": "100 min langtur HR I2",
+            "detail": "100 min i HR I2 (137–155). Anslått distanse 12,5–13,6 km ved appens langturfart 7:20–8:00/km. Jevn HR I2 hele turen; ingen progressiv avslutning. Tid og HR styrer; distansen er et anslag og kan bli lavere i kulde eller kupert terreng.",
+            "pace": "HR I2 · 100 min · ca. 12,5–13,6 km"
+          },
+          {
+            "date": "2026-12-13",
+            "d": "Søn",
+            "type": "easy",
+            "name": "30 min HR I2",
+            "detail": "30 min i HR I2 (137–155). Grovt distanseanslag 4,1–4,6 km ved 6:30–7:20/km, basert på appens tidligere anslag for korte I2-turer. Tid og HR styrer; distansen er ikke et krav. HR I1 (118–136) er alternativ hvis du trenger lavere belastning. Ingen drag eller strides.",
+            "pace": "HR I2 · 30 min · ca. 4,1–4,6 km"
+          }
+        ]
+      }
+    ],
+    "strength": {
+      "STRENGTH_A": [
+        [
+          "Bench Press",
+          "4 × 5 @ 75 kg",
+          false
+        ],
+        [
+          "Seated Cable Row",
+          "4 × 6 @ 90 kg",
+          false
+        ],
+        [
+          "Lat Pulldown",
+          "3 × 8 @ 55 kg",
+          false
+        ],
+        [
+          "Single-leg RDL",
+          "3 × 8 @ 20 kg",
+          true
+        ],
+        [
+          "Standing Calf Raise",
+          "3 × 12",
+          true
+        ],
+        [
+          "Cable Crunch",
+          "3 × 10 @ 80 kg",
+          false
+        ],
+        [
+          "Band Walks",
+          "3 × 12 / retning",
+          true
+        ]
+      ],
+      "STRENGTH_B": [
+        [
+          "Belt Squat (box + kabel)",
+          "4 × 10 @ 100 kg — maskinmaks",
+          false
+        ],
+        [
+          "Romanian Deadlift",
+          "3 × 8 · 3 sek ned — vekt etter form",
+          true
+        ],
+        [
+          "Bulgarian Split Squat",
+          "3 × 10 @ 10 kg",
+          false
+        ],
+        [
+          "Seated Calf Raise",
+          "3 × 15 @ 40 kg",
+          true
+        ],
+        [
+          "Seated Chest Fly",
+          "3 × 12 @ 40 kg",
+          false
+        ],
+        [
+          "Lying Leg Raise",
+          "3 × 20",
+          false
+        ],
+        [
+          "Clamshells + Side Plank",
+          "3 × 10 / side",
+          true
+        ]
+      ],
+      "HELK_WEEKS": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "HELK": [
+        [
+          "Belt squat",
+          [
+            "2×8 @ 70 kg på beltet",
+            "3×8 @ 80 kg på beltet",
+            "3×8 @ 90 kg på beltet",
+            "3×8 @ 90 kg på beltet",
+            "2×8 @ 80 kg på beltet",
+            "3×8 @ 100 kg på beltet",
+            "ettbeins 3×6 per bein @ ~60 kg på beltet",
+            "ettbeins 3×6 per bein @ ~60 kg på beltet",
+            "ettbeins 2×6 per bein @ ~55 kg på beltet",
+            "ettbeins 3×6 per bein @ ~60 kg på beltet",
+            "ettbeins 3×6 per bein @ ~60 kg på beltet"
+          ]
+        ],
+        [
+          "Bulgarian split squat",
+          [
+            "2×8 per bein @ 10 kg i hver hånd",
+            "3×8 per bein @ 16 kg i hver hånd",
+            "3×8 per bein @ 18 kg i hver hånd",
+            "3×8 per bein @ 18 kg i hver hånd",
+            "2×8 per bein @ 16 kg i hver hånd",
+            "3×8 per bein @ 20 kg i hver hånd",
+            "3×10 per bein @ 20 kg i hver hånd",
+            "3×10 per bein @ 20 kg i hver hånd",
+            "2×10 per bein @ 18 kg i hver hånd",
+            "3×10 per bein @ 20 kg i hver hånd",
+            "3×10 per bein @ 20 kg i hver hånd"
+          ]
+        ],
+        [
+          "Seated leg curl",
+          [
+            "2×10 @ 82,5 kg på maskinen",
+            "3×10 @ 97,5 kg på maskinen",
+            "3×10 @ 105 kg på maskinen",
+            "3×10 @ 105 kg på maskinen",
+            "2×10 @ 90 kg på maskinen",
+            "3×10 @ 112,5 kg på maskinen",
+            "3×10 @ 120 kg på maskinen",
+            "3×10 @ 120 kg på maskinen",
+            "2×10 @ 105 kg på maskinen",
+            "3×10 @ 120 kg på maskinen",
+            "3×10 @ 120 kg på maskinen"
+          ]
+        ],
+        [
+          "Sittende tåhev, manualer på knærne",
+          [
+            "2×15 @ 52 kg totalt (2 × 26 kg)",
+            "3×15 @ 70 kg totalt (2 × 35 kg)",
+            "3×15 @ 80 kg totalt (2 × 40 kg)",
+            "3×15 @ 80 kg totalt (2 × 40 kg)",
+            "2×15 @ 72 kg totalt (2 × 36 kg)",
+            "3×15 @ 85 kg totalt (2 × 42,5 kg)",
+            "3×15 @ 90 kg totalt (2 × 45 kg)",
+            "3×15 @ 90 kg totalt (2 × 45 kg)",
+            "2×15 @ 80 kg totalt (2 × 40 kg)",
+            "3×15 @ 90 kg totalt (2 × 45 kg)",
+            "3×15 @ 90 kg totalt (2 × 45 kg)"
+          ]
+        ],
+        [
+          "Leg extension",
+          [
+            "2×12 @ 90 kg på maskinen",
+            "3×12 @ 105 kg på maskinen",
+            "3×12 @ 112,5 kg på maskinen",
+            "3×12 @ 112,5 kg på maskinen",
+            "2×12 @ 97,5 kg på maskinen",
+            "3×12 @ 120 kg på maskinen",
+            "3×12 @ 127,5 kg på maskinen",
+            "3×12 @ 127,5 kg på maskinen",
+            "2×12 @ 112,5 kg på maskinen",
+            "3×12 @ 127,5 kg på maskinen",
+            "3×12 @ 127,5 kg på maskinen"
+          ]
+        ],
+        [
+          "Hip thrust (stang over hofta)",
+          [
+            "2×10 @ 60 kg totalt på stanga",
+            "3×10 @ 70 kg totalt på stanga",
+            "3×10 @ 80 kg totalt på stanga",
+            "3×10 @ 80 kg totalt på stanga",
+            "2×10 @ 70 kg totalt på stanga",
+            "3×10 @ 90 kg totalt på stanga",
+            "3×10 @ 100 kg totalt på stanga",
+            "3×10 @ 100 kg totalt på stanga",
+            "2×10 @ 90 kg totalt på stanga",
+            "3×10 @ 100 kg totalt på stanga",
+            "3×10 @ 100 kg totalt på stanga"
+          ]
+        ],
+        [
+          "Benkpress",
+          [
+            "2×5 @ 67,5 kg totalt på stanga",
+            "3×5 @ 75 kg totalt på stanga",
+            "3×5 @ 75 kg totalt på stanga",
+            "3×5 @ 75 kg totalt på stanga",
+            "2×5 @ 67,5 kg totalt på stanga",
+            "3×5 @ 75 kg totalt på stanga",
+            "3×5 @ 75 kg totalt på stanga",
+            "3×5 @ 75 kg totalt på stanga",
+            "2×5 @ 67,5 kg totalt på stanga",
+            "3×5 @ 75 kg totalt på stanga",
+            "3×5 @ 75 kg totalt på stanga"
+          ]
+        ],
+        [
+          "Lat pulldown",
+          [
+            "2×8 @ 50 kg på maskinen",
+            "3×8 @ 55 kg på maskinen",
+            "3×8 @ 55 kg på maskinen",
+            "3×8 @ 55 kg på maskinen",
+            "2×8 @ 50 kg på maskinen",
+            "3×8 @ 55 kg på maskinen",
+            "3×8 @ 55 kg på maskinen",
+            "3×8 @ 55 kg på maskinen",
+            "2×8 @ 50 kg på maskinen",
+            "3×8 @ 55 kg på maskinen",
+            "3×8 @ 55 kg på maskinen"
+          ]
+        ],
+        [
+          "Seated cable row, overkropp i ro",
+          [
+            "2×10 @ 60 kg på kabelen",
+            "3×10 @ 70 kg på kabelen",
+            "3×10 @ 70 kg på kabelen",
+            "3×10 @ 70 kg på kabelen",
+            "2×10 @ 60 kg på kabelen",
+            "3×10 @ 70 kg på kabelen",
+            "3×10 @ 70 kg på kabelen",
+            "3×10 @ 70 kg på kabelen",
+            "2×10 @ 60 kg på kabelen",
+            "3×10 @ 70 kg på kabelen",
+            "3×10 @ 70 kg på kabelen"
+          ]
+        ],
+        [
+          "Pallof press",
+          [
+            "2×10 per side @ 22,5 kg på kabelen",
+            "3×10 per side @ 25 kg på kabelen",
+            "3×10 per side @ 25 kg på kabelen",
+            "3×10 per side @ 25 kg på kabelen",
+            "2×10 per side @ 22,5 kg på kabelen",
+            "3×10 per side @ 30 kg på kabelen",
+            "3×10 per side @ 30 kg på kabelen",
+            "3×10 per side @ 30 kg på kabelen",
+            "2×10 per side @ 27,5 kg på kabelen",
+            "3×10 per side @ 30 kg på kabelen",
+            "3×10 per side @ 30 kg på kabelen"
+          ]
+        ],
+        [
+          "Sideplanke",
+          [
+            "2×30 s/side",
+            "2×30 s/side",
+            "2×30 s/side",
+            "2×30 s/side",
+            "2×20 s/side",
+            "2×30 s/side",
+            "2×30 s/side",
+            "2×30 s/side",
+            "2×20 s/side",
+            "2×30 s/side",
+            "2×30 s/side"
+          ]
+        ]
+      ],
+      "PAUSE": {
+        "Belt squat": "2 min pause",
+        "Bulgarian split squat": "90 s pause etter begge bein",
+        "Leg extension": "60 s pause",
+        "Hip thrust (stang over hofta)": "90 s pause",
+        "Sideplanke": "30 s pause"
+      },
+      "SS_PAUSE": {
+        "A": "60 s",
+        "B": "90 s",
+        "C": "60 s"
+      },
+      "SUPERSETT": [
+        [
+          "Seated leg curl",
+          "Sittende tåhev, manualer på knærne"
+        ],
+        [
+          "Benkpress",
+          "Lat pulldown"
+        ],
+        [
+          "Seated cable row, overkropp i ro",
+          "Pallof press"
+        ]
+      ],
+      "HELK_BUILD": [
+        "ettbeins 3×6 per bein",
+        "3×8 per bein",
+        "3×10",
+        "3×15",
+        "3×12",
+        "3×10",
+        "3×5",
+        "3×8",
+        "3×10",
+        "3×10 per side",
+        "2×30 s/side"
+      ],
+      "STRENGTH_NEW_UNTIL": {
+        "A": "2026-08-25",
+        "B": "2026-09-01"
+      }
+    },
+    "context": {
+      "goals": [
+        {
+          "name": "Holmestrand Maraton",
+          "date": "2027-04-03",
+          "target": "Vurderer deltakelse. Ønsker helst under 5 timer, men fullføring er viktigst.",
+          "confirmed": true
+        },
+        {
+          "name": "Kystleden Horten–Ringsaugstranda – egen halvmaraton",
+          "date": "Våren 2027 – dato ikke valgt",
+          "target": "Rolig gjennomføring som forberedelse til maraton; ikke et arrangert løp.",
+          "confirmed": true
+        }
+      ],
+      "notes": "Holmestrand maraton 2027-04-03: under 5 timer ønsket, fullføring viktigst. Kystleden Horten–Ringsaugstranda: egen rolig halvmaraton våren 2027, dato ikke valgt. Oppdatert løpeopplegg bruker én HR I3-økt i byggeuker, HR I2 på korte turer i byggeuker, HR I1 som alternativ og i deload, HR I2 på langturer etter tid, med deload hver fjerde uke også for styrke. Appens langturfart er 7:20–8:00/km; distanseanslag er beregnet derfra. I1 har ikke fastsatt pace i appen, derfor er distansene på I1-turer grove anslag. Data fra skrivebeskyttet Strava-lesing 01.10.2026: 20 nylige løpeaktiviteter, datoperiode 17.08–28.09; lengste registrerte turer 18,14 km 27.08 (2:23:25 moving), 16,00 km 11.09 (2:01:41 moving) og 10,15 km 25.09 (1:12:38 moving). Aktivitetslisten kan være ufullstendig; ingen manglende planøkter antas hoppet over. HR-soner beholdes som i appskjermbildet 03.09.2026: I1 118–136, I2 137–155, I3 156–165, I4 166–175, I5 175–190. Appen viser makspuls 190; Knut har opplyst at Garmin nå viser 193, og sonene skal ikke omregnes uten å avklare Garmins sonemodell. Belt squat maks 100 kg; unngå stang på ryggen og tunge hengselløft med stang. Audit01.10: korte byggeuketurer torsdag40min/søndag30min HR I2 valgt av brukeren. HR I1 beholdes som alternativ. Appens HR-soner (inkludert overlapp ved175) er ikke verifisert mot dagens Garmin. Nåværende deloaduke5 har90min fredag som overgang fra gammel plan; samlet planlagt løpstid er fortsatt redusert. Planen slutter13des og er ikke full maratonforberedelse. VO2max-arbeid diskutert som mulig erstatning for enkelte mandagsøkter; ikke lagt inn før HR-mål er avklart.",
+      "dataSources": [
+        {
+          "source": "Marathon-plan og appkilde",
+          "retrievedAt": "2026-10-01T13:40:36.919Z",
+          "range": "2026-10-01–2026-12-13",
+          "summary": "Revisjon2 kontrollert: økttotaler og langturdistanser stemmer. Deload9/13 reduserer løpstid ca41–43%. Rettet sideplanke-deload, desemberstyrke med kg, foreldet sjekkpunkt og apptekster. Kortturene i byggeuker endret til HR I2 etter brukerens valg."
+        },
+        {
+          "source": "Strava: get_recent_strava_runs",
+          "retrievedAt": "2026-10-01T13:40:36.920Z",
+          "range": "2026-08-17–2026-09-28",
+          "summary": "20 aktivitetsoppsummeringer. I2-langturer 11sep/27aug ca7:36/7:54 per km;20aug ca8:38 viser variasjon. Ingen individuell I1-pace eller dragpace/terskel verifisert. Manglende økter antas ikke hoppet over."
+        }
+      ]
+    }
+  },
+  "reason": "Kontroll og retting etter brukerens forespørsel: HR I2 på korte byggeuketurer etter valgt alternativ, HR I1 som alternativ; presiserte HR-forsinkelse og distanseanslag; reduserte sideplanke i fremtidige deloaduker; la inn konkrete desemberstyrkevekter uten ny progresjon; fjernet foreldet sjekkpunkt og registrerte kilder. Beholdt ukedager, øvrige økter og nåværende overgangsdeload.",
+  "updatedAt": "2026-10-01T13:40:49.347Z"
+}

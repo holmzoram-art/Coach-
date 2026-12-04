@@ -1,0 +1,37 @@
+[
+  {
+    "revision": 7,
+    "reason": "Bulgarian split squat belastning justert til gradvis 12–16 kg per hånd etter uke 5; sett/reps og deload beholder samme ukestruktur.",
+    "updated_at": "2026-10-05T13:26:06.191Z"
+  },
+  {
+    "revision": 6,
+    "reason": "Etter brukerens uttrykkelige godkjenning: omarbeidet 05.10–13.12 til base-/fartsblokk med én hard mandagsøkt per byggeuke, vekselvis HR I3 og kontrollert nedre HR I4. La inn 6×20 sek avslappede stigningsløp innenfor rolige 40-minutters torsdager i I3-uker, beholdt ren rolig torsdag etter I4, og lot langturer, søndagsturer, deload, styrke og møllelogistikk være uendret.",
+    "updated_at": "2026-10-04T13:22:24.462Z"
+  },
+  {
+    "revision": 5,
+    "reason": "Brukerens uttrykkelige annotasjoner og avklaring: erstattet fremtidig sideplanke med bandwalks og sittende tåhev med ettbeins stående tåhev fra06okt. La inn konkrete sett/reps, kroppsvekt, teknikk, pauser og redusert deload; beholdt historiske øvelser/vekter, alle løpeøkter og øvrig styrke. Oppdaterte supersett og standardprogram.",
+    "updated_at": "2026-10-02T04:41:41.076Z"
+  },
+  {
+    "revision": 4,
+    "reason": "Etter brukerens uttrykkelige instruksjon: satte HRmax193 og beregnet fremtidige HR-mål med eksisterende prosentgrenser uten overlapp; beholdt uteøktene som hovedplan og la inn konkrete møllealternativer på alle kommende løpeøkter for4løpere/2møller, med bytter, løpetid/person og gruppetid. Markerte redusert langturreserve og beholdt deload/styrke og historiske økter.",
+    "updated_at": "2026-10-01T14:03:17.062Z"
+  },
+  {
+    "revision": 3,
+    "reason": "Kontroll og retting etter brukerens forespørsel: HR I2 på korte byggeuketurer etter valgt alternativ, HR I1 som alternativ; presiserte HR-forsinkelse og distanseanslag; reduserte sideplanke i fremtidige deloaduker; la inn konkrete desemberstyrkevekter uten ny progresjon; fjernet foreldet sjekkpunkt og registrerte kilder. Beholdt ukedager, øvrige økter og nåværende overgangsdeload.",
+    "updated_at": "2026-10-01T13:40:49.347Z"
+  },
+  {
+    "revision": 2,
+    "reason": "Oppdaterte kommende økter etter brukerens uttrykkelige ønske, med samme ukestruktur og styrkeprogram. Langturene er tidsstyrt med omtrentlige distanser, kun én HR I3-subterskeløkt i byggeuker, HR I1 på øvrige korte turer, og full løps-/styrkedeload hver fjerde uke. Fjernet 20–22 km-krav, dobbel hard løping og automatisk 3–4 timers langtur; beholdt appens HR-soner. La inn kort Strava-kildeoppsummering i konteksten.",
+    "updated_at": "2026-10-01T13:20:03.952Z"
+  },
+  {
+    "revision": 1,
+    "reason": "Registrerte brukerens uttalte maratonmål og planlagte Kystleden-halvmaraton i planens målkontekst; ingen treningsøkter endret.",
+    "updated_at": "2026-10-01T10:55:37.818Z"
+  }
+]
