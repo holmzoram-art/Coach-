@@ -557,6 +557,11 @@
   .strength-list .row .spec { color: var(--ink-2); }
   .strength-list .pause { font-size: 11px; color: var(--mute); }
   .today-detail, .sheet-detail { white-space: pre-line; }
+  .maxhr { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--raise); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
+  .maxhr label { font-weight: 600; font-size: 14px; color: var(--ink); flex: 1; }
+  .maxhr input { width: 84px; font: 600 18px "JetBrains Mono", monospace; color: var(--ink); background: var(--ground); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; text-align: center; }
+  .maxhr input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .maxhr button { background: none; border: 1px solid var(--line); color: var(--mute); border-radius: 999px; padding: 6px 12px; font: 500 11px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
   .strength-list .why-row { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .strength-list .why-i { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 8px; border-radius: 50%; border: 1px solid var(--strength); color: var(--strength); font-size: 10px; font-weight: 700; vertical-align: 1px; }
   .strength-list .why { display: none; margin-top: 6px; font-family: "Manrope", sans-serif; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
@@ -615,7 +620,7 @@
 
   <details class="fold">
     <summary><span>Vinterregler<span class="sub">uka, vær, mølle</span></span></summary>
-    <div class="fold-body">
+    <div class="fold-body" data-hrtx>
   <div class="phase" style="--pc:var(--easy)">
     <div class="ph-head"><div class="ph-title">Uka</div><div class="ph-when">uke 50–13</div></div>
     <div class="ph-body">
@@ -689,8 +694,13 @@
   </details>
 
   <h2 class="section">Soner<span class="sub">Pulsen styrer. Pusten når pulsen svikter.</span></h2>
-  <div class="eyebrow" style="margin-bottom:10px">Makspuls 193 · OLT-soner 62/72/82/87/92 %</div>
-  <div class="zones">
+  <div class="maxhr">
+    <label for="maxhrIn">Din makspuls</label>
+    <input id="maxhrIn" type="number" inputmode="numeric" min="150" max="220" step="1" value="193">
+    <button type="button" id="maxhrReset">Standard</button>
+  </div>
+  <div class="eyebrow" style="margin-bottom:10px" id="maxhrNote">Standard 193 · alle pulstall i appen regnes om · lagres bare på denne enheten</div>
+  <div class="zones" data-hrtx>
     <div class="zone-head">
       <span>Sone</span><span>HR</span><span>Pust</span>
     </div>
@@ -722,10 +732,10 @@
 
   <details class="fold">
     <summary><span>Om sonene<span class="sub">hvorfor tallene er som de er</span></span></summary>
-    <div class="fold-body">
+    <div class="fold-body" data-hrtx>
   <div class="phase" style="--pc:var(--quality); margin-bottom:10px">
     <div class="ph-body">
-      <strong>Makspuls er 193</strong> (bekreftet 01.10), og sonene er prosent av den.
+      <strong>Sonene er prosent av makspuls</strong> (62/72/82/87/92 %). Appen bruker 193 som standard. Skriv inn din egen over sonetabellen, så regnes alle pulstall i øktene om for deg.
       Ute finnes det ingen fartskrav. Velg rute etter føret: kupert og skog er greit. Pulsen bestemmer:
       passerer den toppen av sona, senker du farten. I motbakke holder du pulsen og lar farten falle, i nedoverbakke lar du pulsen falle.
       Stoler du ikke på pulsen (kulde, klokka, første minuttene av et drag), styrer du på pusten.
@@ -2274,6 +2284,34 @@ const STYRKE_S = {
 };
 
 
+// ---------- Egen makspuls ----------
+// Pulstallene i vinterukene og vintertekstene er skrevet for makspuls 193 og regnes om med samme prosentgrenser.
+const HR_STD = 193;
+let MAXHR = HR_STD;
+try { const v = parseInt(localStorage.getItem("marathon.maxpuls"), 10); if (v >= 150 && v <= 220) MAXHR = v; } catch (e) {}
+function hrMap(m) {
+  const c = p => Math.ceil(p * m - 1e-9), f = p => Math.floor(p * m + 1e-9);
+  return { 120: c(.62), 138: c(.72) - 1, 139: c(.72), 145: f(.755), 150: f(.78), 151: f(.78) + 1, 158: c(.82) - 1,
+    159: c(.82), 165: f(.855), 167: c(.87) - 1, 168: c(.87), 173: f(.90), 175: f(.91), 177: c(.92) - 1, 178: c(.92), 193: m };
+}
+function hrTx(s) {
+  if (!s || MAXHR === HR_STD) return s;
+  const M = hrMap(MAXHR);
+  return String(s).replace(/\b(1[2-9]\d)\b/g, x => (M[x] !== undefined ? M[x] : x));
+}
+const PLAN_ORIG = JSON.parse(JSON.stringify(PLAN));
+function applyHr() {
+  PLAN.forEach((wk, i) => {
+    if (!String(wk.label).startsWith("W")) return;
+    wk.days.forEach((d, j) => { const o = PLAN_ORIG[i].days[j]; d.name = hrTx(o.name); d.pace = hrTx(o.pace); d.detail = hrTx(o.detail); });
+  });
+  document.querySelectorAll("[data-hrtx]").forEach(el => {
+    if (el.dataset.orig === undefined) el.dataset.orig = el.innerHTML;
+    el.innerHTML = hrTx(el.dataset.orig);
+  });
+}
+applyHr();
+
 function isoUke(dateStr) {
   const d = new Date(dateStr + "T12:00:00");
   const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
@@ -2554,16 +2592,17 @@ function strengthHtml(variant, noteClass, wk) {
   const FLAT = [];
   PLAN.forEach(wk => wk.days.forEach(day => FLAT.push({ wk, day })));
 
+  function notesWinter(type, wk) {
+    const vaer = " Vått eller mye snø: se Vinterregler.";
+    if (type === "long") return "Ute, rolig og pratefart. Tak 60 min." + vaer;
+    if (type === "quality") return "Samme sted, hver sin puls. Pulsen styrer, ikke farten; stoler du ikke på den, styr på pusten. Aldri kvalitet på glatt føre: da mølle.";
+    if (type === "deload") return "Målet er å komme ut frisk. Ikke et sekund raskere enn planlagt.";
+    if (type === "easy") return "Tak 150, hele setninger. Over 150 i mer enn 30 s: sakk av eller gå." + vaer;
+    if (type === "strength") return wk.strength === "SD" ? "Deload: ca. 40 min, 2 sett, lettere vekt." : "55–65 min. 2 reps i reserve på alle sett.";
+    return "";
+  }
   function notesFor(type, wk) {
-    if (wk && String(wk.label).startsWith("W")) {
-      const vaer = " Glatt føre eller under −15 °C følt: se Vinterregler.";
-      if (type === "long") return "Ute, rolig og pratefart. Tak 60 min." + vaer;
-      if (type === "quality") return "Solo, rute valgt etter føret. Pulsen styrer, ikke farten; stoler du ikke på den, styr på pusten. Aldri kvalitet på glatt føre: da mølle.";
-      if (type === "deload") return "Målet er å komme ut frisk. Ikke et sekund raskere enn planlagt.";
-      if (type === "easy") return "Tak 150, også i gruppe. Over 150 i mer enn 30 s: sakk av eller gå." + vaer;
-      if (type === "strength") return wk.strength === "SD" ? "Deload: ca. 40 min, 2 sett, lettere vekt." : "55–65 min. 2 reps i reserve på alle sett.";
-      return "";
-    }
+    if (wk && String(wk.label).startsWith("W")) return hrTx(notesWinter(type, wk));
     if (type === "long") return "Prat-test hele veien. Ved tung dag: gå de siste 2 km.";
     if (type === "quality") return "Full oppvarming (min. 2 km) før du åpner. Kvalitet krever ferske bein.";
     if (type === "deload") return "Målet er å komme ut FRISK. Ikke et sekund raskere enn planlagt.";
@@ -2853,10 +2892,10 @@ function strengthHtml(variant, noteClass, wk) {
       "FAKTISK GJENNOMFØRT (rådata fra Strava):",
       JSON.stringify(facts, null, 1),
       "",
-      "PULSSONER (OLT-soner mot makspuls 193):",
-      "I1 120–138 · I2 139–158 (rolige turer har tak 150) · I3 159–167 · nedre I4 168–173 (tak 175) · I4 168–177 · I5 178–193.",
+      hrTx("PULSSONER (OLT-soner mot makspuls 193):"),
+      hrTx("I1 120–138 · I2 139–158 (rolige turer har tak 150) · I3 159–167 · nedre I4 168–173 (tak 175) · I4 168–177 · I5 178–193."),
       "Planen er PULSSTYRT. Traff økta riktig sone er hovedkriteriet; pace er sekundært og varierer med føre, terreng og mølle (inne 3–8 slag høyere).",
-      "Rolig tur med snittpuls over 150 er for hardt — si fra. Ute finnes ingen fartskrav: rutene er kuperte og føret varierer, så vurder puls, ikke pace.",
+      hrTx("Rolig tur med snittpuls over 150 er for hardt — si fra. Ute finnes ingen fartskrav: rutene er kuperte og føret varierer, så vurder puls, ikke pace."),
       "Belt squat har utstyrstak på 100 kg — foreslå aldri tyngre vekt der; progresjon går via reps (3 × 10). Foreslå aldri stang på ryggen eller tunge hengselløft med stang.",
       "",
       "SKRIV MAKS 160 ORD, ren tekst uten overskrifter og uten punktliste:",
@@ -2891,6 +2930,24 @@ function strengthHtml(variant, noteClass, wk) {
       busy(false);
     }
   });
+
+  // Makspuls-felt
+  const hrIn = document.getElementById("maxhrIn");
+  hrIn.value = MAXHR;
+  function setMaxHr(v) {
+    MAXHR = v;
+    try { if (v === HR_STD) localStorage.removeItem("marathon.maxpuls"); else localStorage.setItem("marathon.maxpuls", String(v)); } catch (e) {}
+    applyHr();
+    document.getElementById("maxhrNote").textContent = (v === HR_STD ? "Standard 193" : "Din makspuls " + v) + " · alle pulstall i appen regnes om · lagres bare på denne enheten";
+    renderToday(); renderWeekStrip(); renderWeeksList();
+    if (backdrop.classList.contains("open")) renderSheet();
+  }
+  hrIn.addEventListener("change", () => {
+    const v = parseInt(hrIn.value, 10);
+    if (v >= 150 && v <= 220) setMaxHr(v); else hrIn.value = MAXHR;
+  });
+  document.getElementById("maxhrReset").addEventListener("click", () => { hrIn.value = HR_STD; setMaxHr(HR_STD); });
+  if (MAXHR !== HR_STD) document.getElementById("maxhrNote").textContent = "Din makspuls " + MAXHR + " · alle pulstall i appen regnes om · lagres bare på denne enheten";
 
   // Init
   renderToday();
