@@ -216,3 +216,34 @@ Konsekvenser:
 1. Hva skjedde 05.11–18.11?
 2. Er det løpt turer som ikke ligger i Strava, særlig langturer i gruppe?
 3. 30.11: hvilken fart sto mølla på, og økte du farten mellom dragene?
+
+---
+
+## 7. Tillegg 04.12 (etter kontroll av vinterplanen): syk 06.–18.11
+
+**Hullet er forklart: Knut var syk 06.–18.11.** Flagg 2 er lukket.
+
+**Kadenslås er utelukket for 27.11.** Det er sjekket i full oppløsning. Pulsen startet på 118–122 ved kadens 152–156, steg til 164–170 mens kadensen lå på 158–160, og falt 168 → 153 under stoppet (kadens 102 → 0). Pulsen er altså ekte (±3–5 slag optisk).
+Rolig fart etter sykdommen (19.11, 27.11: GAP 7:04–7:21, 10,9–11,4 hm/km) ga puls 158–161, mot 141–148 ved GAP 7:22–7:27 (9,4–11,3 hm/km) 02.10.
+Turene er under 40 min, så de er **ikke EF-punkter**. De er bare en indikasjon på at farten ved gitt puls har falt 5–10 % `[for tidlig]`.
+
+**Startfarter i vinterplanen (endret [F 04.12]):** I3 6:15 (07.12) → 6:10 (28.12) → 6:00 (fra 25.01). Nedre I4 5:30 (14.12) → 5:20 (fra 04.01).
+Mølle: I3 9,0 km/t i uke 50 og 9,5 km/t senere. Nedre I4 10,5 km/t.
+Ute-ekvivalent med 1 % stigning: 9,0 ≈ 6:25–6:40 · 9,5 ≈ 6:05–6:20 · 10,5 ≈ 5:30–5:43. Spennet går fra «1 % = bare luftmotstand» til Minetti, og varmen inne (+3–8 slag) kommer i tillegg.
+
+### Protokoll: I3-formpunktene etter sykdom
+| Økt | Mal (før sykdom) | Sammenlign |
+|---|---|---|
+| 07.12 3 × 8 | 19.10 3 × 10 og 05.10 2 × 12 (ikke eksakt mal) | Nivå mot oktober, ikke retning |
+| 28.12 2 × 12 | **05.10** (eksakt gjentak) | Første rene par |
+| 25.01 3 × 10 | **19.10** (eksakt gjentak) | Andre rene par |
+
+Slik gjøres hver sammenligning:
+1. Hent altitude i full oppløsning for begge øktene. Oppgi hm/km og GAP-korreksjon (s/km) per økt.
+2. Regn EF på alt I3-arbeid **uten de første 2 min av hvert drag**, og i tillegg det matchede vinduet min 3–8 i første drag.
+3. Sammenlign bare hvis snittpulsen i dragene ligger innenfor ±3 slag. Ellers rapporter fart ved puls 164 og si at det er en omregning.
+4. Spør Knut om føre/underlag. Is og snø øker kostnaden uten at GAP fanger det opp. Temperaturen hentes fra Strava.
+5. Er det mølle eller en annen runde, er det **ikke** et formpunkt.
+
+19.10 startet for hardt (40 % av første drag i nedre I4). Bruk derfor snittet av 05.10 og 19.10 som oktobernivå for 07.12.
+Konfidens: 07.12 alene gir `[for tidlig]`. Etter 25.01, med tre punkter etter sykdom mot fire før, blir det tidligst `[foreløpig]`.
