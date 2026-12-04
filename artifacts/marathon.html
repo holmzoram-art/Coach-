@@ -554,7 +554,7 @@
   .strength-list .ss { border: 1px solid var(--strength); border-left-width: 4px; border-radius: 10px; padding: 6px 6px 6px 8px; display: grid; gap: 6px; }
   .strength-list .ss-tag { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--strength); font-weight: 700; padding: 2px 2px 0; }
   .strength-list .row { grid-template-columns: 1fr; gap: 2px; }
-  .strength-list .row .spec { color: var(--ink-2); }
+  .strength-list .row .spec { color: var(--ink-2); white-space: pre-line; }
   .strength-list .pause { font-size: 11px; color: var(--mute); }
   .today-detail, .sheet-detail { white-space: pre-line; }
   .maxhr { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--raise); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
@@ -1547,7 +1547,7 @@ const PLAN = [
     "d": "Tir",
     "type": "strength",
     "name": "Styrke S",
-    "detail": "Program S, se Styrke. Ingen reaksjon i akilles, legg, kne eller rygg etter 08.12: hopp 45 kontakter (pogo 2 × 15 + boks 3 × 5) og vanlig progresjon på vektene. Reaksjon: samme dose som 08.12. 2 reps i reserve, faste pauser.",
+    "detail": "Program S, se Styrke. Ingen reaksjon i akilles, legg, kne eller rygg etter 08.12: hopp 45 kontakter (først pogo 2 × 15, så boksehopp 3 × 5) og vanlig progresjon på vektene. Reaksjon: samme dose som 08.12. 2 reps i reserve, faste pauser.",
     "pace": "55–60 min"
    },
    {
@@ -2278,11 +2278,11 @@ const STYRKE_S = {
   "opp": "5 min rask gange på mølla (gjerne i motbakke) eller lett jogg · bandwalks 2 × 10 steg hver vei",
   "blokker": [
    {
-    "pause": "gå rolig mellom",
+    "pause": "",
     "rader": [
      [
       "Hopp: pogo + lave boksehopp",
-      "Først all pogo, så boksehopp. 1) Pogo 2 × 15: små, stive hopp på stærne, ca. 30 s pause mellom settene. 2) Boksehopp 3 × 5: hopp opp, gå ned, hopp igjen. Hopp aldri ned fra boksen. · Første økt (08.12): pogo 2 × 10, så boks 2 × 5 · Kroppsvekt, sko på, på matte"
+      "Først pogo, så boksehopp.\n1. Pogo: 2 × 15 små, stive hopp på stærne. 30 s pause mellom settene.\n2. Boksehopp: 3 × 5. Hopp opp, gå ned, hopp igjen. Hopp aldri ned.\nFørste gang (08.12): pogo 2 × 10 og boksehopp 2 × 5.\nSko på, på matte."
      ]
     ]
    },
@@ -2344,11 +2344,11 @@ const STYRKE_S = {
   "opp": "5 min rask gange på mølla eller lett jogg · bandwalks 2 × 6 steg hver vei",
   "blokker": [
    {
-    "pause": "gå rolig mellom",
+    "pause": "",
     "rader": [
      [
       "Hopp: pogo",
-      "2 × 10 · kroppsvekt · lave, stive hopp med sko på matte · ingen boks"
+      "2 × 10 små, stive hopp på stærne. 30 s pause mellom settene. Ingen boksehopp denne uka.\nSko på, på matte."
      ]
     ]
    },
@@ -2410,11 +2410,11 @@ const STYRKE_S = {
   "opp": "5 min rask gange, trappegang eller lett jogg · bandwalks 2 × 10 steg hver vei · 1 lett runde bulgarsk, 5 per bein",
   "blokker": [
    {
-    "pause": "gå rolig mellom",
+    "pause": "",
     "rader": [
      [
       "Hopp: pogo",
-      "2 × 15 · kroppsvekt · lave, stive hopp med sko på matte eller teppe · ikke i trapp"
+      "2 × 15 små, stive hopp på stærne. 30 s pause mellom settene.\nSko på, på matte eller teppe. Ikke i trapp."
      ]
     ]
    },
@@ -2467,11 +2467,11 @@ const STYRKE_S = {
   "opp": "3 min rask gange eller trappegang · bandwalks 2 × 6 steg hver vei",
   "blokker": [
    {
-    "pause": "gå rolig mellom",
+    "pause": "",
     "rader": [
      [
       "Hopp: pogo",
-      "2 × 10 · kroppsvekt · lave, stive hopp med sko på matte eller teppe · ikke i trapp"
+      "2 × 10 små, stive hopp på stærne. 30 s pause mellom settene.\nSko på, på matte eller teppe. Ikke i trapp."
      ]
     ]
    },
