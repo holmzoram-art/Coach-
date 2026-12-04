@@ -200,6 +200,7 @@ hvis han har lyst — planlegg aldri progresjon som forutsetter den.
 ## Oppdatert 04.12.2026 (Knut)
 
 - **Går på Ozempic** (GLP-1, vektreduksjon). Han har litt mindre energi enn han ville hatt uten vektreduksjon. PRIVAT: skal aldri stå i Marathon-appen.
+  - **Regel (ernæring):** protein først i hvert måltid, og drikk det når han ikke orker å spise. Mandag og tirsdag: noe lite og raskt uten fett ca. kl. 15, og melk med proteinpulver og en banan rett etter økta, også uten sult. Vann til hvert måltid. To eller flere tegn på lav energi over 1–2 uker (søvn, hvilepuls opp, stølhet over 2 døgn, Hevy-vekter faller, harde økter kollapser): mandagsøkta blir rolig, og vedvarer det, går det til legen. Ingen ny matplan. Medisinske spørsmål (dose, injeksjonsdag, svimmelhet, oppkast, magesmerter) går til legen. Detaljer: `coach/analyser/2026-12-04-ernaering-glp1.md`.
 - **Ingen vondter:** ingenting i rygg, kne eller akilles siden september («helt fin»).
 - **Bulgarsk:** har trent med 12 kg i hver hånd. Hevy logger **totalvekt** for manualer (24 kg = 2 × 12).
 - **Belt squat:** 100 kg er det reelle taket på utstyret (box + belte), og 100 kg kjennes tungt.
