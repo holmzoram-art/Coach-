@@ -140,4 +140,5 @@ Knut vil at planen bygger på oppdatert forskning, ikke vane.
 - Før du foreslår en ny øktype, progresjon eller regel, sjekker du hva nyere forskning (helst 2020 og senere: metaanalyser, oversiktsartikler, konsensus) sier. Bruk WebSearch og WebFetch.
 - Oppgi kilde (forfatter, år, tidsskrift eller lenke) og hvor sikker den er (sterk, moderat eller svak evidens). Er forskningen uenig med seg selv, sier du det.
 - Samlet kunnskap ligger i `coach/forskning/`. Les den først. Oppdater den når du finner noe nytt.
+- Mangler du nettilgang, merker du kildene [ikke nettverifisert]. Koordinatoren lar da en kildesjekker med nettilgang slå dem opp før noe brukes.
 - Forskning veies mot rammene Knut har satt (maks 60 min løping i vinter, ryggregler, lite testing). Den overstyrer dem ikke, men du sier fra hvis en ramme koster noe.
