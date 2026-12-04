@@ -1567,7 +1567,7 @@ const PLAN = [
  {
   "label": "W52",
   "theme": "DELOAD – jul, hver løper trener alene",
-  "strength": "SD",
+  "strength": "HD",
   "days": [
    {
     "date": "2026-12-21",
@@ -1581,9 +1581,9 @@ const PLAN = [
     "date": "2026-12-22",
     "d": "Tir",
     "type": "strength",
-    "name": "Styrke S-D (deload)",
-    "detail": "Program S-D, se Styrke. Ingen økninger denne uka.",
-    "pace": "ca. 40 min"
+    "name": "Styrke H-D hjemme (deload)",
+    "detail": "Alene. Program H-D, se Styrke. Kroppsvekt, stol og trapp. 2 reps i reserve, faste pauser.",
+    "pace": "ca. 20–25 min"
    },
    {
     "date": "2026-12-23",
@@ -1623,7 +1623,7 @@ const PLAN = [
  {
   "label": "W53",
   "theme": "Syklus 1 · bygg 1 – I3 (nyttår, hver løper trener alene)",
-  "strength": "S",
+  "strength": "H",
   "days": [
    {
     "date": "2026-12-28",
@@ -1637,9 +1637,9 @@ const PLAN = [
     "date": "2026-12-29",
     "d": "Tir",
     "type": "strength",
-    "name": "Styrke S",
-    "detail": "Program S, se Styrke. 2 reps i reserve, faste pauser.",
-    "pace": "60–65 min"
+    "name": "Styrke H hjemme",
+    "detail": "Alene. Program H, se Styrke. Kroppsvekt, stol og trapp, sekk hvis for lett. 2 reps i reserve, faste pauser.",
+    "pace": "30–35 min"
    },
    {
     "date": "2026-12-30",
@@ -2281,6 +2281,8 @@ const STYRKE_S = {
     { pause: "60 s pause", rader: [["Seated leg curl", "2 × 10 @ 87,5 kg på maskinen"]] },
     { tag: "Supersett 3", pause: "90 s etter runden", rader: [["Benkpress", "2 × 5 @ 62,5 kg totalt på stanga"], ["Lat pulldown", "2 × 8 @ 55 kg på maskinen"]] },
   ]},
+  H: {"tid": "30–35 min", "opp": "5 min rask gange, trappegang eller lett jogg · bandwalks 2 × 10 steg hver vei · 1 lett runde bulgarsk, 5 per bein", "blokker": [{"tag": "Supersett 1", "pause": "60 s etter runden", "rader": [["Bulgarsk splittknebøy, lett foroverlent", "3 × 8 per bein · bakfoten på stol, 3 s ned · kroppsvekt, hold en sekk hvis det blir for lett"], ["Ettbeins stående tåhev på kant", "3 × 15 per bein · trappetrinn, hold i rekkverket · kroppsvekt"]]}, {"tag": "Supersett 2", "pause": "45 s etter runden", "rader": [["Ettbeins hoftehev, hælen på stol", "3 × 10 per bein · kroppsvekt · stopp når hofta er strak, ikke svai"], ["Planke med skulderklapp", "3 × 10 per side · hofta i ro, føttene bredt"]]}, {"tag": "Supersett 3", "pause": "60 s etter runden", "rader": [["Armhevinger", "3 × 10 · hendene på stol hvis 10 ikke går"], ["Ettarms roing med sekk", "3 × 10 per arm · hånd og kne på stol · sekk eller vannkanne"]]}]},
+  HD: {"tid": "20–25 min", "opp": "3 min rask gange eller trappegang · bandwalks 2 × 6 steg hver vei", "blokker": [{"tag": "Supersett 1", "pause": "60 s etter runden", "rader": [["Bulgarsk splittknebøy, lett foroverlent", "2 × 6 per bein · bakfoten på stol · kroppsvekt"], ["Ettbeins stående tåhev på kant", "2 × 10 per bein · trappetrinn · kroppsvekt"]]}, {"tag": "Supersett 2", "pause": "45 s etter runden", "rader": [["Ettbeins hoftehev, hælen på stol", "2 × 8 per bein · kroppsvekt"], ["Planke med skulderklapp", "2 × 8 per side · hofta i ro"]]}, {"tag": "Supersett 3", "pause": "60 s etter runden", "rader": [["Armhevinger", "2 × 8 · hendene på stol hvis det er for tungt"], ["Ettarms roing med sekk", "2 × 10 per arm · hånd og kne på stol · lett sekk"]]}]},
 };
 
 
@@ -2470,7 +2472,11 @@ function helkroppHtml(label, noteClass) {
 
 // Hvorfor-tekst per øvelse (hovedcoach 04.12). Vises ved trykk eller musepeker.
 const HVORFOR = {
- "Oppvarming · ca. 8 min": "Øker pulsen og varmer opp musklene før de tunge settene. Bandwalks vekker setemusklene som holder kneet stabilt i hvert løpssteg, og lette belt squat-sett gjør beina klare til tyngre vekt.",
+ "Ettbeins hoftehev, hælen på stol": "Erstatter leg curl hjemme: baksida av låret og setet jobber sammen uten belastning på ryggen. Sterke hamstrings og sete holder bekkenet stødig i hvert steg.",
+ "Planke med skulderklapp": "Erstatter Pallof press: når én hånd løftes, må magen og hofta stå imot vridning. Det er samme jobb midtpartiet gjør i hvert løpesteg, særlig når du blir sliten.",
+ "Armhevinger": "Holder press for bryst, skuldre og armer ved like uten utstyr. En sterk overkropp gir stødigere armpendel og holdning sent i økta.",
+ "Ettarms roing med sekk": "Erstatter nedtrekket: styrker øvre rygg og drar skuldrene bakover, mens stolen avlaster korsryggen. Motvekt til armhevingene og rakere holdning når du løper sliten.",
+ "Oppvarming": "Øker pulsen og varmer opp musklene før de tunge settene. Bandwalks vekker setemusklene som holder kneet stabilt i hvert løpssteg, og lette belt squat-sett gjør beina klare til tyngre vekt.",
  "Belt squat (box + kabel)": "Bygger kraft i lår og sete, og det gir sterkere fraspark og et steg som holder seg når beina blir slitne. Vekta henger i hofta, så øvelsen er skånsom for korsryggen.",
  "Ettbeins stående tåhev på kant": "Styrker legg og akillessene, som tar imot flere ganger kroppsvekta i hvert steg. Sterke legger tåler flere kilometer og gir et mer spenstig fraspark.",
  "Bulgarsk splittknebøy, lett foroverlent": "Du jobber med ett bein om gangen, som når du løper, og bygger sete, lår og balanse. Lener du deg lett fram fra hofta, tar setet mer av jobben, og forskjeller mellom beina jevnes ut.",
@@ -2489,12 +2495,16 @@ function styrkeSHtml(variant, noteClass) {
       '<div class="spec">' + escapeHtml(r[1]) + '</div>' + (pause ? '<div class="pause">' + pause + '</div>' : '') +
       (w ? '<div class="why"><b>Hvorfor:</b> ' + escapeHtml(w) + '</div>' : '') + '</div>';
   };
-  let list = rad(["Oppvarming · ca. 8 min", p.opp]);
+  let list = rad(["Oppvarming", p.opp]);
   for (const b of p.blokker) {
     if (b.tag) list += '<div class="ss"><div class="ss-tag">' + b.tag + ' · annenhver · ' + b.pause + '</div>' + b.rader.map(r => rad(r)).join("") + '</div>';
     else list += b.rader.map(r => rad(r, b.pause)).join("");
   }
-  const note = variant === "SD"
+  const note = (variant === "H" || variant === "HD")
+    ? "Trykk på en øvelse for å se hvorfor vi tar den.<br><br><b>Hjemme, " + p.tid + ".</b> Kroppsvekt, en stol eller trapp, og strikken til bandwalks. Stopp med 2 reps i reserve, ingen sett til utmattelse." +
+      (variant === "HD" ? " Deload: 2 sett, det skal kjennes lett." : " Blir det for lett, holder du en sekk eller vannkanne.") +
+      "<br><br>Hoftehev: stopp når hofta er strak, ikke svai. Roing: hånd og kne på stolen avlaster korsryggen."
+    : variant === "SD"
     ? "<b>Deload, " + p.tid + ":</b> samme øvelser og supersett, 2 sett og ca. 10 % lettere enn din vanlige vekt. Kg er et eksempel. Ingen økninger denne uka. Det skal kjennes lett."
     : "Trykk på en øvelse for å se hvorfor vi tar den.<br><br><b>Kg er startvekt.</b> Hver bruker egen vekt: juster til du har <b>2 reps i reserve</b>. Ingen sett til utmattelse." +
       "<br><br><b>Pausene er faste</b> (" + p.tid + " totalt). Bruk klokka, og vent ikke lenger fordi du er knust. Kommer du ikke i gang igjen etter pausen, er vekta for tung: senk den og behold reps. Rekkefølgen er prioritet: har du passert 50 min ved supersett 3, tar du 2 sett der." +
@@ -2504,7 +2514,7 @@ function styrkeSHtml(variant, noteClass) {
 }
 
 function strengthHtml(variant, noteClass, wk) {
-  if (variant === "S" || variant === "SD") return styrkeSHtml(variant, noteClass);
+  if (STYRKE_S[variant]) return styrkeSHtml(variant, noteClass);
   if (variant === "H") return helkroppHtml(wk ? wk.label : "", noteClass);
   const rows = variant === "B" ? STRENGTH_B : STRENGTH_A;
   const isNew = today <= (STRENGTH_NEW_UNTIL[variant] || "");
@@ -2598,7 +2608,7 @@ function strengthHtml(variant, noteClass, wk) {
     if (type === "quality") return "Samme sted, hver sin puls. Pulsen styrer, ikke farten; stoler du ikke på den, styr på pusten. Aldri kvalitet på glatt føre: da mølle.";
     if (type === "deload") return "Målet er å komme ut frisk. Ikke et sekund raskere enn planlagt.";
     if (type === "easy") return "Tak 150, hele setninger. Over 150 i mer enn 30 s: sakk av eller gå." + vaer;
-    if (type === "strength") return wk.strength === "SD" ? "Deload: ca. 40 min, 2 sett, lettere vekt." : "55–65 min. 2 reps i reserve på alle sett.";
+    if (type === "strength") return wk.strength === "HD" ? "Hjemme, deload: 20–25 min, kroppsvekt, 2 sett." : wk.strength === "H" ? "Hjemme: 30–35 min, kroppsvekt. 2 reps i reserve." : wk.strength === "SD" ? "Deload: ca. 40 min, 2 sett, lettere vekt." : "55–65 min. 2 reps i reserve på alle sett.";
     return "";
   }
   function notesFor(type, wk) {
