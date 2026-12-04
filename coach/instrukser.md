@@ -55,8 +55,7 @@ som utløste den.)_
 
 ## Åpne punkter
 
-- **HRmax ikke verifisert.** Høyeste målte i år: 187 (25. juli). Sonetabellen
-  forutsetter ~207. Krever ekte makstest før sonene justeres.
+- **HRmax 193, bekreftet av Knut 01.10.2026.** Gjelder Knut, ikke resten av gruppa.
 - **Banedata mangler:** høydeprofil/GPX for 5 km-runden i Holmestrand,
   plassering av de 3 drikkestasjonene, hvor de siste 2,195 km legges.
 - Maks tid i løpet er **6 timer** — reell begrensning.
@@ -112,7 +111,11 @@ Nettene før var 6t18 og 6t58 med periodetopp i puls og periodebunn i HRV.
   hvor han faktisk ligger. **Erstattet 28.09:** han vil ha kvalitetsøkter,
   ikke målinger. Tempoøktene er de solo-dataene vi trenger.
 
-## Soner — revidert 03.09.26 (makspuls 190)
+## Soner — UTDATERT (makspuls 190)
+
+> **Erstattet 01.10.2026:** HRmax 193 → I1 120–138 · I2 139–158 (rolig tak 150) · I3 159–167 ·
+> nedre I4 168–173 (tak 175) · I4 168–177 · I5 178–193. Se `coach/plan/vinter-2026-27.md`.
+> Tabellen under står som historikk.
 
 OLT-modellen. Erstatter den gamle tabellen, som forutsatte makspuls ~207.
 
