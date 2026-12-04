@@ -1,5 +1,8 @@
 # Treningsplanen
 
+> **UTDATERT fra uke 41 (05.10.2026).** Gjeldende plan og soner (HRmax 193) ligger i `coach/import/2026-12-04-marathon-eksport/` — les `OPPSUMMERING.md` der. Ingen maraton er spikret (fakta.md 04.12).
+
+
 **Kilde: artifacten «Marathon»** — https://claude.ai/code/artifact/6086486b-ac75-4f4b-9dae-66f0f792d4d4
 Denne fila er en kopi av plandataen i artifacten, lagt i repoet fordi agentene
 ikke kan lese artifacter. **Endres planen i artifacten, skal denne oppdateres.**
