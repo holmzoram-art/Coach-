@@ -18,6 +18,7 @@ som utløste den.)_
 
 - Mål (04.12.2026): **ingen maraton er spikret.** Vinteren er base/fart, maks 60 min løping per økt. Holmestrand 03.04.2027 er en mulighet, ikke et mål.
 - Gjeldende plan: `coach/plan/vinter-2026-27.md` (uke 50–13), vist i artifact «Marathon». Planen fram til 13.12: `coach/import/2026-12-04-marathon-eksport/`.
+- **Marathon-appen brukes av hele treningsgruppa** (Knut 04.12). Ingen personlige notater der: ikke sykdom, helse, vekt eller individuelle avvik. Det hører hjemme i `coach/`.
 - Faste treningsdager: man, tir, tor, fre. Helg valgfri.
 - Primærkilde for gjennomførte økter: Strava-MCP.
 
