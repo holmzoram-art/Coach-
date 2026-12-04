@@ -556,6 +556,13 @@
   .strength-list .row .spec { color: var(--ink-2); }
   .strength-list .pause { font-size: 11px; color: var(--mute); }
   .today-detail, .sheet-detail { white-space: pre-line; }
+  .strength-list .why-row { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .strength-list .why-i { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 8px; border-radius: 50%; border: 1px solid var(--strength); color: var(--strength); font-size: 10px; font-weight: 700; vertical-align: 1px; }
+  .strength-list .why { display: none; margin-top: 6px; font-family: "Manrope", sans-serif; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+  .strength-list .why b { color: var(--strength); font-weight: 600; }
+  .strength-list .why-row.open .why { display: block; }
+  .strength-list .why-row.open .why-i { background: var(--strength); color: var(--raise); }
+  @media (hover: hover) { .strength-list .why-row:hover .why { display: block; } }
   .strength-list .ss-merk { display: block; font-size: 11px; color: var(--mute); font-weight: 400; margin-top: 2px; }
 </style>
 
@@ -2422,17 +2429,35 @@ function helkroppHtml(label, noteClass) {
     '<br><br><b>Byggeuker:</b> kontrollert ned, eksplosivt opp på belt squat, bulgarians og hip thrust. Hip thrust: stopp ved nøytral hofte.<br><br><b>Ryggen:</b> stopp beindelen ved kne over 3/10, verk som øker, eller noe i rygg/sete. Hip thrust: stanga rulles inn over lårene, aldri opp i fanget — stopp settet ved svai. Bulgarian-manualer hentes fra stativ, ikke gulv. Skiver løftes én og én, tett inntil kroppen.' + '</div>';
 }
 
+// Hvorfor-tekst per øvelse (hovedcoach 04.12). Vises ved trykk eller musepeker.
+const HVORFOR = {
+ "Oppvarming · ca. 8 min": "Øker pulsen og varmer opp musklene før de tunge settene. Bandwalks vekker setemusklene som holder kneet stabilt i hvert løpssteg, og lette belt squat-sett gjør beina klare til tyngre vekt.",
+ "Belt squat (box + kabel)": "Bygger kraft i lår og sete, og det gir sterkere fraspark og et steg som holder seg når beina blir slitne. Vekta henger i hofta, så øvelsen er skånsom for korsryggen.",
+ "Ettbeins stående tåhev på kant": "Styrker legg og akillessene, som tar imot flere ganger kroppsvekta i hvert steg. Sterke legger tåler flere kilometer og gir et mer spenstig fraspark.",
+ "Bulgarsk splittknebøy, lett foroverlent": "Du jobber med ett bein om gangen, som når du løper, og bygger sete, lår og balanse. Lener du deg lett fram fra hofta, tar setet mer av jobben, og forskjeller mellom beina jevnes ut.",
+ "Pallof press": "Lærer midtpartiet å stå imot vridning, slik at overkroppen holder seg rolig mens beina jobber. Med et stabilt midtparti sløser du mindre kraft og holder teknikken når du blir sliten.",
+ "Seated leg curl": "Styrker baksida av låret, som trekker beinet fram og bremser det før landing. En sterk bakside av låret tåler fart og bakker bedre og blir sjeldnere strukket.",
+ "Benkpress": "Holder ved like styrken i bryst, skuldre og armer, som driver armpendelen og holder deg oppreist. Det lave volumet gir nok effekt uten å ta overskudd fra løpingen.",
+ "Lat pulldown": "Styrker ryggen og baksida av skuldrene, slik at du holder deg oppreist med avslappede skuldre sent i løpet. Den balanserer benkpressen, så holdningen ikke trekkes framover."
+};
+
 function styrkeSHtml(variant, noteClass) {
   const p = STYRKE_S[variant];
-  const rad = r => '<div class="row"><div class="name">' + escapeHtml(r[0]) + '</div><div class="spec">' + escapeHtml(r[1]) + '</div></div>';
-  let list = '<div class="row"><div class="name">Oppvarming · ca. 8 min</div><div class="spec">' + escapeHtml(p.opp) + '</div></div>';
+  const rad = (r, pause) => {
+    const w = HVORFOR[r[0]];
+    return '<div class="row' + (w ? ' why-row' : '') + '"' + (w ? ' role="button" tabindex="0" aria-expanded="false"' : '') + '>' +
+      '<div class="name">' + escapeHtml(r[0]) + (w ? '<span class="why-i" aria-hidden="true">?</span>' : '') + '</div>' +
+      '<div class="spec">' + escapeHtml(r[1]) + '</div>' + (pause ? '<div class="pause">' + pause + '</div>' : '') +
+      (w ? '<div class="why"><b>Hvorfor:</b> ' + escapeHtml(w) + '</div>' : '') + '</div>';
+  };
+  let list = rad(["Oppvarming · ca. 8 min", p.opp]);
   for (const b of p.blokker) {
-    if (b.tag) list += '<div class="ss"><div class="ss-tag">' + b.tag + ' · annenhver · ' + b.pause + '</div>' + b.rader.map(rad).join("") + '</div>';
-    else list += b.rader.map(r => rad(r).replace('</div></div>', '</div><div class="pause">' + b.pause + '</div></div>')).join("");
+    if (b.tag) list += '<div class="ss"><div class="ss-tag">' + b.tag + ' · annenhver · ' + b.pause + '</div>' + b.rader.map(r => rad(r)).join("") + '</div>';
+    else list += b.rader.map(r => rad(r, b.pause)).join("");
   }
   const note = variant === "SD"
     ? "<b>Deload, " + p.tid + ":</b> samme øvelser og supersett, 2 sett og lettere vekt. Ingen økninger denne uka. Det skal kjennes lett."
-    : "<b>" + p.tid + ".</b> Alle sett stopper med <b>2 reps i reserve</b>, ingen sett til utmattelse. Bruk klokka på pausene. Rekkefølgen er prioritet: har du passert 50 min ved supersett 3, tar du 2 sett der." +
+    : "Trykk på en øvelse for å se hvorfor vi tar den.<br><br><b>" + p.tid + ".</b> Alle sett stopper med <b>2 reps i reserve</b>, ingen sett til utmattelse. Bruk klokka på pausene. Rekkefølgen er prioritet: har du passert 50 min ved supersett 3, tar du 2 sett der." +
       "<br><br><b>For tungt?</b> Går ikke repsene med 2 i reserve, senker du vekta ca. 10 % (belt squat 90 kg, leg curl 97,5 kg) og beholder reps." +
       "<br><br><b>Progresjon,</b> maks én økning per økt: belt squat 3 × 8 → 3 × 10 (maskinen stopper på 100 kg) · bulgarsk: neste manual (12 kg, så 14 kg) når 3 × 8 går med 2 i reserve · tåhev: når 3 × 15 er lett, hold en manual på ca. 10 kg og ta 3 × 12 · leg curl +7,5 kg · benk, nedtrekk og Pallof står." +
       "<br><br>Ingen stang på ryggen og ingen hengselløft med stang. Leg extension, hip thrust og kabelroing er tatt ut.";
@@ -2628,6 +2653,18 @@ function strengthHtml(variant, noteClass, wk) {
     if (e.key === "ArrowLeft") document.getElementById("sheetPrev").click();
     if (e.key === "ArrowRight") document.getElementById("sheetNext").click();
   });
+
+  // Hvorfor-tekst på styrkeøvelser: trykk åpner/lukker, og skal ikke åpne dagsarket.
+  function toggleWhy(row) { row.classList.toggle("open"); row.setAttribute("aria-expanded", row.classList.contains("open")); }
+  document.addEventListener("click", e => {
+    const row = e.target.closest(".why-row");
+    if (row) { e.stopImmediatePropagation(); toggleWhy(row); }
+  }, true);
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const row = document.activeElement && document.activeElement.closest ? document.activeElement.closest(".why-row") : null;
+    if (row) { e.preventDefault(); e.stopImmediatePropagation(); toggleWhy(row); }
+  }, true);
 
   // Delegated: any element carrying data-date opens that day
   document.addEventListener("click", e => {
