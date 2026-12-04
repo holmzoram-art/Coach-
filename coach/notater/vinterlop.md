@@ -21,9 +21,9 @@ Ukeplanen ligger i `coach/plan/vinter-2026-27.md`.
 1. **Aldri kvalitet på glatt føre.** På is og snø løper du bare rolig, med brodder.
 2. **Sklir du eller holder på å falle to ganger de første 2 km, går du hjem eller på mølla.** Med prolapshistorikk er det å redde seg, en brå bøy og vri, også en belastning for ryggen.
 3. **Gå nedoverbakkene når det er glatt.** Unngå kumlokk, malte striper og tredekker. Ta brodder av og på mens du sitter.
-4. **I mørket:** ha hodelykt og refleksvest på alle turer etter kl. 15. Løp kvalitetsøkter på en flat, opplyst og kjent rute.
+4. **I mørket:** ha hodelykt og refleksvest på alle turer etter kl. 15. Løp kvalitetsøkter på en opplyst rute med trygt underlag, valgt etter føret. Kupert er greit: pulsen styrer, ikke farten. I motbakke holder du pulsen og lar farten falle.
 5. **Klær:** kle deg som om det var 10 grader varmere enn det er. Bruk tynt ullag og vindjakke. Ta lue og hansker under +5 °C, og buff over munnen under −5 °C.
-   Ha klokka stramt under ermet, fordi optisk puls i kulde kan måle feil.
+   Ha klokka stramt under ermet, fordi optisk puls i kulde kan måle feil. Stoler du ikke på pulsen, styrer du på pusten: I2 hele setninger, I3 korte setninger, nedre I4 noen få ord.
    Ha tørre klær klar til etterpå, og ikke stå og vent ute.
 
 ## Inne
