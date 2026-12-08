@@ -2332,8 +2332,8 @@ const STYRKE_S = {
     "pause": "90 s etter runden",
     "rader": [
      [
-      "Benkpress",
-      "2 × 5 · 70 kg totalt på stanga"
+      "Manualpress, flat eller skrå",
+      "2 × 8 · flat 2 × 26 kg eller skrå 2 × 24 kg (vekt i hver hånd) · hent manualene fra stativ, start og avslutt sittende med dem på lårene"
      ],
      [
       "Lat pulldown",
@@ -2398,8 +2398,8 @@ const STYRKE_S = {
     "pause": "90 s etter runden",
     "rader": [
      [
-      "Benkpress",
-      "2 × 5 · 62,5 kg totalt på stanga"
+      "Manualpress, flat eller skrå",
+      "2 × 8 · flat 2 × 22 kg eller skrå 2 × 20 kg (vekt i hver hånd) · start og avslutt sittende med manualene på lårene"
      ],
      [
       "Lat pulldown",
@@ -2724,7 +2724,7 @@ const HVORFOR = {
  "Bulgarsk splittknebøy, lett foroverlent": "Du jobber med ett bein om gangen, som når du løper, og bygger sete, lår og balanse. Lener du deg lett fram fra hofta, tar setet mer av jobben, og forskjeller mellom beina jevnes ut.",
  "Pallof press": "Lærer midtpartiet å stå imot vridning, slik at overkroppen holder seg rolig mens beina jobber. Med et stabilt midtparti sløser du mindre kraft og holder teknikken når du blir sliten.",
  "Seated leg curl": "Styrker baksida av låret, som trekker beinet fram og bremser det før landing. En sterk bakside av låret tåler fart og bakker bedre og blir sjeldnere strukket.",
- "Benkpress": "Holder ved like styrken i bryst, skuldre og armer, som driver armpendelen og holder deg oppreist. Det lave volumet gir nok effekt uten å ta overskudd fra løpingen.",
+ "Manualpress, flat eller skrå": "Holder ved like styrken i bryst, skuldre og armer, som driver armpendelen og holder deg oppreist. Manualer gir hver arm sin egen jobb, og du velger flat eller skrå etter hva som er ledig.",
  "Lat pulldown": "Styrker ryggen og baksida av skuldrene, slik at du holder deg oppreist med avslappede skuldre sent i løpet. Den balanserer benkpressen, så holdningen ikke trekkes framover."
 };
 
@@ -2750,7 +2750,7 @@ function styrkeSHtml(variant, noteClass) {
     ? "<b>Deload, " + p.tid + ":</b> samme øvelser og supersett, 2 sett og ca. 10 % lettere enn din vanlige vekt. Kg er et eksempel. Ingen økninger denne uka. Det skal kjennes lett."
     : "Trykk på en øvelse for å se hvorfor vi tar den.<br><br><b>Kg er startvekt.</b> Hver bruker egen vekt: juster til du har <b>2 reps i reserve</b>. Ingen sett til utmattelse." +
       "<br><br><b>Pausene er faste</b> (" + p.tid + " totalt). Bruk klokka, og vent ikke lenger fordi du er knust. Kommer du ikke i gang igjen etter pausen, er vekta for tung: senk den og behold reps. Rekkefølgen er prioritet: har du passert 50 min ved supersett 3, tar du 2 sett der." +
-      "<br><br><b>Progresjon,</b> maks én økning per øvelse per økt: belt squat +5 kg til 100 kg (taket); der blir det 3 × 8 med 3 s ned og 1 s pause · bulgarsk: neste manual (12 kg, så 14 kg) når 3 × 8 går med 2 i reserve · tåhev: tyngre manual når 3 × 12 går med 2 i reserve · hopp: 30 kontakter første gang, så 45 · leg curl +7,5 kg · benk, nedtrekk og Pallof står." +
+      "<br><br><b>Progresjon,</b> maks én økning per øvelse per økt: belt squat +5 kg til 100 kg (taket); der blir det 3 × 8 med 3 s ned og 1 s pause · bulgarsk: neste manual (12 kg, så 14 kg) når 3 × 8 går med 2 i reserve · tåhev: tyngre manual når 3 × 12 går med 2 i reserve · hopp: 30 kontakter første gang, så 45 · leg curl +7,5 kg · manualpress, nedtrekk og Pallof står." +
       "<br><br>Bulgarsk: len deg fram fra hofta med nøytral rygg. Ingen stang på ryggen og ingen hengselløft med stang. Leg extension, hip thrust og kabelroing er tatt ut.";
   return '<div class="strength-list">' + list + '</div><div class="' + noteClass + '" style="margin-top:12px">' + note + '</div>';
 }
