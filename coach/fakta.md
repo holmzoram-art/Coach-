@@ -211,6 +211,6 @@ hvis han har lyst — planlegg aldri progresjon som forutsetter den.
 
 - Knut koblet Hevy til Claude 08.12. Teamet kan lese logg, lage og rette routines.
 - Mappe **«Vinterplan 2026–27»** (id 4313128): «S-D Deload – Løpsstyrke», «H-D Hjemme deload – uke 52», «H Hjemme – uke 53» (laget 08.12).
-- Knuts egen S-økt «Styrke - LøpsStyrke» ligger i mappa «Helkropp+Løpsstyrke» (id 3755581).
+- «S Bygg – Løpsstyrke» (id 234339c5…, Knuts egen S-økt) er flyttet til samme mappe og rettet 08.12: tåhev med manual, Pallof 2 sett, boksehopp og oppvarming lagt til, bulgarsk 20 = 10 kg i hver hånd. Navnestandard: «<program> <type> – <navn>».
 - Øvelses-ID-er: Belt Squats (egen) 5e195afd-a39e-4867-bdf0-d3cf69dcfb89 · Pogo (egen) 5ae40373-37e1-4da4-85c5-5d0d1b76b3b7 · Box Jump 56092DD1 · tåhev med manual 5DA40761 (238BA231 har ikke vektfelt) · Bulgarsk B5D3A742 · Pallof CC55119B · Seated Leg Curl 11A123F3 · Benk 79D0BB3A · Lat Pulldown 6A6C31A5.
-- Bulgarsk har historisk vært logget som totalvekt (20 = 2 × 10). I Knuts S-økt 08.12 står 10. Konvensjonen er ikke avklart.
+- Bulgarsk logges som totalvekt i Hevy (20 = 2 × 10), med merknad i routinen.
